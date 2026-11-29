@@ -351,22 +351,21 @@ else if (SEG === 'groundtop') {
   }, { w: 30.4, h: 17.4, name: 'blank card texture' });
   popup(blank[0], blank[1], { x: 0, z: 8.5, yaw: 0 });
 } else if (SEG === 'boardfull') {
-  // EP001 summary blackboard, full version: N1-N9 in a 3x3 snake flow on the paper ground.
-  // ?nodes=k renders the board state with the first k nodes risen (0 = empty board, 9 = complete);
-  // without the param all 9 rise in order, banner last — that is the seg19 animation.
-  // Colour code (spec): fact nodes = ink-green solid; N9 (future/projection) = gold dashed border.
-  const K = (() => { const v = parseInt(new URLSearchParams(location.search).get('nodes') || '9', 10); return Math.max(0, Math.min(9, v)); })();
+  // EP002 summary blackboard: N1-N7 in a snake flow (row1 L->R, row2 R->L, row3 starts at left).
+  // ?nodes=k renders the board state with the first k nodes risen (0 = empty board, 7 = complete).
+  // Colour code (spec): fact nodes = ink-green solid; N7 (the forward schedule / plan) = gold dashed border.
+  const K = (() => { const v = parseInt(new URLSearchParams(location.search).get('nodes') || '7', 10); return Math.max(0, Math.min(7, v)); })();
   const panel = P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.card); D.rect(g, -18, 0, 36, 12.5, 0.3);
     g.fillStyle = ink(C.green); D.rect(g, -18, 10.1, 36, 2.4, 0.25);
     g.fillStyle = ink(C.gold); D.rect(g, -18, 9.85, 36, 0.25, 0.05);
     text(g, ink, 'まとめボード', -17.2, 11.3, 1.3, '#F8F2E2', 800, 'left');
-    text(g, ink, '設計 → 手順 → 検証 → 接続', 17.2, 11.3, 0.8, C.goldPale, 500, 'right');
-    text(g, ink, 'この回の流れ：月1万円の設計図', -17.2, 8.9, 0.85, C.green, 700, 'left');
+    text(g, ink, '判定 → 準備 → 提出', 17.2, 11.3, 0.8, C.goldPale, 500, 'right');
+    text(g, ink, 'この回の流れ：確定申告の準備図', -17.2, 8.9, 0.85, C.green, 700, 'left');
   }, { w: 36.6, h: 13.1, name: 'full summary board panel' });
-  const bNode = (num, main, sub, gold = false, subSize = 0.66) => P2.drawnPiece((g, ink) => {
+  const bNode = (num, main, sub, gold = false, subSize = 0.66, mainSize = 1.24) => P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.card); D.rect(g, -4.6, 0, 9.2, 4.9, 0.3);
-    if (gold) { // dashed gold border: the projection/future node
+    if (gold) { // dashed gold border: the plan/schedule node
       g.fillStyle = ink(C.goldDeep);
       for (let x = -4.3; x < 4.3; x += 0.75) { D.rect(g, x, 4.55, 0.45, 0.16, 0.05); D.rect(g, x, 0.2, 0.45, 0.16, 0.05); }
       for (let y = 0.5; y < 4.4; y += 0.75) { D.rect(g, -4.42, y, 0.16, 0.45, 0.05); D.rect(g, 4.26, y, 0.16, 0.45, 0.05); }
@@ -374,7 +373,7 @@ else if (SEG === 'groundtop') {
     g.fillStyle = ink(gold ? C.gold : C.green); D.ell(g, 0, 3.95, 0.52, 0.52);
     text(g, ink, String(num), 0, 3.95, 0.62, '#F8F2E2', 800);
     g.fillStyle = ink(C.gold); D.rect(g, -1.1, 2.92, 2.2, 0.1, 0.04);
-    text(g, ink, main, 0, 2.12, 1.24, C.ink, 800);
+    text(g, ink, main, 0, 2.12, mainSize, C.ink, 800);
     text(g, ink, sub, 0, 0.95, subSize, C.muted, 500);
   }, { w: 9.6, h: 5.3, name: 'board node ' + num });
   const chev = P2.drawnPiece((g, ink) => {
@@ -386,32 +385,28 @@ else if (SEG === 'groundtop') {
   }, { w: 1.9, h: 2.4, name: 'row link arrow' });
   const banner2 = P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.green); D.rect(g, -8.6, 0, 17.2, 1.7, 0.2);
-    text(g, ink, '月1万円は「目標」— シミュレーションです', 0, 0.85, 0.78, '#F8F2E2', 700);
+    text(g, ink, '判定 → 材料 → 下書き → 本人が提出', 0, 0.85, 0.78, '#F8F2E2', 700);
   }, { w: 17.6, h: 2.0, name: 'board banner' });
 
   const panelH = popup(panel[0], panel[1], { x: 0, z: -14.5, height: 12.5 });
-  // snake flow: row1 L->R (N1 N2 N3), row2 R->L (N4 N5 N6 placed R,C,L), row3 L->R (N7 N8 N9)
+  // snake flow: row1 L->R (N1 N2 N3), row2 R->L (N4 N5 N6 placed R,C,L), row3 L (N7)
   const defs = [
-    { n: 1, main: '設計', sub: '月1万円を件数に変える', x: -11.5, z: -8.6 },
-    { n: 2, main: '内訳', sub: '単価 × 件数（試算）', x: 0, z: -8.6 },
-    { n: 3, main: '時間', sub: '週5時間の設計', x: 11.5, z: -8.6 },
-    { n: 4, main: 'ジャンル', sub: '文章系に固定', x: 11.5, z: -3.4 },
-    { n: 5, main: '失敗回避', sub: '迷走・丸投げ・記録なし', x: 0, z: -3.4, subSize: 0.58 },
-    { n: 6, main: '手順', sub: '下書きAI／仕上げ人間', x: -11.5, z: -3.4, subSize: 0.6 },
-    { n: 7, main: '案件と応募', sub: '1日1件・丁寧に', x: -11.5, z: 1.8, mainSize: 1.05 },
-    { n: 8, main: '記録と検証', sub: '30日後に数字で見る', x: 0, z: 1.8, mainSize: 1.05, subSize: 0.6 },
-    { n: 9, main: '接続', sub: '副業収入 → 新NISA（将来）', x: 11.5, z: 1.8, gold: true, subSize: 0.56 },
+    { n: 1, main: '全体像', sub: '判定→材料→下書き→提出', x: -11.5, z: -8.6, subSize: 0.56 },
+    { n: 2, main: '20万円ルール', sub: '所得税だけの判定ライン', x: 0, z: -8.6, mainSize: 0.98, subSize: 0.58 },
+    { n: 3, main: '所得の区分', sub: '帳簿の有無で決まる', x: 11.5, z: -8.6, mainSize: 1.05 },
+    { n: 4, main: 'AI工程4つ', sub: '収集→仕分け→集計→整える', x: 11.5, z: -3.4, mainSize: 1.05, subSize: 0.54 },
+    { n: 5, main: '青色控除', sub: '55万・65万・10万', x: 0, z: -3.4, mainSize: 1.05 },
+    { n: 6, main: '提出', sub: '本人がe-Taxで送信', x: -11.5, z: -3.4 },
+    { n: 7, main: '逆算日程', sub: '12月→1月→2月→3/16', x: -11.5, z: 1.8, gold: true, subSize: 0.56 },
   ];
   const handles = defs.map(d => {
-    const piece = bNode(d.n, d.main, d.sub, !!d.gold, d.subSize || 0.66);
+    const piece = bNode(d.n, d.main, d.sub, !!d.gold, d.subSize || 0.66, d.mainSize || 1.24);
     return popup(piece[0], piece[1], { x: d.x, z: d.z, height: 4.9 });
   });
-  // horizontal chevrons between neighbours in flow direction
   const chevAt = (x, z, flip) => popup(chev[0], chev[1], { x, z, height: 2.55, yaw: flip ? Math.PI : 0 });
   const chevs = [
     chevAt(-5.7, -7.9, false), chevAt(5.7, -7.9, false),           // N1->N2, N2->N3
     chevAt(5.7, -2.7, true), chevAt(-5.7, -2.7, true),             // N4->N5, N5->N6 (right to left)
-    chevAt(-5.7, 2.5, false), chevAt(5.7, 2.5, false),            // N7->N8, N8->N9
   ];
   popup(downArrow[0], downArrow[1], { x: 11.5, z: -6.0, yaw: 0 });  // N3 -> N4 (flat ground link)
   popup(downArrow[0], downArrow[1], { x: -11.5, z: -0.8, yaw: 0 });  // N6 -> N7 (flat ground link)
@@ -422,7 +417,7 @@ else if (SEG === 'groundtop') {
   H.cue(0.2, () => H.fold(panelH, true));
   handles.forEach((h, i) => { if (i < K) H.cue(0.45 + i * 0.22, () => H.fold(h, true)); });
   chevs.forEach((h, i) => { if (i < K) H.cue(0.55 + i * 0.22, () => H.fold(h, true)); });
-  if (K >= 9) H.cue(2.6, () => { H.fold(bannerH, true); H.fold(bd1, true); H.fold(bd2, true); H.fold(bd3, true); });
+  if (K >= 7) H.cue(2.6, () => { H.fold(bannerH, true); H.fold(bd1, true); H.fold(bd2, true); H.fold(bd3, true); });
 }
 
 H.start();
