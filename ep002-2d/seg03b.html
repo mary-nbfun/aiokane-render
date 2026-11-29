@@ -94,25 +94,30 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg03b0{ 0%,0.000%{opacity:0} 0.250%,2.751%{opacity:1} 2.951%,100%{opacity:0} }
-@keyframes subseg03b1{ 0%,2.951%{opacity:0} 3.201%,11.050%{opacity:1} 11.250%,100%{opacity:0} }
-@keyframes subseg03b2{ 0%,11.250%{opacity:0} 11.500%,19.726%{opacity:1} 19.926%,100%{opacity:0} }
-@keyframes subseg03b3{ 0%,19.926%{opacity:0} 20.176%,27.843%{opacity:1} 28.043%,100%{opacity:0} }
-@keyframes subseg03b4{ 0%,28.043%{opacity:0} 28.293%,32.272%{opacity:1} 32.472%,100%{opacity:0} }
-@keyframes subseg03b5{ 0%,32.472%{opacity:0} 32.722%,37.438%{opacity:1} 37.638%,100%{opacity:0} }
-@keyframes subseg03b6{ 0%,37.638%{opacity:0} 37.888%,40.390%{opacity:1} 40.590%,100%{opacity:0} }
-@keyframes subseg03b7{ 0%,40.590%{opacity:0} 40.840%,49.615%{opacity:1} 49.815%,100%{opacity:0} }
-@keyframes subseg03b8{ 0%,49.815%{opacity:0} 50.065%,52.566%{opacity:1} 52.766%,100%{opacity:0} }
-@keyframes subseg03b9{ 0%,52.766%{opacity:0} 53.016%,63.268%{opacity:1} 63.468%,100%{opacity:0} }
-@keyframes subseg03b10{ 0%,63.468%{opacity:0} 63.718%,71.386%{opacity:1} 71.586%,100%{opacity:0} }
-@keyframes subseg03b11{ 0%,71.586%{opacity:0} 71.836%,82.088%{opacity:1} 82.288%,100%{opacity:0} }
-@keyframes subseg03b12{ 0%,82.288%{opacity:0} 82.538%,90.945%{opacity:1} 91.145%,100%{opacity:0} }
-@keyframes subseg03b13{ 0%,91.145%{opacity:0} 91.395%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg03b0{ 0%,0.180%{opacity:0} 0.430%,1.871%{opacity:1} 2.071%,100%{opacity:0} }
+@keyframes subseg03b1{ 0%,3.774%{opacity:0} 4.024%,10.330%{opacity:1} 10.530%,100%{opacity:0} }
+@keyframes subseg03b2{ 0%,10.530%{opacity:0} 10.780%,17.394%{opacity:1} 17.594%,100%{opacity:0} }
+@keyframes subseg03b3{ 0%,20.971%{opacity:0} 21.221%,26.131%{opacity:1} 26.331%,100%{opacity:0} }
+@keyframes subseg03b4{ 0%,27.655%{opacity:0} 27.905%,29.583%{opacity:1} 29.783%,100%{opacity:0} }
+@keyframes subseg03b5{ 0%,32.290%{opacity:0} 32.540%,35.589%{opacity:1} 35.789%,100%{opacity:0} }
+@keyframes subseg03b6{ 0%,37.586%{opacity:0} 37.836%,39.753%{opacity:1} 39.953%,100%{opacity:0} }
+@keyframes subseg03b7{ 0%,39.953%{opacity:0} 40.203%,47.149%{opacity:1} 47.349%,100%{opacity:0} }
+@keyframes subseg03b8{ 0%,47.349%{opacity:0} 47.599%,49.516%{opacity:1} 49.716%,100%{opacity:0} }
+@keyframes subseg03b9{ 0%,52.294%{opacity:0} 52.544%,62.072%{opacity:1} 62.272%,100%{opacity:0} }
+@keyframes subseg03b10{ 0%,63.927%{opacity:0} 64.177%,71.979%{opacity:1} 72.179%,100%{opacity:0} }
+@keyframes subseg03b11{ 0%,73.338%{opacity:0} 73.588%,81.774%{opacity:1} 81.974%,100%{opacity:0} }
+@keyframes subseg03b12{ 0%,81.974%{opacity:0} 82.224%,88.921%{opacity:1} 89.121%,100%{opacity:0} }
+@keyframes subseg03b13{ 0%,92.017%{opacity:0} 92.267%,98.745%{opacity:1} 98.945%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="42.292">
@@ -120,7 +125,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜判定</div>
   <div class="segtitle">申告が要る、<span class="g">代表的なケース</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;flex-wrap:wrap;gap:26px"><div class="card paper" style="width:820px;animation:popin 0.55s ease-out 8.427000000000007s both"><h3 style="font-size:38px">給与を2か所以上から受けている</h3><p>たとえば</p></div><div class="card paper" style="width:820px;animation:popin 0.55s ease-out 11.86s both"><h3 style="font-size:38px">医療費控除を受けたい</h3><p>医療費控除</p></div><div class="card paper" style="width:820px;animation:popin 0.55s ease-out 13.733000000000004s both"><h3 style="font-size:38px">住宅ローン控除の初年度</h3><p>住宅ローン控除</p></div><div class="card paper" style="width:820px;animation:popin 0.55s ease-out 15.917999999999992s both"><h3 style="font-size:38px">ふるさと納税の寄附金控除</h3><p>ワンストップ特例を使わない場合</p></div></div><p style="font-size:32px;margin-top:34px;animation:fadeup 0.5s ease-out 30.27499999999999s both">当てはまる方は、まず<span class="g">国税庁の案内</span>で対象かどうかを確認。判定を飛ばして作業に入らない。</p></div>
+  <div class="stage"><div style="display:flex;flex-wrap:wrap;gap:26px"><div class="card paper" style="width:820px;animation:popin 0.55s ease-out 8.427000000000007s both"><h3 style="font-size:38px">給与を2か所以上から受けている</h3><p>たとえば</p></div><div class="card paper" style="width:820px;animation:popin 0.55s ease-out 11.86s both"><h3 style="font-size:38px">医療費控除を受けたい</h3><p>医療費控除</p></div><div class="card paper" style="width:820px;animation:popin 0.55s ease-out 13.733000000000004s both"><h3 style="font-size:38px">住宅ローン控除の初年度</h3><p>住宅ローン控除</p></div><div class="card paper" style="width:820px;animation:popin 0.55s ease-out 15.917999999999992s both"><h3 style="font-size:38px">ふるさと納税の寄附金控除</h3><p>ワンストップ特例を使わない場合</p></div></div><p style="font-size:32px;margin-top:34px;animation:fadeup 0.5s ease-out 34.836s both">当てはまる方は、まず<span class="g">国税庁の案内</span>で対象かどうかを確認。判定を飛ばして作業に入らない。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>2/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

@@ -94,25 +94,30 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg130{ 0%,0.000%{opacity:0} 0.250%,7.755%{opacity:1} 7.955%,100%{opacity:0} }
-@keyframes subseg131{ 0%,7.955%{opacity:0} 8.205%,13.058%{opacity:1} 13.258%,100%{opacity:0} }
-@keyframes subseg132{ 0%,13.258%{opacity:0} 13.508%,18.739%{opacity:1} 18.939%,100%{opacity:0} }
-@keyframes subseg133{ 0%,18.939%{opacity:0} 19.189%,23.286%{opacity:1} 23.486%,100%{opacity:0} }
-@keyframes subseg134{ 0%,23.486%{opacity:0} 23.736%,31.997%{opacity:1} 32.197%,100%{opacity:0} }
-@keyframes subseg135{ 0%,32.197%{opacity:0} 32.447%,36.922%{opacity:1} 37.122%,100%{opacity:0} }
-@keyframes subseg136{ 0%,37.122%{opacity:0} 37.372%,44.875%{opacity:1} 45.075%,100%{opacity:0} }
-@keyframes subseg137{ 0%,45.075%{opacity:0} 45.325%,53.589%{opacity:1} 53.789%,100%{opacity:0} }
-@keyframes subseg138{ 0%,53.789%{opacity:0} 54.039%,64.445%{opacity:1} 64.645%,100%{opacity:0} }
-@keyframes subseg139{ 0%,64.645%{opacity:0} 64.895%,67.603%{opacity:1} 67.803%,100%{opacity:0} }
-@keyframes subseg1310{ 0%,67.803%{opacity:0} 68.053%,76.799%{opacity:1} 76.999%,100%{opacity:0} }
-@keyframes subseg1311{ 0%,76.999%{opacity:0} 77.249%,83.133%{opacity:1} 83.333%,100%{opacity:0} }
-@keyframes subseg1312{ 0%,83.333%{opacity:0} 83.583%,89.953%{opacity:1} 90.153%,100%{opacity:0} }
-@keyframes subseg1313{ 0%,90.153%{opacity:0} 90.403%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg130{ 0%,0.000%{opacity:0} 0.250%,5.678%{opacity:1} 5.878%,100%{opacity:0} }
+@keyframes subseg131{ 0%,7.965%{opacity:0} 8.215%,13.840%{opacity:1} 14.040%,100%{opacity:0} }
+@keyframes subseg132{ 0%,14.782%{opacity:0} 15.032%,20.888%{opacity:1} 21.088%,100%{opacity:0} }
+@keyframes subseg133{ 0%,23.361%{opacity:0} 23.611%,24.969%{opacity:1} 25.169%,100%{opacity:0} }
+@keyframes subseg134{ 0%,26.004%{opacity:0} 26.254%,31.833%{opacity:1} 32.033%,100%{opacity:0} }
+@keyframes subseg135{ 0%,33.424%{opacity:0} 33.674%,36.934%{opacity:1} 37.134%,100%{opacity:0} }
+@keyframes subseg136{ 0%,38.664%{opacity:0} 38.914%,43.843%{opacity:1} 44.043%,100%{opacity:0} }
+@keyframes subseg137{ 0%,45.110%{opacity:0} 45.360%,53.195%{opacity:1} 53.395%,100%{opacity:0} }
+@keyframes subseg138{ 0%,56.193%{opacity:0} 56.443%,65.261%{opacity:1} 65.461%,100%{opacity:0} }
+@keyframes subseg139{ 0%,65.461%{opacity:0} 65.711%,67.958%{opacity:1} 68.158%,100%{opacity:0} }
+@keyframes subseg1310{ 0%,69.549%{opacity:0} 69.799%,76.351%{opacity:1} 76.551%,100%{opacity:0} }
+@keyframes subseg1311{ 0%,76.551%{opacity:0} 76.801%,81.174%{opacity:1} 81.374%,100%{opacity:0} }
+@keyframes subseg1312{ 0%,83.136%{opacity:0} 83.386%,88.547%{opacity:1} 88.747%,100%{opacity:0} }
+@keyframes subseg1313{ 0%,89.582%{opacity:0} 89.832%,99.615%{opacity:1} 99.815%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="43.128">
@@ -120,7 +125,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜逆算</div>
   <div class="segtitle">期限から<span class="g">逆算</span>する</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="paper" style="padding:30px 36px"><div style="font-size:30px;font-weight:800;color:var(--green);margin-bottom:20px">まとめボード｜逆算チェックリスト（期限：2026年3月16日）</div><div style="display:flex;gap:26px"><div style="flex:1"><div style="font-size:34px;font-weight:800;color:var(--green);margin-bottom:16px;animation:fadeup 0.5s ease-out 5.717999999999961s both">12月中</div><ul class="rows" style="list-style:none;margin:0;padding:0"><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 8.168000000000006s both">証憑をフォルダに集める</li><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 10.129000000000019s both">売上レポートを全部ダウンロード</li><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 13.885999999999967s both">経費の要確認リストを作る</li></ul></div><div style="flex:1"><div style="font-size:34px;font-weight:800;color:var(--green);margin-bottom:16px;animation:fadeup 0.5s ease-out 16.00999999999999s both">1月</div><ul class="rows" style="list-style:none;margin:0;padding:0"><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 16.00999999999999s both">仕分けと集計を終わらせる</li><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 19.43999999999994s both">源泉徴収票が届いたら材料がそろう</li></ul></div><div style="flex:1"><div style="font-size:34px;font-weight:800;color:var(--green);margin-bottom:16px;animation:fadeup 0.5s ease-out 23.19799999999998s both">2月16日〜</div><ul class="rows" style="list-style:none;margin:0;padding:0"><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 23.19799999999998s both">作成コーナーで入力する</li><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 23.19799999999998s both">早めに提出する</li></ul></div></div></div><p style="font-size:32px;margin-top:28px;animation:fadeup 0.5s ease-out 38.88099999999997s both">準備の<span class="g">8割</span>は、申告書を作る前の整理で決まります。</p></div>
+  <div class="stage"><div class="paper" style="padding:30px 36px"><div style="font-size:30px;font-weight:800;color:var(--green);margin-bottom:20px">まとめボード｜逆算チェックリスト（期限：2026年3月16日）</div><div style="display:flex;gap:26px"><div style="flex:1"><div style="font-size:34px;font-weight:800;color:var(--green);margin-bottom:16px;animation:fadeup 0.5s ease-out 5.717999999999961s both">12月中</div><ul class="rows" style="list-style:none;margin:0;padding:0"><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 8.168000000000006s both">証憑をフォルダに集める</li><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 10.129000000000019s both">売上レポートを全部ダウンロード</li><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 13.885999999999967s both">経費の要確認リストを作る</li></ul></div><div style="flex:1"><div style="font-size:34px;font-weight:800;color:var(--green);margin-bottom:16px;animation:fadeup 0.5s ease-out 16.00999999999999s both">1月</div><ul class="rows" style="list-style:none;margin:0;padding:0"><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 16.00999999999999s both">仕分けと集計を終わらせる</li><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 19.43999999999994s both">源泉徴収票が届いたら材料がそろう</li></ul></div><div style="flex:1"><div style="font-size:34px;font-weight:800;color:var(--green);margin-bottom:16px;animation:fadeup 0.5s ease-out 23.19799999999998s both">2月16日〜</div><ul class="rows" style="list-style:none;margin:0;padding:0"><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 23.19799999999998s both">作成コーナーで入力する</li><li class="paper" style="font-size:29px;font-weight:700;padding:14px 18px;margin-bottom:12px;animation:fadeup 0.5s ease-out 23.19799999999998s both">早めに提出する</li></ul></div></div></div><p style="font-size:32px;margin-top:28px;animation:fadeup 0.5s ease-out 38.635s both">準備の<span class="g">8割</span>は、申告書を作る前の整理で決まります。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>7/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip on gold new" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

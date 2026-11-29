@@ -94,24 +94,29 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg030{ 0%,0.000%{opacity:0} 0.250%,2.364%{opacity:1} 2.564%,100%{opacity:0} }
-@keyframes subseg031{ 0%,2.564%{opacity:0} 2.814%,12.064%{opacity:1} 12.264%,100%{opacity:0} }
-@keyframes subseg032{ 0%,12.264%{opacity:0} 12.514%,22.510%{opacity:1} 22.710%,100%{opacity:0} }
-@keyframes subseg033{ 0%,22.710%{opacity:0} 22.960%,30.935%{opacity:1} 31.135%,100%{opacity:0} }
-@keyframes subseg034{ 0%,31.135%{opacity:0} 31.385%,36.429%{opacity:1} 36.629%,100%{opacity:0} }
-@keyframes subseg035{ 0%,36.629%{opacity:0} 36.879%,48.150%{opacity:1} 48.350%,100%{opacity:0} }
-@keyframes subseg036{ 0%,48.350%{opacity:0} 48.600%,58.409%{opacity:1} 58.609%,100%{opacity:0} }
-@keyframes subseg037{ 0%,58.609%{opacity:0} 58.859%,63.537%{opacity:1} 63.737%,100%{opacity:0} }
-@keyframes subseg038{ 0%,63.737%{opacity:0} 63.987%,68.392%{opacity:1} 68.592%,100%{opacity:0} }
-@keyframes subseg039{ 0%,68.592%{opacity:0} 68.842%,75.115%{opacity:1} 75.315%,100%{opacity:0} }
-@keyframes subseg0310{ 0%,75.315%{opacity:0} 75.565%,82.584%{opacity:1} 82.784%,100%{opacity:0} }
-@keyframes subseg0311{ 0%,82.784%{opacity:0} 83.034%,89.544%{opacity:1} 89.744%,100%{opacity:0} }
-@keyframes subseg0312{ 0%,89.744%{opacity:0} 89.994%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg030{ 0%,0.132%{opacity:0} 0.382%,1.823%{opacity:1} 2.023%,100%{opacity:0} }
+@keyframes subseg031{ 0%,3.866%{opacity:0} 4.116%,12.738%{opacity:1} 12.938%,100%{opacity:0} }
+@keyframes subseg032{ 0%,12.938%{opacity:0} 13.188%,22.508%{opacity:1} 22.708%,100%{opacity:0} }
+@keyframes subseg033{ 0%,24.791%{opacity:0} 25.041%,30.959%{opacity:1} 31.159%,100%{opacity:0} }
+@keyframes subseg034{ 0%,32.978%{opacity:0} 33.228%,37.016%{opacity:1} 37.216%,100%{opacity:0} }
+@keyframes subseg035{ 0%,38.645%{opacity:0} 38.895%,49.010%{opacity:1} 49.210%,100%{opacity:0} }
+@keyframes subseg036{ 0%,51.365%{opacity:0} 51.615%,58.083%{opacity:1} 58.283%,100%{opacity:0} }
+@keyframes subseg037{ 0%,60.893%{opacity:0} 61.143%,63.997%{opacity:1} 64.197%,100%{opacity:0} }
+@keyframes subseg038{ 0%,66.304%{opacity:0} 66.554%,70.244%{opacity:1} 70.444%,100%{opacity:0} }
+@keyframes subseg039{ 0%,70.444%{opacity:0} 70.694%,75.977%{opacity:1} 76.177%,100%{opacity:0} }
+@keyframes subseg0310{ 0%,76.177%{opacity:0} 76.427%,82.347%{opacity:1} 82.547%,100%{opacity:0} }
+@keyframes subseg0311{ 0%,84.642%{opacity:0} 84.892%,90.092%{opacity:1} 90.292%,100%{opacity:0} }
+@keyframes subseg0312{ 0%,92.016%{opacity:0} 92.266%,98.783%{opacity:1} 98.983%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="41.770">
@@ -119,7 +124,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜判定</div>
   <div class="segtitle"><span class="g">20万円ルール</span>（所得税）</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="strip paper" style="margin-bottom:26px"><div class="expr">収入 30万円<span class="x">−</span>経費 15万円</div><div class="track"><div class="bar" style="width:50%;animation:growx .9s cubic-bezier(.6,0,.2,1) 15.30s both"></div></div><div class="eqtag" style="margin-left:36px;animation:fadeup .45s ease-out 16.30s both">= 所得 15万円</div></div><div style="display:flex;gap:30px;align-items:stretch"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 5.815000000000012s both"><h3>所得が<span class="g">20万円</span>を超えたら</h3><p>所得税の確定申告が必要です。<br>所得 ＝ 売上そのものではなく、収入 − 経費。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 31.515s both"><h3><span class="warnmark">落とし穴</span>：住民税は別</h3><p>副業の所得が20万円以下で所得税の申告が要らなくても、<br>住民税の申告は別途必要なことがあります。</p></div></div><div class="snapframe paper" style="width:760px;margin-top:26px;animation:fadeup 0.5s ease-out 6.415000000000012s both"><div class="bar2"><span>国税庁ウェブサイト</span><span class="dots">●●●</span></div><div class="inner"><div class="stitle">確定申告が必要な方</div><div class="snote">公式ページの画面は、成片段階で実写に差し替えます</div><div class="srcstrip">出典：国税庁「確定申告が必要な方」（S-005）</div></div></div></div>
+  <div class="stage"><div class="strip paper" style="margin-bottom:16px;height:150px"><div class="expr">収入 30万円<span class="x">−</span>経費 15万円</div><div class="track"><div class="bar" style="width:50%;animation:growx .9s cubic-bezier(.6,0,.2,1) 16.14s both"></div></div><div class="eqtag" style="margin-left:36px;animation:fadeup .45s ease-out 17.14s both">= 所得 15万円</div></div><div style="display:flex;gap:28px;align-items:flex-start"><div class="snapframe paper" style="width:1000px;flex:none;animation:fadeup 0.5s ease-out 6.415000000000012s both"><div class="bar2"><span>国税庁ウェブサイト</span><span class="dots">●●●</span></div><div class="snapimg" style="height:350px"><img src="assets/snap-s005.png" alt="" style="object-position:50% 45%"></div><div class="srcbar">出典：国税庁「確定申告が必要な方」（S-005）／2026年11月29日閲覧</div></div><div style="flex:1;display:flex;flex-direction:column;gap:18px"><div class="card paper s03c" style="animation:fadeup 0.5s ease-out 5.815000000000012s both"><h3>所得が<span class="g">20万円</span>を超えたら</h3><p>所得税の確定申告が必要です。<br>所得 ＝ 売上そのものではなく、収入 − 経費。</p></div><div class="card paper s03c" style="animation:fadeup 0.5s ease-out 31.515s both"><h3><span class="warnmark">落とし穴</span>：住民税は別</h3><p>副業の所得が20万円以下で所得税の申告が要らなくても、<br>住民税の申告は別途必要なことがあります。</p></div></div></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>2/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on new" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

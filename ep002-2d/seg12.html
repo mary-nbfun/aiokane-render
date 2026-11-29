@@ -94,25 +94,30 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg120{ 0%,0.000%{opacity:0} 0.250%,8.481%{opacity:1} 8.681%,100%{opacity:0} }
-@keyframes subseg121{ 0%,8.681%{opacity:0} 8.931%,13.341%{opacity:1} 13.541%,100%{opacity:0} }
-@keyframes subseg122{ 0%,13.541%{opacity:0} 13.791%,21.328%{opacity:1} 21.528%,100%{opacity:0} }
-@keyframes subseg123{ 0%,21.528%{opacity:0} 21.778%,28.620%{opacity:1} 28.820%,100%{opacity:0} }
-@keyframes subseg124{ 0%,28.820%{opacity:0} 29.070%,35.910%{opacity:1} 36.110%,100%{opacity:0} }
-@keyframes subseg125{ 0%,36.110%{opacity:0} 36.360%,45.126%{opacity:1} 45.326%,100%{opacity:0} }
-@keyframes subseg126{ 0%,45.326%{opacity:0} 45.576%,52.925%{opacity:1} 53.125%,100%{opacity:0} }
-@keyframes subseg127{ 0%,53.125%{opacity:0} 53.375%,58.829%{opacity:1} 59.029%,100%{opacity:0} }
-@keyframes subseg128{ 0%,59.029%{opacity:0} 59.279%,66.698%{opacity:1} 66.898%,100%{opacity:0} }
-@keyframes subseg129{ 0%,66.898%{opacity:0} 67.148%,70.633%{opacity:1} 70.833%,100%{opacity:0} }
-@keyframes subseg1210{ 0%,70.833%{opacity:0} 71.083%,77.578%{opacity:1} 77.778%,100%{opacity:0} }
-@keyframes subseg1211{ 0%,77.778%{opacity:0} 78.028%,86.606%{opacity:1} 86.806%,100%{opacity:0} }
-@keyframes subseg1212{ 0%,86.806%{opacity:0} 87.056%,92.161%{opacity:1} 92.361%,100%{opacity:0} }
-@keyframes subseg1213{ 0%,92.361%{opacity:0} 92.611%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg120{ 0%,0.000%{opacity:0} 0.250%,5.706%{opacity:1} 5.906%,100%{opacity:0} }
+@keyframes subseg121{ 0%,6.478%{opacity:0} 6.728%,11.293%{opacity:1} 11.493%,100%{opacity:0} }
+@keyframes subseg122{ 0%,13.334%{opacity:0} 13.584%,20.498%{opacity:1} 20.698%,100%{opacity:0} }
+@keyframes subseg123{ 0%,22.053%{opacity:0} 22.303%,26.540%{opacity:1} 26.740%,100%{opacity:0} }
+@keyframes subseg124{ 0%,26.920%{opacity:0} 27.170%,33.978%{opacity:1} 34.178%,100%{opacity:0} }
+@keyframes subseg125{ 0%,35.808%{opacity:0} 36.058%,43.494%{opacity:1} 43.694%,100%{opacity:0} }
+@keyframes subseg126{ 0%,43.694%{opacity:0} 43.944%,50.167%{opacity:1} 50.367%,100%{opacity:0} }
+@keyframes subseg127{ 0%,52.314%{opacity:0} 52.564%,57.193%{opacity:1} 57.393%,100%{opacity:0} }
+@keyframes subseg128{ 0%,58.620%{opacity:0} 58.870%,64.920%{opacity:1} 65.120%,100%{opacity:0} }
+@keyframes subseg129{ 0%,65.120%{opacity:0} 65.370%,68.169%{opacity:1} 68.369%,100%{opacity:0} }
+@keyframes subseg1210{ 0%,70.048%{opacity:0} 70.298%,75.582%{opacity:1} 75.782%,100%{opacity:0} }
+@keyframes subseg1211{ 0%,76.312%{opacity:0} 76.562%,84.534%{opacity:1} 84.734%,100%{opacity:0} }
+@keyframes subseg1212{ 0%,85.453%{opacity:0} 85.703%,91.475%{opacity:1} 91.675%,100%{opacity:0} }
+@keyframes subseg1213{ 0%,92.733%{opacity:0} 92.983%,97.855%{opacity:1} 98.055%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="47.255">
@@ -120,7 +125,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜禁止事項</div>
   <div class="segtitle">AIに<span class="g">やらせない</span>こと</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 4.101999999999975s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">禁止 1</div><h3 style="font-size:38px">数字を作らせること</h3><p>領収書のない経費を推測で埋める、売上を丸める。こういう指示は絶対に出さない</p></div><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 13.618999999999915s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">禁止 2</div><h3 style="font-size:38px">経費の最終判断を任せること</h3><p>グレーなものは要確認リストに入れて、税務署か税理士に聞く</p></div><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 25.103999999999928s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">禁止 3</div><h3 style="font-size:38px">他人の情報を入力すること</h3><p>クライアントの個人情報や会社の機密情報は、AIサービスに入れない</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 36.75400000000002s both">AIは速い助手ですが、責任を持つ主体ではありません。<span class="g">確認の工程</span>を省かないでください。</p></div>
+  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 4.101999999999975s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">禁止 1</div><h3 style="font-size:38px">数字を作らせること</h3><p>領収書のない経費を推測で埋める、売上を丸める。こういう指示は絶対に出さない</p></div><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 13.618999999999915s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">禁止 2</div><h3 style="font-size:38px">経費の最終判断を任せること</h3><p>グレーなものは要確認リストに入れて、税務署か税理士に聞く</p></div><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 25.103999999999928s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">禁止 3</div><h3 style="font-size:38px">他人の情報を入力すること</h3><p>クライアントの個人情報や会社の機密情報は、AIサービスに入れない</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 36.061s both">AIは速い助手ですが、責任を持つ主体ではありません。<span class="g">確認の工程</span>を省かないでください。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>6/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

@@ -94,22 +94,27 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg020{ 0%,0.000%{opacity:0} 0.250%,7.743%{opacity:1} 7.943%,100%{opacity:0} }
-@keyframes subseg021{ 0%,7.943%{opacity:0} 8.193%,18.958%{opacity:1} 19.158%,100%{opacity:0} }
-@keyframes subseg022{ 0%,19.158%{opacity:0} 19.408%,28.306%{opacity:1} 28.506%,100%{opacity:0} }
-@keyframes subseg023{ 0%,28.506%{opacity:0} 28.756%,38.585%{opacity:1} 38.785%,100%{opacity:0} }
-@keyframes subseg024{ 0%,38.785%{opacity:0} 39.035%,51.670%{opacity:1} 51.870%,100%{opacity:0} }
-@keyframes subseg025{ 0%,51.870%{opacity:0} 52.120%,56.342%{opacity:1} 56.542%,100%{opacity:0} }
-@keyframes subseg026{ 0%,56.542%{opacity:0} 56.792%,69.893%{opacity:1} 70.093%,100%{opacity:0} }
-@keyframes subseg027{ 0%,70.093%{opacity:0} 70.343%,72.697%{opacity:1} 72.897%,100%{opacity:0} }
-@keyframes subseg028{ 0%,72.897%{opacity:0} 73.147%,80.173%{opacity:1} 80.373%,100%{opacity:0} }
-@keyframes subseg029{ 0%,80.373%{opacity:0} 80.623%,86.715%{opacity:1} 86.915%,100%{opacity:0} }
-@keyframes subseg0210{ 0%,86.915%{opacity:0} 87.165%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg020{ 0%,0.000%{opacity:0} 0.250%,5.300%{opacity:1} 5.500%,100%{opacity:0} }
+@keyframes subseg021{ 0%,7.648%{opacity:0} 7.898%,16.495%{opacity:1} 16.695%,100%{opacity:0} }
+@keyframes subseg022{ 0%,18.757%{opacity:0} 19.007%,26.173%{opacity:1} 26.373%,100%{opacity:0} }
+@keyframes subseg023{ 0%,28.263%{opacity:0} 28.513%,36.652%{opacity:1} 36.852%,100%{opacity:0} }
+@keyframes subseg024{ 0%,38.284%{opacity:0} 38.534%,49.050%{opacity:1} 49.250%,100%{opacity:0} }
+@keyframes subseg025{ 0%,50.939%{opacity:0} 51.189%,53.745%{opacity:1} 53.945%,100%{opacity:0} }
+@keyframes subseg026{ 0%,56.265%{opacity:0} 56.515%,68.069%{opacity:1} 68.269%,100%{opacity:0} }
+@keyframes subseg027{ 0%,68.269%{opacity:0} 68.519%,70.552%{opacity:1} 70.752%,100%{opacity:0} }
+@keyframes subseg028{ 0%,73.558%{opacity:0} 73.808%,77.997%{opacity:1} 78.197%,100%{opacity:0} }
+@keyframes subseg029{ 0%,82.033%{opacity:0} 82.283%,86.730%{opacity:1} 86.930%,100%{opacity:0} }
+@keyframes subseg0210{ 0%,89.535%{opacity:0} 89.785%,98.812%{opacity:1} 99.012%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="34.926">
@@ -117,7 +122,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜全体像</div>
   <div class="segtitle">今日の流れは、<span class="g">4ステップ</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div class="flowrow" style="margin-top:110px"><div class="fchip paper" style="animation:fadeup 0.5s ease-out 2.774000000000001s both">判定<small>申告が必要かどうか</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 6.6910000000000025s both">材料<small>収入と経費をそろえる</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 9.956000000000003s both">下書き<small>AIに整理と下書きを手伝わせる</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 13.546s both">提出<small>本人が確認してe-Taxで</small></div></div><p style="font-size:33px;margin-top:70px;animation:fadeup 0.5s ease-out 18.116s both">いきなり申告書を作り始めない。まず<span class="g">判定</span>、次に材料、最後に提出。</p></div>
+  <div class="stage"><div class="flowrow" style="margin-top:110px"><div class="fchip paper" style="animation:fadeup 0.5s ease-out 2.774000000000001s both">判定<small>申告が必要かどうか</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 6.6910000000000025s both">材料<small>収入と経費をそろえる</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 9.956000000000003s both">下書き<small>AIに整理と下書きを手伝わせる</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 13.546s both">提出<small>本人が確認してe-Taxで</small></div></div><p style="font-size:33px;margin-top:70px;animation:fadeup 0.5s ease-out 17.791s both">いきなり申告書を作り始めない。まず<span class="g">判定</span>、次に材料、最後に提出。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>1/7</span></div><span class="chip on new" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

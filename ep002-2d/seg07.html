@@ -94,25 +94,30 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg070{ 0%,0.000%{opacity:0} 0.250%,4.717%{opacity:1} 4.917%,100%{opacity:0} }
-@keyframes subseg071{ 0%,4.917%{opacity:0} 5.167%,15.873%{opacity:1} 16.073%,100%{opacity:0} }
-@keyframes subseg072{ 0%,16.073%{opacity:0} 16.323%,24.963%{opacity:1} 25.163%,100%{opacity:0} }
-@keyframes subseg073{ 0%,25.163%{opacity:0} 25.413%,30.128%{opacity:1} 30.328%,100%{opacity:0} }
-@keyframes subseg074{ 0%,30.328%{opacity:0} 30.578%,37.916%{opacity:1} 38.116%,100%{opacity:0} }
-@keyframes subseg075{ 0%,38.116%{opacity:0} 38.366%,40.866%{opacity:1} 41.066%,100%{opacity:0} }
-@keyframes subseg076{ 0%,41.066%{opacity:0} 41.316%,52.668%{opacity:1} 52.868%,100%{opacity:0} }
-@keyframes subseg077{ 0%,52.868%{opacity:0} 53.118%,60.456%{opacity:1} 60.656%,100%{opacity:0} }
-@keyframes subseg078{ 0%,60.656%{opacity:0} 60.906%,66.604%{opacity:1} 66.804%,100%{opacity:0} }
-@keyframes subseg079{ 0%,66.804%{opacity:0} 67.054%,74.620%{opacity:1} 74.820%,100%{opacity:0} }
-@keyframes subseg0710{ 0%,74.820%{opacity:0} 75.070%,80.949%{opacity:1} 81.149%,100%{opacity:0} }
-@keyframes subseg0711{ 0%,81.149%{opacity:0} 81.399%,85.456%{opacity:1} 85.656%,100%{opacity:0} }
-@keyframes subseg0712{ 0%,85.656%{opacity:0} 85.906%,90.373%{opacity:1} 90.573%,100%{opacity:0} }
-@keyframes subseg0713{ 0%,90.573%{opacity:0} 90.823%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg070{ 0%,0.000%{opacity:0} 0.250%,5.215%{opacity:1} 5.415%,100%{opacity:0} }
+@keyframes subseg071{ 0%,7.204%{opacity:0} 7.454%,17.330%{opacity:1} 17.530%,100%{opacity:0} }
+@keyframes subseg072{ 0%,17.530%{opacity:0} 17.780%,25.744%{opacity:1} 25.944%,100%{opacity:0} }
+@keyframes subseg073{ 0%,25.944%{opacity:0} 26.194%,30.525%{opacity:1} 30.725%,100%{opacity:0} }
+@keyframes subseg074{ 0%,32.672%{opacity:0} 32.922%,38.068%{opacity:1} 38.268%,100%{opacity:0} }
+@keyframes subseg075{ 0%,40.986%{opacity:0} 41.236%,43.213%{opacity:1} 43.413%,100%{opacity:0} }
+@keyframes subseg076{ 0%,43.413%{opacity:0} 43.663%,52.923%{opacity:1} 53.123%,100%{opacity:0} }
+@keyframes subseg077{ 0%,54.878%{opacity:0} 55.128%,60.913%{opacity:1} 61.113%,100%{opacity:0} }
+@keyframes subseg078{ 0%,62.824%{opacity:0} 63.074%,67.754%{opacity:1} 67.954%,100%{opacity:0} }
+@keyframes subseg079{ 0%,69.770%{opacity:0} 70.020%,75.804%{opacity:1} 76.004%,100%{opacity:0} }
+@keyframes subseg0710{ 0%,76.004%{opacity:0} 76.254%,80.725%{opacity:1} 80.925%,100%{opacity:0} }
+@keyframes subseg0711{ 0%,81.977%{opacity:0} 82.227%,85.356%{opacity:1} 85.556%,100%{opacity:0} }
+@keyframes subseg0712{ 0%,86.450%{opacity:0} 86.700%,90.197%{opacity:1} 90.397%,100%{opacity:0} }
+@keyframes subseg0713{ 0%,92.238%{opacity:0} 92.488%,98.879%{opacity:1} 99.079%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="38.008">
@@ -120,7 +125,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜工程1</div>
   <div class="segtitle">証憑を集めて、<span class="g">読み取る</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div class="pframe" style="right:0;top:0;width:600px;height:338px;animation:fadeup .6s ease-out 0.6s both"><img src="assets/found/S-102_seg02_calculator-desk_1920x1080.jpg" alt=""><span class="credit">実景 Photo: Pexels</span></div><div class="mockwin paper" style="width:1060px;animation:fadeup 0.5s ease-out 0.4s both"><div class="bar2"><span>証憑フォルダ → 読み取り結果</span><span class="dots">●●●</span></div><div style="padding:10px 18px"><table class="pt" style="font-size:29px"><tr style="animation:fadeup 0.5s ease-out 20.093999999999994s both"><td>2026/01/05</td><td>クラウドソーシング売上</td><td class="n">25,000円</td></tr><tr style="animation:fadeup 0.5s ease-out 20.993999999999993s both"><td>2026/01/08</td><td>AIツール利用料</td><td class="n">−1,480円</td></tr><tr style="animation:fadeup 0.5s ease-out 21.893999999999995s both"><td>2026/01/12</td><td>書籍（資料）</td><td class="n">−2,860円</td></tr><tr style="animation:fadeup 0.5s ease-out 22.793999999999993s both"><td>2026/01/20</td><td>通信費（按分前）</td><td class="n">−6,800円</td></tr></table></div></div><div class="card paper" style="width:1060px;margin-top:24px;padding:24px 34px;animation:fadeup 0.5s ease-out 23.05400000000003s both"><p style="font-size:29px"><span class="warnmark">注意：個人情報</span>　マイナンバーや口座番号が写った書類は、そのままAIに投げない。伏せられる情報は伏せる。</p></div></div>
+  <div class="stage"><div class="pframe" style="right:0;top:0;width:600px;height:338px;animation:fadeup .6s ease-out 0.6s both"><img src="assets/found/S-102_seg02_calculator-desk_1920x1080.jpg" alt=""><span class="credit">実景 Photo: Pexels</span></div><div class="mockwin paper" style="width:1060px;animation:fadeup 0.5s ease-out 0.4s both"><div class="bar2"><span>証憑フォルダ → 読み取り結果</span><span class="dots">●●●</span></div><div style="padding:10px 18px"><table class="pt" style="font-size:29px"><tr style="animation:fadeup 0.5s ease-out 20.093999999999994s both"><td>2026/01/05</td><td>クラウドソーシング売上</td><td class="n">25,000円</td></tr><tr style="animation:fadeup 0.5s ease-out 20.993999999999993s both"><td>2026/01/08</td><td>AIツール利用料</td><td class="n">−1,480円</td></tr><tr style="animation:fadeup 0.5s ease-out 21.893999999999995s both"><td>2026/01/12</td><td>書籍（資料）</td><td class="n">−2,860円</td></tr><tr style="animation:fadeup 0.5s ease-out 22.793999999999993s both"><td>2026/01/20</td><td>通信費（按分前）</td><td class="n">−6,800円</td></tr></table></div></div><div class="card paper" style="width:1060px;margin-top:24px;padding:24px 34px;animation:fadeup 0.5s ease-out 23.878s both"><p style="font-size:29px"><span class="warnmark">注意：個人情報</span>　マイナンバーや口座番号が写った書類は、そのままAIに投げない。伏せられる情報は伏せる。</p></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

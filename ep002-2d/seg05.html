@@ -94,24 +94,29 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg050{ 0%,0.000%{opacity:0} 0.250%,4.600%{opacity:1} 4.800%,100%{opacity:0} }
-@keyframes subseg051{ 0%,4.800%{opacity:0} 5.050%,16.201%{opacity:1} 16.401%,100%{opacity:0} }
-@keyframes subseg052{ 0%,16.401%{opacity:0} 16.651%,26.809%{opacity:1} 27.009%,100%{opacity:0} }
-@keyframes subseg053{ 0%,27.009%{opacity:0} 27.259%,36.601%{opacity:1} 36.801%,100%{opacity:0} }
-@keyframes subseg054{ 0%,36.801%{opacity:0} 37.051%,40.201%{opacity:1} 40.401%,100%{opacity:0} }
-@keyframes subseg055{ 0%,40.401%{opacity:0} 40.651%,47.305%{opacity:1} 47.505%,100%{opacity:0} }
-@keyframes subseg056{ 0%,47.505%{opacity:0} 47.755%,53.800%{opacity:1} 54.000%,100%{opacity:0} }
-@keyframes subseg057{ 0%,54.000%{opacity:0} 54.250%,64.601%{opacity:1} 64.801%,100%{opacity:0} }
-@keyframes subseg058{ 0%,64.801%{opacity:0} 65.051%,70.893%{opacity:1} 71.093%,100%{opacity:0} }
-@keyframes subseg059{ 0%,71.093%{opacity:0} 71.343%,78.200%{opacity:1} 78.400%,100%{opacity:0} }
-@keyframes subseg0510{ 0%,78.400%{opacity:0} 78.650%,87.401%{opacity:1} 87.601%,100%{opacity:0} }
-@keyframes subseg0511{ 0%,87.601%{opacity:0} 87.851%,93.000%{opacity:1} 93.200%,100%{opacity:0} }
-@keyframes subseg0512{ 0%,93.200%{opacity:0} 93.450%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg050{ 0%,0.000%{opacity:0} 0.250%,4.171%{opacity:1} 4.371%,100%{opacity:0} }
+@keyframes subseg051{ 0%,6.206%{opacity:0} 6.456%,15.130%{opacity:1} 15.330%,100%{opacity:0} }
+@keyframes subseg052{ 0%,17.065%{opacity:0} 17.315%,27.137%{opacity:1} 27.337%,100%{opacity:0} }
+@keyframes subseg053{ 0%,27.337%{opacity:0} 27.587%,36.618%{opacity:1} 36.818%,100%{opacity:0} }
+@keyframes subseg054{ 0%,38.834%{opacity:0} 39.084%,41.213%{opacity:1} 41.413%,100%{opacity:0} }
+@keyframes subseg055{ 0%,44.438%{opacity:0} 44.688%,49.409%{opacity:1} 49.609%,100%{opacity:0} }
+@keyframes subseg056{ 0%,49.609%{opacity:0} 49.859%,54.138%{opacity:1} 54.338%,100%{opacity:0} }
+@keyframes subseg057{ 0%,56.239%{opacity:0} 56.489%,64.841%{opacity:1} 65.041%,100%{opacity:0} }
+@keyframes subseg058{ 0%,67.446%{opacity:0} 67.696%,72.477%{opacity:1} 72.677%,100%{opacity:0} }
+@keyframes subseg059{ 0%,72.677%{opacity:0} 72.927%,78.552%{opacity:1} 78.752%,100%{opacity:0} }
+@keyframes subseg0510{ 0%,80.735%{opacity:0} 80.985%,88.090%{opacity:1} 88.290%,100%{opacity:0} }
+@keyframes subseg0511{ 0%,89.512%{opacity:0} 89.762%,93.578%{opacity:1} 93.778%,100%{opacity:0} }
+@keyframes subseg0512{ 0%,93.778%{opacity:0} 94.028%,98.759%{opacity:1} 98.959%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="40.333">
@@ -119,7 +124,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜材料</div>
   <div class="segtitle">経費の<span class="g">整理</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:32px;align-items:flex-start"><div style="width:820px;flex:none"><div style="font-size:30px;font-weight:700;color:var(--green);margin-bottom:16px">経費の候補（一般的には）</div><ul class="rows"><li class="paper" style="animation:fadeup 0.5s ease-out 6.615000000000009s both">AIツールやソフトの利用料</li><li class="paper" style="animation:fadeup 0.5s ease-out 6.615000000000009s both">通信費の一部</li><li class="paper" style="animation:fadeup 0.5s ease-out 6.615000000000009s both">仕事に使った書籍代</li><li class="paper" style="animation:fadeup 0.5s ease-out 6.615000000000009s both">外注費</li></ul></div><div style="flex:1"><div class="card paper" style="margin-bottom:24px;animation:fadeup 0.5s ease-out 16.295000000000016s both"><h3 style="font-size:36px"><span class="warnmark">注意 1</span>：按分</h3><p>生活費と混ざるものは、仕事に使った割合で分ける。</p></div><div class="card paper" style="animation:fadeup 0.5s ease-out 26.135999999999996s both"><h3 style="font-size:36px"><span class="warnmark">注意 2</span>：最終判断は個別</h3><p>迷うものはリストに残して、専門家に聞く前提で進める。</p></div></div></div></div>
+  <div class="stage"><div style="display:flex;gap:32px;align-items:flex-start"><div style="width:820px;flex:none"><div style="font-size:30px;font-weight:700;color:var(--green);margin-bottom:16px">経費の候補（一般的には）</div><ul class="rows"><li class="paper" style="animation:fadeup 0.5s ease-out 6.615000000000009s both">AIツールやソフトの利用料</li><li class="paper" style="animation:fadeup 0.5s ease-out 6.615000000000009s both">通信費の一部</li><li class="paper" style="animation:fadeup 0.5s ease-out 6.615000000000009s both">仕事に使った書籍代</li><li class="paper" style="animation:fadeup 0.5s ease-out 6.615000000000009s both">外注費</li></ul></div><div style="flex:1"><div class="card paper" style="margin-bottom:24px;animation:fadeup 0.5s ease-out 17.923s both"><h3 style="font-size:36px"><span class="warnmark">注意 1</span>：按分</h3><p>生活費と混ざるものは、仕事に使った割合で分ける。</p></div><div class="card paper" style="animation:fadeup 0.5s ease-out 27.203s both"><h3 style="font-size:36px"><span class="warnmark">注意 2</span>：最終判断は個別</h3><p>迷うものはリストに残して、専門家に聞く前提で進める。</p></div></div></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>3/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

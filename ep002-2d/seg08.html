@@ -94,28 +94,33 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg080{ 0%,0.000%{opacity:0} 0.250%,4.331%{opacity:1} 4.531%,100%{opacity:0} }
-@keyframes subseg081{ 0%,4.531%{opacity:0} 4.781%,9.008%{opacity:1} 9.208%,100%{opacity:0} }
-@keyframes subseg082{ 0%,9.208%{opacity:0} 9.458%,14.687%{opacity:1} 14.887%,100%{opacity:0} }
-@keyframes subseg083{ 0%,14.887%{opacity:0} 15.137%,18.246%{opacity:1} 18.446%,100%{opacity:0} }
-@keyframes subseg084{ 0%,18.446%{opacity:0} 18.696%,22.130%{opacity:1} 22.330%,100%{opacity:0} }
-@keyframes subseg085{ 0%,22.330%{opacity:0} 22.580%,31.515%{opacity:1} 31.715%,100%{opacity:0} }
-@keyframes subseg086{ 0%,31.715%{opacity:0} 31.965%,40.900%{opacity:1} 41.100%,100%{opacity:0} }
-@keyframes subseg087{ 0%,41.100%{opacity:0} 41.350%,45.754%{opacity:1} 45.954%,100%{opacity:0} }
-@keyframes subseg088{ 0%,45.954%{opacity:0} 46.204%,48.344%{opacity:1} 48.544%,100%{opacity:0} }
-@keyframes subseg089{ 0%,48.544%{opacity:0} 48.794%,53.198%{opacity:1} 53.398%,100%{opacity:0} }
-@keyframes subseg0810{ 0%,53.398%{opacity:0} 53.648%,59.672%{opacity:1} 59.872%,100%{opacity:0} }
-@keyframes subseg0811{ 0%,59.872%{opacity:0} 60.122%,65.495%{opacity:1} 65.695%,100%{opacity:0} }
-@keyframes subseg0812{ 0%,65.695%{opacity:0} 65.945%,74.557%{opacity:1} 74.757%,100%{opacity:0} }
-@keyframes subseg0813{ 0%,74.757%{opacity:0} 75.007%,78.764%{opacity:1} 78.964%,100%{opacity:0} }
-@keyframes subseg0814{ 0%,78.964%{opacity:0} 79.214%,83.295%{opacity:1} 83.495%,100%{opacity:0} }
-@keyframes subseg0815{ 0%,83.495%{opacity:0} 83.745%,90.738%{opacity:1} 90.938%,100%{opacity:0} }
-@keyframes subseg0816{ 0%,90.938%{opacity:0} 91.188%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg080{ 0%,0.000%{opacity:0} 0.250%,3.755%{opacity:1} 3.955%,100%{opacity:0} }
+@keyframes subseg081{ 0%,5.420%{opacity:0} 5.670%,9.402%{opacity:1} 9.602%,100%{opacity:0} }
+@keyframes subseg082{ 0%,9.602%{opacity:0} 9.852%,14.480%{opacity:1} 14.680%,100%{opacity:0} }
+@keyframes subseg083{ 0%,17.384%{opacity:0} 17.634%,18.696%{opacity:1} 18.896%,100%{opacity:0} }
+@keyframes subseg084{ 0%,20.074%{opacity:0} 20.324%,23.144%{opacity:1} 23.344%,100%{opacity:0} }
+@keyframes subseg085{ 0%,23.344%{opacity:0} 23.594%,31.046%{opacity:1} 31.246%,100%{opacity:0} }
+@keyframes subseg086{ 0%,31.476%{opacity:0} 31.726%,40.210%{opacity:1} 40.410%,100%{opacity:0} }
+@keyframes subseg087{ 0%,41.473%{opacity:0} 41.723%,44.355%{opacity:1} 44.555%,100%{opacity:0} }
+@keyframes subseg088{ 0%,45.954%{opacity:0} 46.204%,47.440%{opacity:1} 47.640%,100%{opacity:0} }
+@keyframes subseg089{ 0%,49.086%{opacity:0} 49.336%,52.439%{opacity:1} 52.639%,100%{opacity:0} }
+@keyframes subseg0810{ 0%,54.385%{opacity:0} 54.635%,59.585%{opacity:1} 59.785%,100%{opacity:0} }
+@keyframes subseg0811{ 0%,61.692%{opacity:0} 61.942%,65.648%{opacity:1} 65.848%,100%{opacity:0} }
+@keyframes subseg0812{ 0%,67.594%{opacity:0} 67.844%,73.316%{opacity:1} 73.516%,100%{opacity:0} }
+@keyframes subseg0813{ 0%,74.821%{opacity:0} 75.071%,78.054%{opacity:1} 78.254%,100%{opacity:0} }
+@keyframes subseg0814{ 0%,79.799%{opacity:0} 80.049%,82.952%{opacity:1} 83.152%,100%{opacity:0} }
+@keyframes subseg0815{ 0%,84.256%{opacity:0} 84.506%,90.459%{opacity:1} 90.659%,100%{opacity:0} }
+@keyframes subseg0816{ 0%,91.201%{opacity:0} 91.451%,99.172%{opacity:1} 99.372%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="49.815">
@@ -123,7 +128,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜工程2</div>
   <div class="segtitle">仕分けの<span class="g">下書き</span>はAIに</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="mockwin paper" style="width:1560px;animation:fadeup 0.5s ease-out 7.415999999999997s both"><div class="bar2"><span>指示文の例（プロンプト）</span><span class="dots">●●●</span></div><div class="body" style="font-size:33px">「次の取引一覧について、副業の経費として考えられる勘定科目の候補を付けてください。判断に迷う行は、科目を決めずに『要確認』と書いてください。金額は変更しないでください」</div></div><div class="flowrow" style="margin-top:30px;gap:18px"><div class="fchip paper" style="animation:fadeup 0.5s ease-out 24.182000000000016s both">科目は「候補」として出させる</div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 26.600000000000023s both">迷う行は「要確認」に逃がす</div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 29.82499999999999s both">金額は、絶対に触らせない</div></div><p style="font-size:32px;margin-top:30px;animation:fadeup 0.5s ease-out 45.301000000000045s both">出力された表は、必ず自分の目で1行ずつ確認してください。</p></div>
+  <div class="stage"><div class="mockwin paper" style="width:1560px;animation:fadeup 0.5s ease-out 8.66s both"><div class="bar2"><span>指示文の例（プロンプト）</span><span class="dots">●●●</span></div><div class="body" style="font-size:33px">「次の取引一覧について、副業の経費として考えられる勘定科目の候補を付けてください。判断に迷う行は、科目を決めずに『要確認』と書いてください。金額は変更しないでください」</div></div><div class="flowrow" style="margin-top:30px;gap:18px"><div class="fchip paper" style="animation:fadeup 0.5s ease-out 24.182000000000016s both">科目は「候補」として出させる</div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 26.600000000000023s both">迷う行は「要確認」に逃がす</div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 29.82499999999999s both">金額は、絶対に触らせない</div></div><p style="font-size:32px;margin-top:30px;animation:fadeup 0.5s ease-out 45.432s both">出力された表は、必ず自分の目で1行ずつ確認してください。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

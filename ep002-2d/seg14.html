@@ -94,27 +94,32 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg140{ 0%,0.000%{opacity:0} 0.250%,2.396%{opacity:1} 2.596%,100%{opacity:0} }
-@keyframes subseg141{ 0%,2.596%{opacity:0} 2.846%,11.781%{opacity:1} 11.981%,100%{opacity:0} }
-@keyframes subseg142{ 0%,11.981%{opacity:0} 12.231%,16.249%{opacity:1} 16.449%,100%{opacity:0} }
-@keyframes subseg143{ 0%,16.449%{opacity:0} 16.699%,19.281%{opacity:1} 19.481%,100%{opacity:0} }
-@keyframes subseg144{ 0%,19.481%{opacity:0} 19.731%,29.236%{opacity:1} 29.436%,100%{opacity:0} }
-@keyframes subseg145{ 0%,29.436%{opacity:0} 29.686%,36.597%{opacity:1} 36.797%,100%{opacity:0} }
-@keyframes subseg146{ 0%,36.797%{opacity:0} 37.047%,43.524%{opacity:1} 43.724%,100%{opacity:0} }
-@keyframes subseg147{ 0%,43.724%{opacity:0} 43.974%,52.181%{opacity:1} 52.381%,100%{opacity:0} }
-@keyframes subseg148{ 0%,52.381%{opacity:0} 52.631%,56.511%{opacity:1} 56.711%,100%{opacity:0} }
-@keyframes subseg149{ 0%,56.711%{opacity:0} 56.961%,67.765%{opacity:1} 67.965%,100%{opacity:0} }
-@keyframes subseg1410{ 0%,67.965%{opacity:0} 68.215%,74.691%{opacity:1} 74.891%,100%{opacity:0} }
-@keyframes subseg1411{ 0%,74.891%{opacity:0} 75.141%,81.185%{opacity:1} 81.385%,100%{opacity:0} }
-@keyframes subseg1412{ 0%,81.385%{opacity:0} 81.635%,86.380%{opacity:1} 86.580%,100%{opacity:0} }
-@keyframes subseg1413{ 0%,86.580%{opacity:0} 86.830%,96.336%{opacity:1} 96.536%,100%{opacity:0} }
-@keyframes subseg1414{ 0%,96.536%{opacity:0} 96.786%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
-@keyframes sumw0{ 0%,0.000%{opacity:0} 1.200%,7.084%{opacity:1} 8.084%,100%{opacity:0} }@keyframes sumw1{ 0%,19.481%{opacity:0} 20.681%,26.565%{opacity:1} 27.565%,100%{opacity:0} }@keyframes sumw2{ 0%,29.436%{opacity:0} 30.636%,36.521%{opacity:1} 37.521%,100%{opacity:0} }@keyframes sumw3{ 0%,43.724%{opacity:0} 44.924%,50.808%{opacity:1} 51.808%,100%{opacity:0} }
+@keyframes subseg140{ 0%,0.000%{opacity:0} 0.250%,1.279%{opacity:1} 1.479%,100%{opacity:0} }
+@keyframes subseg141{ 0%,2.073%{opacity:0} 2.323%,11.087%{opacity:1} 11.287%,100%{opacity:0} }
+@keyframes subseg142{ 0%,11.287%{opacity:0} 11.537%,15.474%{opacity:1} 15.674%,100%{opacity:0} }
+@keyframes subseg143{ 0%,16.245%{opacity:0} 16.495%,19.302%{opacity:1} 19.502%,100%{opacity:0} }
+@keyframes subseg144{ 0%,21.523%{opacity:0} 21.773%,29.788%{opacity:1} 29.988%,100%{opacity:0} }
+@keyframes subseg145{ 0%,32.270%{opacity:0} 32.520%,37.395%{opacity:1} 37.595%,100%{opacity:0} }
+@keyframes subseg146{ 0%,37.595%{opacity:0} 37.845%,42.406%{opacity:1} 42.606%,100%{opacity:0} }
+@keyframes subseg147{ 0%,46.680%{opacity:0} 46.930%,52.257%{opacity:1} 52.457%,100%{opacity:0} }
+@keyframes subseg148{ 0%,53.575%{opacity:0} 53.825%,57.512%{opacity:1} 57.712%,100%{opacity:0} }
+@keyframes subseg149{ 0%,58.188%{opacity:0} 58.438%,67.610%{opacity:1} 67.810%,100%{opacity:0} }
+@keyframes subseg1410{ 0%,69.791%{opacity:0} 70.041%,75.105%{opacity:1} 75.305%,100%{opacity:0} }
+@keyframes subseg1411{ 0%,75.305%{opacity:0} 75.555%,80.274%{opacity:1} 80.474%,100%{opacity:0} }
+@keyframes subseg1412{ 0%,81.442%{opacity:0} 81.692%,83.857%{opacity:1} 84.057%,100%{opacity:0} }
+@keyframes subseg1413{ 0%,85.294%{opacity:0} 85.544%,92.638%{opacity:1} 92.838%,100%{opacity:0} }
+@keyframes subseg1414{ 0%,93.188%{opacity:0} 93.438%,96.150%{opacity:1} 96.350%,100%{opacity:0} }
+@keyframes sumw0{ 0%,0.000%{opacity:0} 1.200%,7.084%{opacity:1} 8.084%,100%{opacity:0} }@keyframes sumw1{ 0%,21.523%{opacity:0} 22.723%,28.607%{opacity:1} 29.607%,100%{opacity:0} }@keyframes sumw2{ 0%,32.270%{opacity:0} 33.470%,39.355%{opacity:1} 40.355%,100%{opacity:0} }@keyframes sumw3{ 0%,46.680%{opacity:0} 47.880%,53.764%{opacity:1} 54.764%,100%{opacity:0} }
 .plate{ position:absolute; inset:0; z-index:0; background:url(assets/board-full.png) center/cover no-repeat; }
 .nextcard{ position:absolute; right:110px; bottom:170px; width:600px; z-index:6; padding:26px 32px; }
 .nextcard h3{ margin:0 0 8px; font-size:36px; } .nextcard p{ margin:0; font-size:27px; line-height:1.5; }
@@ -125,8 +130,8 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 <section class="scene" data-duration="42.057">
   <div class="plate"></div>
   <div class="sumline" style="animation:sumw0 42.057s linear both">判定、材料、AIで下書き、本人が確認して提出</div><div class="sumline" style="animation:sumw1 42.057s linear both">20万円ルールは所得税だけの話で、住民税は別</div><div class="sumline" style="animation:sumw2 42.057s linear both">帳簿を付ける習慣が、来年の青色申告への道を作ります</div><div class="sumline" style="animation:sumw3 42.057s linear both">AIは整理と下書きを速くする道具。判断と提出は、本人</div>
-  <div class="disc" style="animation:fadeup 0.5s ease-out 28.58400000000006s both">この動画は一般的な情報の提供で、税務の個別相談ではありません。投資助言でもありません。</div>
-  <div class="nextcard paper" style="animation:fadeup 0.5s ease-out 36.41300000000001s both"><h3>次回予告</h3><p>AI副業の仕組み作りについて、話します。</p></div>
+  <div class="disc" style="animation:fadeup 0.5s ease-out 29.352s both">この動画は一般的な情報の提供で、税務の個別相談ではありません。投資助言でもありません。</div>
+  <div class="nextcard paper" style="animation:fadeup 0.5s ease-out 35.872s both"><h3>次回予告</h3><p>AI副業の仕組み作りについて、話します。</p></div>
   <img class="wm" src="assets/avatar.webp" alt="">
   <div class="sub" style="animation:subseg140 42.057s linear both">まとめます。</div>
 <div class="sub" style="animation:subseg141 42.057s linear both"><span class="g">確定申告</span>の準備は、判定、材料、AIで下書き、</div>

@@ -94,23 +94,28 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg05b0{ 0%,0.000%{opacity:0} 0.250%,5.526%{opacity:1} 5.726%,100%{opacity:0} }
-@keyframes subseg05b1{ 0%,5.726%{opacity:0} 5.976%,16.977%{opacity:1} 17.177%,100%{opacity:0} }
-@keyframes subseg05b2{ 0%,17.177%{opacity:0} 17.427%,26.137%{opacity:1} 26.337%,100%{opacity:0} }
-@keyframes subseg05b3{ 0%,26.337%{opacity:0} 26.587%,33.769%{opacity:1} 33.969%,100%{opacity:0} }
-@keyframes subseg05b4{ 0%,33.969%{opacity:0} 34.219%,45.220%{opacity:1} 45.420%,100%{opacity:0} }
-@keyframes subseg05b5{ 0%,45.420%{opacity:0} 45.670%,53.998%{opacity:1} 54.198%,100%{opacity:0} }
-@keyframes subseg05b6{ 0%,54.198%{opacity:0} 54.448%,61.251%{opacity:1} 61.451%,100%{opacity:0} }
-@keyframes subseg05b7{ 0%,61.451%{opacity:0} 61.701%,66.595%{opacity:1} 66.795%,100%{opacity:0} }
-@keyframes subseg05b8{ 0%,66.795%{opacity:0} 67.045%,75.373%{opacity:1} 75.573%,100%{opacity:0} }
-@keyframes subseg05b9{ 0%,75.573%{opacity:0} 75.823%,84.915%{opacity:1} 85.115%,100%{opacity:0} }
-@keyframes subseg05b10{ 0%,85.115%{opacity:0} 85.365%,91.021%{opacity:1} 91.221%,100%{opacity:0} }
-@keyframes subseg05b11{ 0%,91.221%{opacity:0} 91.471%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg05b0{ 0%,0.000%{opacity:0} 0.250%,4.117%{opacity:1} 4.317%,100%{opacity:0} }
+@keyframes subseg05b1{ 0%,6.594%{opacity:0} 6.844%,17.897%{opacity:1} 18.097%,100%{opacity:0} }
+@keyframes subseg05b2{ 0%,20.303%{opacity:0} 20.553%,26.981%{opacity:1} 27.181%,100%{opacity:0} }
+@keyframes subseg05b3{ 0%,29.126%{opacity:0} 29.376%,34.492%{opacity:1} 34.692%,100%{opacity:0} }
+@keyframes subseg05b4{ 0%,36.621%{opacity:0} 36.871%,45.291%{opacity:1} 45.491%,100%{opacity:0} }
+@keyframes subseg05b5{ 0%,47.294%{opacity:0} 47.544%,53.925%{opacity:1} 54.125%,100%{opacity:0} }
+@keyframes subseg05b6{ 0%,55.832%{opacity:0} 56.082%,61.455%{opacity:1} 61.655%,100%{opacity:0} }
+@keyframes subseg05b7{ 0%,63.090%{opacity:0} 63.340%,66.780%{opacity:1} 66.980%,100%{opacity:0} }
+@keyframes subseg05b8{ 0%,67.217%{opacity:0} 67.467%,75.840%{opacity:1} 76.040%,100%{opacity:0} }
+@keyframes subseg05b9{ 0%,77.605%{opacity:0} 77.855%,84.552%{opacity:1} 84.752%,100%{opacity:0} }
+@keyframes subseg05b10{ 0%,86.666%{opacity:0} 86.916%,91.555%{opacity:1} 91.755%,100%{opacity:0} }
+@keyframes subseg05b11{ 0%,91.755%{opacity:0} 92.005%,98.870%{opacity:1} 99.070%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="42.162">
@@ -118,7 +123,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜保存ルール</div>
   <div class="segtitle">帳簿は<span class="g">7年</span>、書類は<span class="g">5年</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px"><div class="paper" style="flex:1;text-align:center;padding:40px 16px;animation:popin 0.55s ease-out 2.4139999999999873s both"><div style="font-size:30px;font-weight:700;color:var(--muted)">帳簿の保存</div><div class="big">7<span style="font-size:56px">年</span></div></div><div class="paper" style="flex:1;text-align:center;padding:40px 16px;animation:popin 0.55s ease-out 3.213999999999987s both"><div style="font-size:30px;font-weight:700;color:var(--muted)">請求書・領収書などの書類</div><div class="big">5<span style="font-size:56px">年</span></div></div></div><ul class="rows" style="margin-top:30px"><li class="paper" style="animation:fadeup 0.5s ease-out 7.24199999999999s both">感熱紙のレシートは文字が消える<small>写真に撮る習慣が、ここでも効きます</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 14.321999999999974s both">電子データのまま保存する制度もある<small>要件を満たせば紙で残さなくてよい（細かい要件は国税庁の案内へ）</small></li></ul></div>
+  <div class="stage"><div style="display:flex;gap:30px"><div class="paper" style="flex:1;text-align:center;padding:40px 16px;animation:popin 0.55s ease-out 2.78s both"><div style="font-size:30px;font-weight:700;color:var(--muted)">帳簿の保存</div><div class="big">7<span style="font-size:56px">年</span></div></div><div class="paper" style="flex:1;text-align:center;padding:40px 16px;animation:popin 0.55s ease-out 3.58s both"><div style="font-size:30px;font-weight:700;color:var(--muted)">請求書・領収書などの書類</div><div class="big">5<span style="font-size:56px">年</span></div></div></div><ul class="rows" style="margin-top:30px"><li class="paper" style="animation:fadeup 0.5s ease-out 8.56s both">感熱紙のレシートは文字が消える<small>写真に撮る習慣が、ここでも効きます</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 15.44s both">電子データのまま保存する制度もある<small>要件を満たせば紙で残さなくてよい（細かい要件は国税庁の案内へ）</small></li></ul></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>3/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

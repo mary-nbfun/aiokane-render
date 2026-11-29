@@ -94,21 +94,26 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg060{ 0%,0.000%{opacity:0} 0.250%,8.133%{opacity:1} 8.333%,100%{opacity:0} }
-@keyframes subseg061{ 0%,8.333%{opacity:0} 8.583%,11.075%{opacity:1} 11.275%,100%{opacity:0} }
-@keyframes subseg062{ 0%,11.275%{opacity:0} 11.525%,23.818%{opacity:1} 24.018%,100%{opacity:0} }
-@keyframes subseg063{ 0%,24.018%{opacity:0} 24.268%,33.623%{opacity:1} 33.823%,100%{opacity:0} }
-@keyframes subseg064{ 0%,33.823%{opacity:0} 34.073%,46.858%{opacity:1} 47.058%,100%{opacity:0} }
-@keyframes subseg065{ 0%,47.058%{opacity:0} 47.308%,52.078%{opacity:1} 52.278%,100%{opacity:0} }
-@keyframes subseg066{ 0%,52.278%{opacity:0} 52.528%,64.506%{opacity:1} 64.706%,100%{opacity:0} }
-@keyframes subseg067{ 0%,64.706%{opacity:0} 64.956%,73.818%{opacity:1} 74.018%,100%{opacity:0} }
-@keyframes subseg068{ 0%,74.018%{opacity:0} 74.268%,88.525%{opacity:1} 88.725%,100%{opacity:0} }
-@keyframes subseg069{ 0%,88.725%{opacity:0} 88.975%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg060{ 0%,0.000%{opacity:0} 0.250%,5.942%{opacity:1} 6.142%,100%{opacity:0} }
+@keyframes subseg061{ 0%,7.909%{opacity:0} 8.159%,9.776%{opacity:1} 9.976%,100%{opacity:0} }
+@keyframes subseg062{ 0%,12.586%{opacity:0} 12.836%,23.968%{opacity:1} 24.168%,100%{opacity:0} }
+@keyframes subseg063{ 0%,26.126%{opacity:0} 26.376%,34.300%{opacity:1} 34.500%,100%{opacity:0} }
+@keyframes subseg064{ 0%,35.152%{opacity:0} 35.402%,47.976%{opacity:1} 48.176%,100%{opacity:0} }
+@keyframes subseg065{ 0%,48.475%{opacity:0} 48.725%,53.228%{opacity:1} 53.428%,100%{opacity:0} }
+@keyframes subseg066{ 0%,53.428%{opacity:0} 53.678%,65.023%{opacity:1} 65.223%,100%{opacity:0} }
+@keyframes subseg067{ 0%,68.051%{opacity:0} 68.301%,75.192%{opacity:1} 75.392%,100%{opacity:0} }
+@keyframes subseg068{ 0%,77.947%{opacity:0} 78.197%,89.683%{opacity:1} 89.883%,100%{opacity:0} }
+@keyframes subseg069{ 0%,90.400%{opacity:0} 90.650%,98.832%{opacity:1} 99.032%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="36.780">
@@ -116,7 +121,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜AI準備</div>
   <div class="segtitle">AIで進める、<span class="g">4つの工程</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div class="flowrow" style="margin-top:110px"><div class="fchip paper" style="animation:fadeup 0.5s ease-out 4.146999999999991s both">工程1<small>証憑を集めて読み取る</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 8.834000000000003s both">工程2<small>仕分けの下書き</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 12.439999999999998s both">工程3<small>月別集計・内訳書の下書き</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 17.307999999999993s both">工程4<small>作成コーナーの入力材料に</small></div></div><p style="font-size:33px;margin-top:70px;animation:fadeup 0.5s ease-out 23.798999999999978s both">AIは作業を速くします。でも、数字の最終確認と提出は<span class="g">本人</span>です。</p></div>
+  <div class="stage"><div class="flowrow" style="margin-top:110px"><div class="fchip paper" style="animation:fadeup 0.5s ease-out 4.146999999999991s both">工程1<small>証憑を集めて読み取る</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 8.834000000000003s both">工程2<small>仕分けの下書き</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 12.439999999999998s both">工程3<small>月別集計・内訳書の下書き</small></div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 17.307999999999993s both">工程4<small>作成コーナーの入力材料に</small></div></div><p style="font-size:33px;margin-top:70px;animation:fadeup 0.5s ease-out 25.029s both">AIは作業を速くします。でも、数字の最終確認と提出は<span class="g">本人</span>です。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on new" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

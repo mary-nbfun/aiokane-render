@@ -94,27 +94,32 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg13b0{ 0%,0.000%{opacity:0} 0.250%,7.854%{opacity:1} 8.054%,100%{opacity:0} }
-@keyframes subseg13b1{ 0%,8.054%{opacity:0} 8.304%,11.209%{opacity:1} 11.409%,100%{opacity:0} }
-@keyframes subseg13b2{ 0%,11.409%{opacity:0} 11.659%,15.236%{opacity:1} 15.436%,100%{opacity:0} }
-@keyframes subseg13b3{ 0%,15.436%{opacity:0} 15.686%,24.967%{opacity:1} 25.167%,100%{opacity:0} }
-@keyframes subseg13b4{ 0%,25.167%{opacity:0} 25.417%,31.343%{opacity:1} 31.543%,100%{opacity:0} }
-@keyframes subseg13b5{ 0%,31.543%{opacity:0} 31.793%,34.363%{opacity:1} 34.563%,100%{opacity:0} }
-@keyframes subseg13b6{ 0%,34.563%{opacity:0} 34.813%,40.068%{opacity:1} 40.268%,100%{opacity:0} }
-@keyframes subseg13b7{ 0%,40.268%{opacity:0} 40.518%,45.437%{opacity:1} 45.637%,100%{opacity:0} }
-@keyframes subseg13b8{ 0%,45.637%{opacity:0} 45.887%,54.163%{opacity:1} 54.363%,100%{opacity:0} }
-@keyframes subseg13b9{ 0%,54.363%{opacity:0} 54.613%,62.888%{opacity:1} 63.088%,100%{opacity:0} }
-@keyframes subseg13b10{ 0%,63.088%{opacity:0} 63.338%,67.586%{opacity:1} 67.786%,100%{opacity:0} }
-@keyframes subseg13b11{ 0%,67.786%{opacity:0} 68.036%,71.751%{opacity:1} 71.951%,100%{opacity:0} }
-@keyframes subseg13b12{ 0%,71.951%{opacity:0} 72.201%,78.995%{opacity:1} 79.195%,100%{opacity:0} }
-@keyframes subseg13b13{ 0%,79.195%{opacity:0} 79.445%,88.726%{opacity:1} 88.926%,100%{opacity:0} }
-@keyframes subseg13b14{ 0%,88.926%{opacity:0} 89.176%,94.689%{opacity:1} 94.889%,100%{opacity:0} }
-@keyframes subseg13b15{ 0%,94.889%{opacity:0} 95.139%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg13b0{ 0%,0.000%{opacity:0} 0.250%,5.666%{opacity:1} 5.866%,100%{opacity:0} }
+@keyframes subseg13b1{ 0%,6.039%{opacity:0} 6.289%,10.935%{opacity:1} 11.135%,100%{opacity:0} }
+@keyframes subseg13b2{ 0%,12.689%{opacity:0} 12.939%,16.224%{opacity:1} 16.424%,100%{opacity:0} }
+@keyframes subseg13b3{ 0%,17.007%{opacity:0} 17.257%,24.980%{opacity:1} 25.180%,100%{opacity:0} }
+@keyframes subseg13b4{ 0%,27.026%{opacity:0} 27.276%,31.036%{opacity:1} 31.236%,100%{opacity:0} }
+@keyframes subseg13b5{ 0%,31.387%{opacity:0} 31.637%,34.512%{opacity:1} 34.712%,100%{opacity:0} }
+@keyframes subseg13b6{ 0%,37.044%{opacity:0} 37.294%,40.793%{opacity:1} 40.993%,100%{opacity:0} }
+@keyframes subseg13b7{ 0%,40.993%{opacity:0} 41.243%,44.509%{opacity:1} 44.709%,100%{opacity:0} }
+@keyframes subseg13b8{ 0%,44.860%{opacity:0} 45.110%,54.074%{opacity:1} 54.274%,100%{opacity:0} }
+@keyframes subseg13b9{ 0%,57.038%{opacity:0} 57.288%,62.004%{opacity:1} 62.204%,100%{opacity:0} }
+@keyframes subseg13b10{ 0%,62.435%{opacity:0} 62.685%,67.374%{opacity:1} 67.574%,100%{opacity:0} }
+@keyframes subseg13b11{ 0%,69.258%{opacity:0} 69.508%,72.779%{opacity:1} 72.979%,100%{opacity:0} }
+@keyframes subseg13b12{ 0%,72.979%{opacity:0} 73.229%,79.249%{opacity:1} 79.449%,100%{opacity:0} }
+@keyframes subseg13b13{ 0%,80.659%{opacity:0} 80.909%,87.994%{opacity:1} 88.194%,100%{opacity:0} }
+@keyframes subseg13b14{ 0%,88.561%{opacity:0} 88.811%,94.003%{opacity:1} 94.203%,100%{opacity:0} }
+@keyframes subseg13b15{ 0%,94.203%{opacity:0} 94.453%,98.839%{opacity:1} 99.039%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="46.315">
@@ -122,7 +127,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜詰まり</div>
   <div class="segtitle">詰まりポイントを<span class="g">3つ</span>、先に潰す</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 3.730000000000018s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">詰まり 1</div><h3 style="font-size:38px">源泉徴収票</h3><p>本業の給与分が必要です。手元にない方は、会社の担当部署に早めに声をかけてください。再発行には時間がかかります。</p></div><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 14.609000000000037s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">詰まり 2</div><h3 style="font-size:38px">支払調書</h3><p>出ないこともあります。その場合は、売上レポートや入金記録が材料になります。調書がなくても申告はできます。</p></div><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 29.21900000000005s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">詰まり 3</div><h3 style="font-size:38px">マイナンバーカード</h3><p>暗証番号と有効期限を事前に確認しておく。当日に期限切れが分かるのが、一番もったいない詰まり方です。</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 41.186000000000035s both">この3つは、作業の速さとは関係なく、<span class="g">準備の順番</span>だけで回避できます。</p></div>
+  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 3.730000000000018s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">詰まり 1</div><h3 style="font-size:38px">源泉徴収票</h3><p>本業の給与分が必要です。手元にない方は、会社の担当部署に早めに声をかけてください。再発行には時間がかかります。</p></div><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 14.609000000000037s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">詰まり 2</div><h3 style="font-size:38px">支払調書</h3><p>出ないこともあります。その場合は、売上レポートや入金記録が材料になります。調書がなくても申告はできます。</p></div><div class="card paper" style="width:520px;animation:popin 0.55s ease-out 29.21900000000005s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">詰まり 3</div><h3 style="font-size:38px">マイナンバーカード</h3><p>暗証番号と有効期限を事前に確認しておく。当日に期限切れが分かるのが、一番もったいない詰まり方です。</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 41.017s both">この3つは、作業の速さとは関係なく、<span class="g">準備の順番</span>だけで回避できます。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>7/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip on gold" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

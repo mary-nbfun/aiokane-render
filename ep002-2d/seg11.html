@@ -94,28 +94,33 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .snapframe .stitle{ font-size:29px; font-weight:800; margin-bottom:8px; }
 .snapframe .snote{ font-size:23px; color:var(--muted); line-height:1.5; }
 .srcstrip{ font-size:22px; color:var(--muted); margin-top:10px; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.s03c{ padding:26px 30px; }
+.s03c p{ font-size:29px; line-height:1.45; }
 @keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
 @keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg110{ 0%,0.000%{opacity:0} 0.250%,3.170%{opacity:1} 3.370%,100%{opacity:0} }
-@keyframes subseg111{ 0%,3.370%{opacity:0} 3.620%,6.739%{opacity:1} 6.939%,100%{opacity:0} }
-@keyframes subseg112{ 0%,6.939%{opacity:0} 7.189%,16.258%{opacity:1} 16.458%,100%{opacity:0} }
-@keyframes subseg113{ 0%,16.458%{opacity:0} 16.708%,20.025%{opacity:1} 20.225%,100%{opacity:0} }
-@keyframes subseg114{ 0%,20.225%{opacity:0} 20.475%,25.269%{opacity:1} 25.469%,100%{opacity:0} }
-@keyframes subseg115{ 0%,25.469%{opacity:0} 25.719%,31.636%{opacity:1} 31.836%,100%{opacity:0} }
-@keyframes subseg116{ 0%,31.836%{opacity:0} 32.086%,38.376%{opacity:1} 38.576%,100%{opacity:0} }
-@keyframes subseg117{ 0%,38.576%{opacity:0} 38.826%,44.369%{opacity:1} 44.569%,100%{opacity:0} }
-@keyframes subseg118{ 0%,44.569%{opacity:0} 44.819%,49.987%{opacity:1} 50.187%,100%{opacity:0} }
-@keyframes subseg119{ 0%,50.187%{opacity:0} 50.437%,52.691%{opacity:1} 52.891%,100%{opacity:0} }
-@keyframes subseg1110{ 0%,52.891%{opacity:0} 53.141%,62.348%{opacity:1} 62.548%,100%{opacity:0} }
-@keyframes subseg1111{ 0%,62.548%{opacity:0} 62.798%,70.587%{opacity:1} 70.787%,100%{opacity:0} }
-@keyframes subseg1112{ 0%,70.787%{opacity:0} 71.037%,78.077%{opacity:1} 78.277%,100%{opacity:0} }
-@keyframes subseg1113{ 0%,78.277%{opacity:0} 78.527%,82.197%{opacity:1} 82.397%,100%{opacity:0} }
-@keyframes subseg1114{ 0%,82.397%{opacity:0} 82.647%,90.062%{opacity:1} 90.262%,100%{opacity:0} }
-@keyframes subseg1115{ 0%,90.262%{opacity:0} 90.512%,94.182%{opacity:1} 94.382%,100%{opacity:0} }
-@keyframes subseg1116{ 0%,94.382%{opacity:0} 94.632%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+@keyframes subseg110{ 0%,0.000%{opacity:0} 0.250%,3.470%{opacity:1} 3.670%,100%{opacity:0} }
+@keyframes subseg111{ 0%,5.898%{opacity:0} 6.148%,9.030%{opacity:1} 9.230%,100%{opacity:0} }
+@keyframes subseg112{ 0%,9.230%{opacity:0} 9.480%,17.913%{opacity:1} 18.113%,100%{opacity:0} }
+@keyframes subseg113{ 0%,18.113%{opacity:0} 18.363%,21.429%{opacity:1} 21.629%,100%{opacity:0} }
+@keyframes subseg114{ 0%,24.073%{opacity:0} 24.323%,27.452%{opacity:1} 27.652%,100%{opacity:0} }
+@keyframes subseg115{ 0%,27.652%{opacity:0} 27.902%,31.797%{opacity:1} 31.997%,100%{opacity:0} }
+@keyframes subseg116{ 0%,33.928%{opacity:0} 34.178%,39.307%{opacity:1} 39.507%,100%{opacity:0} }
+@keyframes subseg117{ 0%,40.664%{opacity:0} 40.914%,44.970%{opacity:1} 45.170%,100%{opacity:0} }
+@keyframes subseg118{ 0%,46.805%{opacity:0} 47.055%,50.963%{opacity:1} 51.163%,100%{opacity:0} }
+@keyframes subseg119{ 0%,53.193%{opacity:0} 53.443%,54.896%{opacity:1} 55.096%,100%{opacity:0} }
+@keyframes subseg1110{ 0%,55.096%{opacity:0} 55.346%,61.692%{opacity:1} 61.892%,100%{opacity:0} }
+@keyframes subseg1111{ 0%,64.138%{opacity:0} 64.388%,70.151%{opacity:1} 70.351%,100%{opacity:0} }
+@keyframes subseg1112{ 0%,70.351%{opacity:0} 70.601%,75.799%{opacity:1} 75.999%,100%{opacity:0} }
+@keyframes subseg1113{ 0%,75.999%{opacity:0} 76.249%,78.906%{opacity:1} 79.106%,100%{opacity:0} }
+@keyframes subseg1114{ 0%,81.273%{opacity:0} 81.523%,88.083%{opacity:1} 88.283%,100%{opacity:0} }
+@keyframes subseg1115{ 0%,88.283%{opacity:0} 88.533%,91.755%{opacity:1} 91.955%,100%{opacity:0} }
+@keyframes subseg1116{ 0%,94.778%{opacity:0} 95.028%,99.060%{opacity:1} 99.260%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="40.385">
@@ -123,7 +128,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">EP002｜工程4</div>
   <div class="segtitle">提出は、<span class="g">本人</span>がe-Taxで</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="flowrow"><div class="fchip paper" style="animation:fadeup 0.5s ease-out 1.36099999999999s both">作成コーナーで申告書を作る</div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 15.57899999999995s both">入力するのは本人</div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 17.999000000000024s both">送信ボタンを押すのも本人</div></div><div style="display:flex;gap:28px;margin-top:30px;align-items:flex-start"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 25.25999999999999s both"><h3 style="font-size:36px"><span class="warnmark">注意</span>：代行をうたうサービス</h3><p>AIサービスが代わりに提出することはありません。代行は税理士の業務範囲に関わる話です。近づかないでください。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 33.275999999999954s both"><h3 style="font-size:36px">提出が済んだら</h3><p>受信通知と申告書の控えを、必ず保存しておきます。</p></div></div></div>
+  <div class="stage"><div class="flowrow"><div class="fchip paper" style="animation:fadeup 0.5s ease-out 1.36099999999999s both">作成コーナーで申告書を作る</div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 15.57899999999995s both">入力するのは本人</div><div class="conn"></div><div class="fchip paper" style="animation:fadeup 0.5s ease-out 17.999000000000024s both">送信ボタンを押すのも本人</div></div><div style="display:flex;gap:28px;margin-top:30px;align-items:flex-start"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 25.902s both"><h3 style="font-size:36px"><span class="warnmark">注意</span>：代行をうたうサービス</h3><p>AIサービスが代わりに提出することはありません。代行は税理士の業務範囲に関わる話です。近づかないでください。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 32.822s both"><h3 style="font-size:36px">提出が済んだら</h3><p>受信通知と申告書の控えを、必ず保存しておきます。</p></div></div><div class="snapframe paper" style="width:1500px;margin-top:24px;margin-left:200px;animation:fadeup 0.5s ease-out 3.685s both"><div class="bar2"><span>国税庁ウェブサイト</span><span class="dots">●●●</span></div><div class="snapimg" style="height:200px"><img src="assets/snap-keisan.png" alt="" style="object-position:50% 0%"></div><div class="srcbar">出典：国税庁「確定申告書等作成コーナー」公式トップ／2026年11月29日閲覧</div></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>6/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on new" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">
