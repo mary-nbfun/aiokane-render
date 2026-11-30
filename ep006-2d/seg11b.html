@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- seg11b — givemotion composition, 36.78s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+/* official-snapshot frame (L1): real nta.go.jp captures, shown as-is */
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+/* receipt mock (seg08/08b): clearly a sample, no personal information */
+.receipt{ background:#fdfaf2; padding:30px 36px; position:relative;
+          box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+          inset 0 0 0 2px rgba(46,42,38,.16); }
+.receipt .rhead{ text-align:center; font-size:34px; font-weight:800; letter-spacing:.4em; }
+.receipt .rrow{ display:flex; justify-content:space-between; font-size:29px; padding:9px 2px;
+                border-bottom:2px dashed rgba(46,42,38,.28); }
+.receipt .rrow b{ font-variant-numeric:tabular-nums; }
+.receipt .stamp{ position:absolute; right:26px; top:64px; font-size:30px; font-weight:800; color:var(--warn);
+                 border:4px solid var(--warn); border-radius:8px; padding:2px 12px; transform:rotate(10deg); opacity:.85; }
+/* AI mock window (seg11) */
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .bar2{ background:var(--green); color:#f8f2e2; padding:16px 28px; font-size:28px; font-weight:700;
+                display:flex; justify-content:space-between; }
+.mockwin .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .body{ padding:26px 34px; font-size:30px; line-height:1.55; }
+.mockwin .mrow{ display:flex; justify-content:space-between; padding:10px 2px; border-bottom:2px solid rgba(46,42,38,.14); font-variant-numeric:tabular-nums; }
+.mockwin .mtag{ font-size:24px; font-weight:700; color:var(--green); border:2px solid var(--green); border-radius:6px; padding:1px 12px; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg11b0{ 0%,0.011%{opacity:0} 0.261%,8.620%{opacity:1} 8.820%,100%{opacity:0} }
+@keyframes subseg11b1{ 0%,8.820%{opacity:0} 9.070%,18.237%{opacity:1} 18.437%,100%{opacity:0} }
+@keyframes subseg11b2{ 0%,18.437%{opacity:0} 18.687%,23.158%{opacity:1} 23.358%,100%{opacity:0} }
+@keyframes subseg11b3{ 0%,23.358%{opacity:0} 23.608%,34.172%{opacity:1} 34.372%,100%{opacity:0} }
+@keyframes subseg11b4{ 0%,34.372%{opacity:0} 34.622%,44.743%{opacity:1} 44.943%,100%{opacity:0} }
+@keyframes subseg11b5{ 0%,44.943%{opacity:0} 45.193%,48.269%{opacity:1} 48.469%,100%{opacity:0} }
+@keyframes subseg11b6{ 0%,48.469%{opacity:0} 48.719%,59.721%{opacity:1} 59.921%,100%{opacity:0} }
+@keyframes subseg11b7{ 0%,59.921%{opacity:0} 60.171%,70.294%{opacity:1} 70.494%,100%{opacity:0} }
+@keyframes subseg11b8{ 0%,70.494%{opacity:0} 70.744%,73.378%{opacity:1} 73.578%,100%{opacity:0} }
+@keyframes subseg11b9{ 0%,73.578%{opacity:0} 73.828%,84.392%{opacity:1} 84.592%,100%{opacity:0} }
+@keyframes subseg11b10{ 0%,84.592%{opacity:0} 84.842%,89.238%{opacity:1} 89.438%,100%{opacity:0} }
+@keyframes subseg11b11{ 0%,89.438%{opacity:0} 89.688%,99.811%{opacity:1} 100.011%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="36.780">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">AIの使い方</div>
+  <div class="segtitle"><span class="g">3段階</span>で任せる</div>
+  <div class="headrule"></div>
+  <div class="stage"><div class="flowrow"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 3.244000000000028s both">段階 1：一覧を作らせる<small>レシートの写真から、日付・金額・店名の一覧へ</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 8.591000000000008s both">段階 2：仕分けの下書き<small>その一覧を、費目ごとに分ける下書きへ</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 12.642000000000053s both">段階 3：計算だけをやらせる<small>按分の割合を決めたら、計算はAIに</small></div></div><div style="display:flex;gap:28px;margin-top:40px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 17.826999999999998s both"><h3 style="font-size:36px">AIがやること</h3><p>転記と、仕分けの下書きと、計算。作業の速さは上がります。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 22.038999999999987s both"><h3 style="font-size:36px">人間がやること</h3><p>費目の判断と、按分の根拠決めと、最終確認。判断の責任は移りません。</p></div></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>7/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip on" style="animation-delay:0.5s">7</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg11b0 36.780s linear both">AIの使い方を、もう1段具体的にします。</div>
+<div class="sub" style="animation:subseg11b1 36.780s linear both"><span class="g">1年</span>分のレシートの写真を渡して、日付、金額、</div>
+<div class="sub" style="animation:subseg11b2 36.780s linear both">店名の一覧を作らせる。</div>
+<div class="sub" style="animation:subseg11b3 36.780s linear both">次に、その一覧を費目ごとに分ける下書きを作らせる。</div>
+<div class="sub" style="animation:subseg11b4 36.780s linear both">按分の割合を決めたら、計算だけをAIにやらせる。</div>
+<div class="sub" style="animation:subseg11b5 36.780s linear both">この3段階です。</div>
+<div class="sub" style="animation:subseg11b6 36.780s linear both">AIがやるのは、転記と、仕分けの下書きと、計算です。</div>
+<div class="sub" style="animation:subseg11b7 36.780s linear both">人間がやるのは、費目の判断と、按分の根拠決めと、</div>
+<div class="sub" style="animation:subseg11b8 36.780s linear both">最終確認です。</div>
+<div class="sub" style="animation:subseg11b9 36.780s linear both">作業の速さは上がりますが、判断の責任は移りません。</div>
+<div class="sub" style="animation:subseg11b10 36.780s linear both">道具が便利になるほど、</div>
+<div class="sub" style="animation:subseg11b11 36.780s linear both">この線引きを先に決めておくことが大事になります。</div>
+</section></main></body></html>
