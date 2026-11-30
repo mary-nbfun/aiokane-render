@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg07 — givemotion composition, 40.15s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg07 — givemotion composition, 40.15s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,27 +87,27 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg070{ 0%,2.202%{opacity:0} 2.452%,7.015%{opacity:1} 7.215%,100%{opacity:0} }
-@keyframes subseg071{ 0%,7.215%{opacity:0} 7.465%,12.548%{opacity:1} 12.748%,100%{opacity:0} }
-@keyframes subseg072{ 0%,12.748%{opacity:0} 12.998%,21.770%{opacity:1} 21.970%,100%{opacity:0} }
-@keyframes subseg073{ 0%,21.970%{opacity:0} 22.220%,31.880%{opacity:1} 32.080%,100%{opacity:0} }
-@keyframes subseg074{ 0%,32.080%{opacity:0} 32.330%,36.893%{opacity:1} 37.093%,100%{opacity:0} }
-@keyframes subseg075{ 0%,37.093%{opacity:0} 37.343%,49.327%{opacity:1} 49.527%,100%{opacity:0} }
-@keyframes subseg076{ 0%,49.527%{opacity:0} 49.777%,59.150%{opacity:1} 59.350%,100%{opacity:0} }
-@keyframes subseg077{ 0%,59.350%{opacity:0} 59.600%,69.260%{opacity:1} 69.460%,100%{opacity:0} }
-@keyframes subseg078{ 0%,69.460%{opacity:0} 69.710%,76.677%{opacity:1} 76.877%,100%{opacity:0} }
-@keyframes subseg079{ 0%,76.877%{opacity:0} 77.127%,86.707%{opacity:1} 86.907%,100%{opacity:0} }
-@keyframes subseg0710{ 0%,86.907%{opacity:0} 87.157%,94.002%{opacity:1} 94.202%,100%{opacity:0} }
-@keyframes subseg0711{ 0%,94.202%{opacity:0} 94.452%,99.015%{opacity:1} 99.215%,100%{opacity:0} }
-@keyframes subseg0712{ 0%,99.303%{opacity:0} 99.553%,106.423%{opacity:1} 106.623%,100%{opacity:0} }
+@keyframes subseg070{ 0%,4.707%{opacity:0} 4.957%,9.514%{opacity:1} 9.714%,100%{opacity:0} }
+@keyframes subseg071{ 0%,13.225%{opacity:0} 13.475%,17.079%{opacity:1} 17.279%,100%{opacity:0} }
+@keyframes subseg072{ 0%,17.279%{opacity:0} 17.529%,23.835%{opacity:1} 24.035%,100%{opacity:0} }
+@keyframes subseg073{ 0%,26.476%{opacity:0} 26.726%,35.989%{opacity:1} 36.189%,100%{opacity:0} }
+@keyframes subseg074{ 0%,37.136%{opacity:0} 37.386%,40.654%{opacity:1} 40.854%,100%{opacity:0} }
+@keyframes subseg075{ 0%,42.316%{opacity:0} 42.566%,51.730%{opacity:1} 51.930%,100%{opacity:0} }
+@keyframes subseg076{ 0%,54.570%{opacity:0} 54.820%,59.999%{opacity:1} 60.199%,100%{opacity:0} }
+@keyframes subseg077{ 0%,61.694%{opacity:0} 61.944%,70.286%{opacity:1} 70.486%,100%{opacity:0} }
+@keyframes subseg078{ 0%,72.553%{opacity:0} 72.803%,77.284%{opacity:1} 77.484%,100%{opacity:0} }
+@keyframes subseg079{ 0%,78.879%{opacity:0} 79.129%,87.347%{opacity:1} 87.547%,100%{opacity:0} }
+@keyframes subseg0710{ 0%,88.842%{opacity:0} 89.092%,93.374%{opacity:1} 93.574%,100%{opacity:0} }
+@keyframes subseg0711{ 0%,94.969%{opacity:0} 95.219%,99.103%{opacity:1} 99.303%,100%{opacity:0} }
+@keyframes subseg0712{ 0%,101.494%{opacity:0} 101.744%,105.802%{opacity:1} 106.002%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="40.150">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜型</div>
+  <div class="kicker">型</div>
   <div class="segtitle">型は、<span class="g">3つ</span>決めておく</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="flowrow" style="margin-top:60px"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 8.821000000000026s both">プロンプトの型<small>下書きを作る型</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 8.821000000000026s both">構成の型<small>組み立ての型</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 8.821000000000026s both">チェックの型<small>仕上げを確認する型</small></div></div><p style="font-size:33px;margin-top:56px;animation:fadeup 0.5s ease-out 19.88499999999999s both">型があると、1件にかかる時間は下がります。下がった時間で、もう1件受けるか、型を磨くか選べます。</p><p style="font-size:33px;margin-top:6px;animation:fadeup 0.5s ease-out 27.888000000000034s both">AIが効くのは、この層です。下書きはAI、<span class="g">仕上げは人間</span>——この線は前回と同じです。</p></div>
+  <div class="stage"><div class="flowrow" style="margin-top:60px"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 8.821000000000026s both">プロンプトの型<small>下書きを作る型</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 8.821000000000026s both">構成の型<small>組み立ての型</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 8.821000000000026s both">チェックの型<small>仕上げを確認する型</small></div></div><p style="font-size:33px;margin-top:56px;animation:fadeup 0.5s ease-out 19.88499999999999s both">型があると、1件にかかる時間は下がります。下がった時間で、もう1件受けるか、型を磨くか選べます。</p><p style="font-size:33px;margin-top:6px;animation:fadeup 0.5s ease-out 29.13s both">AIが効くのは、この層です。下書きはAI、<span class="g">仕上げは人間</span>——この線は前回と同じです。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

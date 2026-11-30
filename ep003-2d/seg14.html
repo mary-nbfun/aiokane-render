@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- EP003 seg14 (まとめ・免責) — overlay composition: plate = exported EP003 3D full board (assets/board-full.png).
+<!-- seg14 (まとめ・免責) — overlay composition: plate = exported 3D full board (assets/board-full.png).
      The completed board holds for screenshots; the 免責 line and 次回予告 follow the narration. -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -85,19 +85,19 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg140{ 0%,0.649%{opacity:0} 0.899%,11.619%{opacity:1} 11.819%,100%{opacity:0} }
-@keyframes subseg141{ 0%,11.819%{opacity:0} 12.069%,22.889%{opacity:1} 23.089%,100%{opacity:0} }
-@keyframes subseg142{ 0%,23.089%{opacity:0} 23.339%,31.512%{opacity:1} 31.712%,100%{opacity:0} }
-@keyframes subseg143{ 0%,31.712%{opacity:0} 31.962%,42.733%{opacity:1} 42.933%,100%{opacity:0} }
-@keyframes subseg144{ 0%,42.933%{opacity:0} 43.183%,48.463%{opacity:1} 48.663%,100%{opacity:0} }
-@keyframes subseg145{ 0%,48.663%{opacity:0} 48.913%,54.195%{opacity:1} 54.395%,100%{opacity:0} }
-@keyframes subseg146{ 0%,54.395%{opacity:0} 54.645%,59.732%{opacity:1} 59.932%,100%{opacity:0} }
-@keyframes subseg147{ 0%,59.932%{opacity:0} 60.182%,68.207%{opacity:1} 68.407%,100%{opacity:0} }
-@keyframes subseg148{ 0%,68.407%{opacity:0} 68.657%,74.136%{opacity:1} 74.336%,100%{opacity:0} }
-@keyframes subseg149{ 0%,74.336%{opacity:0} 74.586%,88.295%{opacity:1} 88.495%,100%{opacity:0} }
-@keyframes subseg1410{ 0%,88.495%{opacity:0} 88.745%,91.086%{opacity:1} 91.286%,100%{opacity:0} }
-@keyframes subseg1411{ 0%,91.286%{opacity:0} 91.536%,99.417%{opacity:1} 99.617%,100%{opacity:0} }
-@keyframes sumw0{ 0%,0.649%{opacity:0} 1.849%,9.283%{opacity:1} 10.283%,100%{opacity:0} }@keyframes sumw1{ 0%,11.819%{opacity:0} 13.019%,20.454%{opacity:1} 21.454%,100%{opacity:0} }@keyframes sumw2{ 0%,23.089%{opacity:0} 24.289%,31.723%{opacity:1} 32.723%,100%{opacity:0} }@keyframes sumw3{ 0%,31.712%{opacity:0} 32.912%,40.346%{opacity:1} 41.346%,100%{opacity:0} }
+@keyframes subseg140{ 0%,3.032%{opacity:0} 3.282%,10.276%{opacity:1} 10.476%,100%{opacity:0} }
+@keyframes subseg141{ 0%,12.836%{opacity:0} 13.086%,23.498%{opacity:1} 23.698%,100%{opacity:0} }
+@keyframes subseg142{ 0%,26.778%{opacity:0} 27.028%,33.294%{opacity:1} 33.494%,100%{opacity:0} }
+@keyframes subseg143{ 0%,34.032%{opacity:0} 34.282%,44.033%{opacity:1} 44.233%,100%{opacity:0} }
+@keyframes subseg144{ 0%,44.857%{opacity:0} 45.107%,50.438%{opacity:1} 50.638%,100%{opacity:0} }
+@keyframes subseg145{ 0%,52.848%{opacity:0} 53.098%,57.182%{opacity:1} 57.382%,100%{opacity:0} }
+@keyframes subseg146{ 0%,59.082%{opacity:0} 59.332%,62.282%{opacity:1} 62.482%,100%{opacity:0} }
+@keyframes subseg147{ 0%,63.049%{opacity:0} 63.299%,70.897%{opacity:1} 71.097%,100%{opacity:0} }
+@keyframes subseg148{ 0%,72.627%{opacity:0} 72.877%,77.584%{opacity:1} 77.784%,100%{opacity:0} }
+@keyframes subseg149{ 0%,78.067%{opacity:0} 78.317%,90.024%{opacity:1} 90.224%,100%{opacity:0} }
+@keyframes subseg1410{ 0%,93.313%{opacity:0} 93.563%,94.246%{opacity:1} 94.446%,100%{opacity:0} }
+@keyframes subseg1411{ 0%,94.899%{opacity:0} 95.149%,98.652%{opacity:1} 98.852%,100%{opacity:0} }
+@keyframes sumw0{ 0%,3.032%{opacity:0} 4.232%,11.666%{opacity:1} 12.666%,100%{opacity:0} }@keyframes sumw1{ 0%,12.836%{opacity:0} 14.036%,21.471%{opacity:1} 22.471%,100%{opacity:0} }@keyframes sumw2{ 0%,26.778%{opacity:0} 27.978%,35.413%{opacity:1} 36.413%,100%{opacity:0} }@keyframes sumw3{ 0%,34.032%{opacity:0} 35.232%,42.667%{opacity:1} 43.667%,100%{opacity:0} }
 .plate{ position:absolute; inset:0; z-index:0; background:url(assets/board-full.png) center/cover no-repeat; }
 .nextcard{ position:absolute; right:110px; bottom:170px; width:600px; z-index:6; padding:26px 32px; }
 .nextcard h3{ margin:0 0 8px; font-size:36px; } .nextcard p{ margin:0; font-size:27px; line-height:1.5; }
@@ -108,8 +108,8 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 <section class="scene" data-duration="35.290">
   <div class="plate"></div>
   <div class="sumline" style="animation:sumw0 35.290s linear both">頑張り型は、時間の切り売りで止まります</div><div class="sumline" style="animation:sumw1 35.290s linear both">仕組みは、入口・型・受け皿の3層で作ります</div><div class="sumline" style="animation:sumw2 35.290s linear both">型は、1件の仕事の経験から抜くものです</div><div class="sumline" style="animation:sumw3 35.290s linear both">効果は、売上より先に時間の数字に現れます</div>
-  <div class="disc" style="animation:fadeup 0.5s ease-out 21.149999999999977s both">この動画の数字は、目標と試算です。収益を保証するものではありません。お金の判断は、ご自身で、公式の情報も確認してお願いします。</div>
-  <div class="nextcard paper" style="animation:fadeup 0.5s ease-out 15.150999999999954s both"><h3>次回予告</h3><p>家計の話をします。AIで家計簿が続く仕組み——節約の第一歩です。</p></div>
+  <div class="disc" style="animation:fadeup 0.5s ease-out 22.25s both">この動画の数字は、目標と試算です。収益を保証するものではありません。お金の判断は、ご自身で、公式の情報も確認してお願いします。</div>
+  <div class="nextcard paper" style="animation:fadeup 0.5s ease-out 15.83s both"><h3>次回予告</h3><p>家計の話をします。AIで家計簿が続く仕組み——節約の第一歩です。</p></div>
   <img class="wm" src="assets/avatar.webp" alt="">
   <div class="sub" style="animation:subseg140 35.290s linear both">頑張り型は、時間の切り売りで止まります。</div>
 <div class="sub" style="animation:subseg141 35.290s linear both"><span class="g">仕組み</span>は、<span class="g">入口</span>、型、<span class="g">受け皿</span>の3層で作ります。</div>

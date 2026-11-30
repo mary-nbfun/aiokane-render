@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg02 — givemotion composition, 29.60s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg02 — givemotion composition, 29.60s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,25 +87,25 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg020{ 0%,2.919%{opacity:0} 3.169%,12.841%{opacity:1} 13.041%,100%{opacity:0} }
-@keyframes subseg021{ 0%,13.041%{opacity:0} 13.291%,19.344%{opacity:1} 19.544%,100%{opacity:0} }
-@keyframes subseg022{ 0%,19.544%{opacity:0} 19.794%,29.675%{opacity:1} 29.875%,100%{opacity:0} }
-@keyframes subseg023{ 0%,29.875%{opacity:0} 30.125%,36.232%{opacity:1} 36.432%,100%{opacity:0} }
-@keyframes subseg024{ 0%,36.432%{opacity:0} 36.682%,43.205%{opacity:1} 43.405%,100%{opacity:0} }
-@keyframes subseg025{ 0%,43.405%{opacity:0} 43.655%,53.327%{opacity:1} 53.527%,100%{opacity:0} }
-@keyframes subseg026{ 0%,53.527%{opacity:0} 53.777%,66.702%{opacity:1} 66.902%,100%{opacity:0} }
-@keyframes subseg027{ 0%,66.902%{opacity:0} 67.152%,76.824%{opacity:1} 77.024%,100%{opacity:0} }
-@keyframes subseg028{ 0%,77.024%{opacity:0} 77.274%,88.024%{opacity:1} 88.224%,100%{opacity:0} }
-@keyframes subseg029{ 0%,88.224%{opacity:0} 88.474%,97.276%{opacity:1} 97.476%,100%{opacity:0} }
-@keyframes subseg0210{ 0%,100.632%{opacity:0} 100.882%,107.408%{opacity:1} 107.608%,100%{opacity:0} }
+@keyframes subseg020{ 0%,6.318%{opacity:0} 6.568%,13.482%{opacity:1} 13.682%,100%{opacity:0} }
+@keyframes subseg021{ 0%,14.155%{opacity:0} 14.405%,18.516%{opacity:1} 18.716%,100%{opacity:0} }
+@keyframes subseg022{ 0%,19.291%{opacity:0} 19.541%,28.932%{opacity:1} 29.132%,100%{opacity:0} }
+@keyframes subseg023{ 0%,32.128%{opacity:0} 32.378%,36.861%{opacity:1} 37.061%,100%{opacity:0} }
+@keyframes subseg024{ 0%,38.074%{opacity:0} 38.324%,44.969%{opacity:1} 45.169%,100%{opacity:0} }
+@keyframes subseg025{ 0%,45.507%{opacity:0} 45.757%,54.665%{opacity:1} 54.865%,100%{opacity:0} }
+@keyframes subseg026{ 0%,55.507%{opacity:0} 55.757%,67.908%{opacity:1} 68.108%,100%{opacity:0} }
+@keyframes subseg027{ 0%,71.520%{opacity:0} 71.770%,78.594%{opacity:1} 78.794%,100%{opacity:0} }
+@keyframes subseg028{ 0%,79.696%{opacity:0} 79.946%,90.023%{opacity:1} 90.223%,100%{opacity:0} }
+@keyframes subseg029{ 0%,90.223%{opacity:0} 90.473%,98.719%{opacity:1} 98.919%,100%{opacity:0} }
+@keyframes subseg0210{ 0%,101.858%{opacity:0} 102.108%,108.979%{opacity:1} 109.179%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="29.600">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜正直に</div>
+  <div class="kicker">正直に</div>
   <div class="segtitle">収益は、まだ<span class="g">ゼロ</span>です</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="paper" style="width:600px;text-align:center;padding:44px 20px;flex:none;animation:popin 0.55s ease-out 0.8640000000000008s both"><div style="font-size:29px;font-weight:700;color:var(--muted)">このチャンネルの収益（現在）</div><div class="big" style="font-size:110px">0<span style="font-size:56px">円</span></div><div style="font-size:26px;color:var(--gold-deep);font-weight:700">前回と同じです</div></div><ul class="rows" style="flex:1"><li class="paper" style="animation:fadeup 0.5s ease-out 5.785s both">今日の数字は、実績ではありません<small>目標と、試算です</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 8.785s both">今日は「設計図」の話<small>完成した仕組みの話ではありません</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 22.799000000000003s both">30日後に、結果を公開します<small>良くても悪くても、数字は全部出します</small></li></ul></div></div>
+  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="paper" style="width:600px;text-align:center;padding:44px 20px;flex:none;animation:popin 0.55s ease-out 1.87s both"><div style="font-size:29px;font-weight:700;color:var(--muted)">このチャンネルの収益（現在）</div><div class="big" style="font-size:110px">0<span style="font-size:56px">円</span></div><div style="font-size:26px;color:var(--gold-deep);font-weight:700">前回と同じです</div></div><ul class="rows" style="flex:1"><li class="paper" style="animation:fadeup 0.5s ease-out 5.71s both">今日の数字は、実績ではありません<small>目標と、試算です</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 8.71s both">今日は「設計図」の話<small>完成した仕組みの話ではありません</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 23.59s both">30日後に、結果を公開します<small>良くても悪くても、数字は全部出します</small></li></ul></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>0/9</span></div><span class="chip" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

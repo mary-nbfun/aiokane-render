@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg06 — givemotion composition, 36.75s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg06 — givemotion composition, 36.75s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,26 +87,26 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg060{ 0%,3.478%{opacity:0} 3.728%,8.801%{opacity:1} 9.001%,100%{opacity:0} }
-@keyframes subseg061{ 0%,9.001%{opacity:0} 9.251%,16.233%{opacity:1} 16.433%,100%{opacity:0} }
-@keyframes subseg062{ 0%,16.433%{opacity:0} 16.683%,25.057%{opacity:1} 25.257%,100%{opacity:0} }
-@keyframes subseg063{ 0%,25.257%{opacity:0} 25.507%,27.865%{opacity:1} 28.065%,100%{opacity:0} }
-@keyframes subseg064{ 0%,28.065%{opacity:0} 28.315%,38.032%{opacity:1} 38.232%,100%{opacity:0} }
-@keyframes subseg065{ 0%,38.232%{opacity:0} 38.482%,46.747%{opacity:1} 46.947%,100%{opacity:0} }
-@keyframes subseg066{ 0%,46.947%{opacity:0} 47.197%,55.076%{opacity:1} 55.276%,100%{opacity:0} }
-@keyframes subseg067{ 0%,55.276%{opacity:0} 55.526%,68.483%{opacity:1} 68.683%,100%{opacity:0} }
-@keyframes subseg068{ 0%,68.683%{opacity:0} 68.933%,76.722%{opacity:1} 76.922%,100%{opacity:0} }
-@keyframes subseg069{ 0%,76.922%{opacity:0} 77.172%,84.962%{opacity:1} 85.162%,100%{opacity:0} }
-@keyframes subseg0610{ 0%,85.162%{opacity:0} 85.412%,98.502%{opacity:1} 98.702%,100%{opacity:0} }
-@keyframes subseg0611{ 0%,98.797%{opacity:0} 99.047%,106.532%{opacity:1} 106.732%,100%{opacity:0} }
+@keyframes subseg060{ 0%,6.395%{opacity:0} 6.645%,11.337%{opacity:1} 11.537%,100%{opacity:0} }
+@keyframes subseg061{ 0%,12.871%{opacity:0} 13.121%,18.579%{opacity:1} 18.779%,100%{opacity:0} }
+@keyframes subseg062{ 0%,18.779%{opacity:0} 19.029%,25.596%{opacity:1} 25.796%,100%{opacity:0} }
+@keyframes subseg063{ 0%,27.673%{opacity:0} 27.923%,30.358%{opacity:1} 30.558%,100%{opacity:0} }
+@keyframes subseg064{ 0%,31.973%{opacity:0} 32.223%,40.139%{opacity:1} 40.339%,100%{opacity:0} }
+@keyframes subseg065{ 0%,40.339%{opacity:0} 40.589%,47.310%{opacity:1} 47.510%,100%{opacity:0} }
+@keyframes subseg066{ 0%,50.259%{opacity:0} 50.509%,57.514%{opacity:1} 57.714%,100%{opacity:0} }
+@keyframes subseg067{ 0%,61.143%{opacity:0} 61.393%,68.861%{opacity:1} 69.061%,100%{opacity:0} }
+@keyframes subseg068{ 0%,70.721%{opacity:0} 70.971%,77.452%{opacity:1} 77.652%,100%{opacity:0} }
+@keyframes subseg069{ 0%,79.429%{opacity:0} 79.679%,87.392%{opacity:1} 87.592%,100%{opacity:0} }
+@keyframes subseg0610{ 0%,89.932%{opacity:0} 90.182%,98.839%{opacity:1} 99.039%,100%{opacity:0} }
+@keyframes subseg0611{ 0%,100.653%{opacity:0} 100.903%,105.332%{opacity:1} 105.532%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="36.750">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜入口</div>
+  <div class="kicker">入口</div>
   <div class="segtitle">相手の<span class="g">判断の手間</span>を減らす</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 10.313999999999993s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">入口 1</div><h3 style="font-size:38px">プロフィール</h3><p>実績の自慢ではなく「何を、どういう手順で届けるか」で書く</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 17.252999999999986s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">入口 2</div><h3 style="font-size:38px">サンプル</h3><p>1本、常に見られる場所に置く</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 20.313999999999993s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">入口 3</div><h3 style="font-size:38px">返信の型</h3><p>応募や相談への返信の型を、決めておく</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 25.240999999999985s both">入口は営業のテクニックではありません。相手の<span class="g">判断の手間</span>を減らす、準備の話です。</p></div>
+  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 10.313999999999993s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">入口 1</div><h3 style="font-size:38px">プロフィール</h3><p>実績の自慢ではなく「何を、どういう手順で届けるか」で書く</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 17.252999999999986s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">入口 2</div><h3 style="font-size:38px">サンプル</h3><p>1本、常に見られる場所に置く</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 20.313999999999993s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">入口 3</div><h3 style="font-size:38px">返信の型</h3><p>応募や相談への返信の型を、決めておく</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 25.99s both">入口は営業のテクニックではありません。相手の<span class="g">判断の手間</span>を減らす、準備の話です。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on new" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg04 — givemotion composition, 30.17s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg04 — givemotion composition, 30.17s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,24 +87,24 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg040{ 0%,13.444%{opacity:0} 13.694%,25.269%{opacity:1} 25.469%,100%{opacity:0} }
-@keyframes subseg041{ 0%,25.469%{opacity:0} 25.719%,33.111%{opacity:1} 33.311%,100%{opacity:0} }
-@keyframes subseg042{ 0%,33.311%{opacity:0} 33.561%,42.992%{opacity:1} 43.192%,100%{opacity:0} }
-@keyframes subseg043{ 0%,43.192%{opacity:0} 43.442%,53.134%{opacity:1} 53.334%,100%{opacity:0} }
-@keyframes subseg044{ 0%,53.334%{opacity:0} 53.584%,63.068%{opacity:1} 63.268%,100%{opacity:0} }
-@keyframes subseg045{ 0%,63.268%{opacity:0} 63.518%,75.093%{opacity:1} 75.293%,100%{opacity:0} }
-@keyframes subseg046{ 0%,75.293%{opacity:0} 75.543%,82.936%{opacity:1} 83.136%,100%{opacity:0} }
-@keyframes subseg047{ 0%,83.136%{opacity:0} 83.386%,92.816%{opacity:1} 93.016%,100%{opacity:0} }
-@keyframes subseg048{ 0%,93.016%{opacity:0} 93.266%,99.353%{opacity:1} 99.553%,100%{opacity:0} }
-@keyframes subseg049{ 0%,99.672%{opacity:0} 99.922%,106.257%{opacity:1} 106.457%,100%{opacity:0} }
+@keyframes subseg040{ 0%,13.192%{opacity:0} 13.442%,22.361%{opacity:1} 22.561%,100%{opacity:0} }
+@keyframes subseg041{ 0%,22.561%{opacity:0} 22.811%,28.471%{opacity:1} 28.671%,100%{opacity:0} }
+@keyframes subseg042{ 0%,29.234%{opacity:0} 29.484%,39.353%{opacity:1} 39.553%,100%{opacity:0} }
+@keyframes subseg043{ 0%,42.426%{opacity:0} 42.676%,50.579%{opacity:1} 50.779%,100%{opacity:0} }
+@keyframes subseg044{ 0%,51.110%{opacity:0} 51.360%,60.035%{opacity:1} 60.235%,100%{opacity:0} }
+@keyframes subseg045{ 0%,62.910%{opacity:0} 63.160%,73.303%{opacity:1} 73.503%,100%{opacity:0} }
+@keyframes subseg046{ 0%,73.503%{opacity:0} 73.753%,80.211%{opacity:1} 80.411%,100%{opacity:0} }
+@keyframes subseg047{ 0%,81.008%{opacity:0} 81.258%,90.453%{opacity:1} 90.653%,100%{opacity:0} }
+@keyframes subseg048{ 0%,93.006%{opacity:0} 93.256%,97.911%{opacity:1} 98.111%,100%{opacity:0} }
+@keyframes subseg049{ 0%,99.171%{opacity:0} 99.421%,107.589%{opacity:1} 107.789%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="30.170">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜定義</div>
+  <div class="kicker">定義</div>
   <div class="segtitle">「仕組み」とは、<span class="g">型のある仕事</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div class="card paper" style="width:1500px;animation:fadeup 0.5s ease-out 4.055999999999997s both"><h3>仕組みの定義</h3><p style="font-size:38px">自分が手を動かしていない時間にも、<span class="g">価値が生まれる</span>状態のこと。</p></div><div style="display:flex;gap:28px;margin-top:26px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 13.030999999999992s both"><h3 style="font-size:36px"><span class="warnmark">ではありません</span></h3><p>「寝ていてもお金が入る」話でも、不労所得の夢を売る話でもありません。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 19.088000000000008s both"><h3 style="font-size:36px">型のある仕事に変える</h3><p>毎回ゼロから始める仕事を、型のある仕事に。一度作った型が、次の仕事を軽くします。</p></div></div></div>
+  <div class="stage"><div class="card paper" style="width:1500px;animation:fadeup 0.5s ease-out 3.98s both"><h3>仕組みの定義</h3><p style="font-size:38px">自分が手を動かしていない時間にも、<span class="g">価値が生まれる</span>状態のこと。</p></div><div style="display:flex;gap:28px;margin-top:26px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 12.8s both"><h3 style="font-size:36px"><span class="warnmark">ではありません</span></h3><p>「寝ていてもお金が入る」話でも、不労所得の夢を売る話でもありません。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 20.68s both"><h3 style="font-size:36px">型のある仕事に変える</h3><p>毎回ゼロから始める仕事を、型のある仕事に。一度作った型が、次の仕事を軽くします。</p></div></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>2/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on new" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

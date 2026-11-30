@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg12b — givemotion composition, 36.91s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg12b — givemotion composition, 36.91s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,26 +87,26 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg12b0{ 0%,8.323%{opacity:0} 8.573%,19.115%{opacity:1} 19.315%,100%{opacity:0} }
-@keyframes subseg12b1{ 0%,19.315%{opacity:0} 19.565%,24.346%{opacity:1} 24.546%,100%{opacity:0} }
-@keyframes subseg12b2{ 0%,24.546%{opacity:0} 24.796%,32.458%{opacity:1} 32.658%,100%{opacity:0} }
-@keyframes subseg12b3{ 0%,32.658%{opacity:0} 32.908%,38.085%{opacity:1} 38.285%,100%{opacity:0} }
-@keyframes subseg12b4{ 0%,38.285%{opacity:0} 38.535%,46.064%{opacity:1} 46.264%,100%{opacity:0} }
-@keyframes subseg12b5{ 0%,46.264%{opacity:0} 46.514%,54.308%{opacity:1} 54.508%,100%{opacity:0} }
-@keyframes subseg12b6{ 0%,54.508%{opacity:0} 54.758%,59.805%{opacity:1} 60.005%,100%{opacity:0} }
-@keyframes subseg12b7{ 0%,60.005%{opacity:0} 60.255%,71.522%{opacity:1} 71.722%,100%{opacity:0} }
-@keyframes subseg12b8{ 0%,71.722%{opacity:0} 71.972%,78.733%{opacity:1} 78.933%,100%{opacity:0} }
-@keyframes subseg12b9{ 0%,78.933%{opacity:0} 79.183%,89.369%{opacity:1} 89.569%,100%{opacity:0} }
-@keyframes subseg12b10{ 0%,89.569%{opacity:0} 89.819%,97.703%{opacity:1} 97.903%,100%{opacity:0} }
-@keyframes subseg12b11{ 0%,100.436%{opacity:0} 100.686%,108.456%{opacity:1} 108.656%,100%{opacity:0} }
+@keyframes subseg12b0{ 0%,9.374%{opacity:0} 9.624%,18.304%{opacity:1} 18.504%,100%{opacity:0} }
+@keyframes subseg12b1{ 0%,19.940%{opacity:0} 20.190%,21.981%{opacity:1} 22.181%,100%{opacity:0} }
+@keyframes subseg12b2{ 0%,25.576%{opacity:0} 25.826%,30.415%{opacity:1} 30.615%,100%{opacity:0} }
+@keyframes subseg12b3{ 0%,33.866%{opacity:0} 34.116%,38.435%{opacity:1} 38.635%,100%{opacity:0} }
+@keyframes subseg12b4{ 0%,41.506%{opacity:0} 41.756%,46.156%{opacity:1} 46.356%,100%{opacity:0} }
+@keyframes subseg12b5{ 0%,47.358%{opacity:0} 47.608%,57.345%{opacity:1} 57.545%,100%{opacity:0} }
+@keyframes subseg12b6{ 0%,59.713%{opacity:0} 59.963%,63.644%{opacity:1} 63.844%,100%{opacity:0} }
+@keyframes subseg12b7{ 0%,66.107%{opacity:0} 66.357%,75.098%{opacity:1} 75.298%,100%{opacity:0} }
+@keyframes subseg12b8{ 0%,75.298%{opacity:0} 75.548%,80.754%{opacity:1} 80.954%,100%{opacity:0} }
+@keyframes subseg12b9{ 0%,81.387%{opacity:0} 81.637%,88.394%{opacity:1} 88.594%,100%{opacity:0} }
+@keyframes subseg12b10{ 0%,91.141%{opacity:0} 91.391%,98.662%{opacity:1} 98.862%,100%{opacity:0} }
+@keyframes subseg12b11{ 0%,101.219%{opacity:0} 101.469%,108.191%{opacity:1} 108.391%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="36.910">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜検証</div>
+  <div class="kicker">検証</div>
   <div class="segtitle">数字を見るのは、<span class="g">4週目</span>から</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="paper" style="padding:12px 8px;width:1650px"><table class="pt" style="font-size:31px"><tr style="animation:fadeup 0.5s ease-out 3.0720000000000027s both"><th>1週目</th><td>入口が「判断できる形」になったかだけ</td><td>数字は見ない</td></tr><tr style="animation:fadeup 0.5s ease-out 9.059999999999945s both"><th>2週目</th><td>1件をやり切れたか</td><td>—</td></tr><tr style="animation:fadeup 0.5s ease-out 12.053999999999974s both"><th>3週目</th><td>型が紙に書けたか</td><td>—</td></tr><tr style="animation:fadeup 0.5s ease-out 14.130999999999972s both"><th>4週目</th><td>初めて数字を見る</td><td>応募数・返信の割合・時間・金額</td></tr></table></div><p style="font-size:32px;margin-top:30px;animation:fadeup 0.5s ease-out 29.1339999999999s both">検証は、責めるためのものではありません。次に直す場所を、<span class="g">1つだけ</span>決めるためのものです。</p></div>
+  <div class="stage"><div class="paper" style="padding:12px 8px;width:1650px"><table class="pt" style="font-size:31px"><tr style="animation:fadeup 0.5s ease-out 3.0720000000000027s both"><th>1週目</th><td>入口が「判断できる形」になったかだけ</td><td>数字は見ない</td></tr><tr style="animation:fadeup 0.5s ease-out 9.059999999999945s both"><th>2週目</th><td>1件をやり切れたか</td><td>—</td></tr><tr style="animation:fadeup 0.5s ease-out 12.053999999999974s both"><th>3週目</th><td>型が紙に書けたか</td><td>—</td></tr><tr style="animation:fadeup 0.5s ease-out 14.130999999999972s both"><th>4週目</th><td>初めて数字を見る</td><td>応募数・返信の割合・時間・金額</td></tr></table></div><p style="font-size:32px;margin-top:30px;animation:fadeup 0.5s ease-out 30.04s both">検証は、責めるためのものではありません。次に直す場所を、<span class="g">1つだけ</span>決めるためのものです。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>8/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip on" style="animation-delay:0.5s">7</span><span class="chip on" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

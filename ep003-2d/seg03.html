@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg03 — givemotion composition, 32.78s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg03 — givemotion composition, 32.78s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,25 +87,25 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg030{ 0%,5.833%{opacity:0} 6.083%,17.710%{opacity:1} 17.910%,100%{opacity:0} }
-@keyframes subseg031{ 0%,17.910%{opacity:0} 18.160%,23.870%{opacity:1} 24.070%,100%{opacity:0} }
-@keyframes subseg032{ 0%,24.070%{opacity:0} 24.320%,35.898%{opacity:1} 36.098%,100%{opacity:0} }
-@keyframes subseg033{ 0%,36.098%{opacity:0} 36.348%,39.217%{opacity:1} 39.417%,100%{opacity:0} }
-@keyframes subseg034{ 0%,39.417%{opacity:0} 39.667%,48.214%{opacity:1} 48.414%,100%{opacity:0} }
-@keyframes subseg035{ 0%,48.414%{opacity:0} 48.664%,57.405%{opacity:1} 57.605%,100%{opacity:0} }
-@keyframes subseg036{ 0%,57.605%{opacity:0} 57.855%,66.402%{opacity:1} 66.602%,100%{opacity:0} }
-@keyframes subseg037{ 0%,66.602%{opacity:0} 66.852%,75.831%{opacity:1} 76.031%,100%{opacity:0} }
-@keyframes subseg038{ 0%,76.031%{opacity:0} 76.281%,87.909%{opacity:1} 88.109%,100%{opacity:0} }
-@keyframes subseg039{ 0%,88.109%{opacity:0} 88.359%,97.192%{opacity:1} 97.392%,100%{opacity:0} }
-@keyframes subseg0310{ 0%,100.247%{opacity:0} 100.497%,112.308%{opacity:1} 112.508%,100%{opacity:0} }
+@keyframes subseg030{ 0%,8.572%{opacity:0} 8.822%,18.134%{opacity:1} 18.334%,100%{opacity:0} }
+@keyframes subseg031{ 0%,20.165%{opacity:0} 20.415%,24.541%{opacity:1} 24.741%,100%{opacity:0} }
+@keyframes subseg032{ 0%,26.571%{opacity:0} 26.821%,35.584%{opacity:1} 35.784%,100%{opacity:0} }
+@keyframes subseg033{ 0%,37.919%{opacity:0} 38.169%,41.594%{opacity:1} 41.794%,100%{opacity:0} }
+@keyframes subseg034{ 0%,42.312%{opacity:0} 42.562%,48.741%{opacity:1} 48.941%,100%{opacity:0} }
+@keyframes subseg035{ 0%,50.671%{opacity:0} 50.921%,58.952%{opacity:1} 59.152%,100%{opacity:0} }
+@keyframes subseg036{ 0%,60.006%{opacity:0} 60.256%,67.921%{opacity:1} 68.121%,100%{opacity:0} }
+@keyframes subseg037{ 0%,68.792%{opacity:0} 69.042%,78.863%{opacity:1} 79.063%,100%{opacity:0} }
+@keyframes subseg038{ 0%,79.713%{opacity:0} 79.963%,88.726%{opacity:1} 88.926%,100%{opacity:0} }
+@keyframes subseg039{ 0%,90.329%{opacity:0} 90.579%,98.693%{opacity:1} 98.893%,100%{opacity:0} }
+@keyframes subseg0310{ 0%,99.725%{opacity:0} 99.975%,111.057%{opacity:1} 111.257%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="32.780">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜頑張り型</div>
+  <div class="kicker">頑張り型</div>
   <div class="segtitle"><span class="g">時間の切り売り</span>の限界</div>
   <div class="headrule"></div>
-  <div class="stage"><ul class="rows"><li class="paper" style="animation:fadeup 0.5s ease-out 5.870999999999995s both">頑張り型＝時間の切り売り<small>書いた分だけ、働いた分だけ、お金になります</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 15.870000000000005s both">本業が忙しい週は、副業がゼロ<small>頑張るほど、本業との両立が苦しくなります</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 18.882999999999996s both">体調を崩せば、収入も止まります<small>続けるための設計がないと、どこかで止まります</small></li></ul><p style="font-size:32px;margin-top:10px;animation:fadeup 0.5s ease-out 28.882000000000005s both">前回「時間の設計」をしたのは、この限界のためでした。</p></div>
+  <div class="stage"><ul class="rows"><li class="paper" style="animation:fadeup 0.5s ease-out 6.61s both">頑張り型＝時間の切り売り<small>書いた分だけ、働いた分だけ、お金になります</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 16.61s both">本業が忙しい週は、副業がゼロ<small>頑張るほど、本業との両立が苦しくなります</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 19.67s both">体調を崩せば、収入も止まります<small>続けるための設計がないと、どこかで止まります</small></li></ul><p style="font-size:32px;margin-top:10px;animation:fadeup 0.5s ease-out 28.882000000000005s both">前回「時間の設計」をしたのは、この限界のためでした。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>1/9</span></div><span class="chip on new" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

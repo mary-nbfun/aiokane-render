@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg01 — givemotion composition, 24.68s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg01 — givemotion composition, 24.68s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,23 +87,23 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg010{ 0%,0.000%{opacity:0} 0.250%,7.154%{opacity:1} 7.354%,100%{opacity:0} }
-@keyframes subseg011{ 0%,7.354%{opacity:0} 7.604%,11.364%{opacity:1} 11.564%,100%{opacity:0} }
-@keyframes subseg012{ 0%,11.564%{opacity:0} 11.814%,23.641%{opacity:1} 23.841%,100%{opacity:0} }
-@keyframes subseg013{ 0%,23.841%{opacity:0} 24.091%,31.777%{opacity:1} 31.977%,100%{opacity:0} }
-@keyframes subseg014{ 0%,31.977%{opacity:0} 32.227%,47.839%{opacity:1} 48.039%,100%{opacity:0} }
-@keyframes subseg015{ 0%,48.039%{opacity:0} 48.289%,62.507%{opacity:1} 62.707%,100%{opacity:0} }
-@keyframes subseg016{ 0%,62.707%{opacity:0} 62.957%,80.108%{opacity:1} 80.308%,100%{opacity:0} }
-@keyframes subseg017{ 0%,80.308%{opacity:0} 80.558%,96.591%{opacity:1} 96.791%,100%{opacity:0} }
-@keyframes subseg018{ 0%,100.579%{opacity:0} 100.829%,104.719%{opacity:1} 104.919%,100%{opacity:0} }
+@keyframes subseg010{ 0%,0.000%{opacity:0} 0.250%,5.574%{opacity:1} 5.774%,100%{opacity:0} }
+@keyframes subseg011{ 0%,9.157%{opacity:0} 9.407%,14.954%{opacity:1} 15.154%,100%{opacity:0} }
+@keyframes subseg012{ 0%,18.476%{opacity:0} 18.726%,28.110%{opacity:1} 28.310%,100%{opacity:0} }
+@keyframes subseg013{ 0%,32.334%{opacity:0} 32.584%,38.900%{opacity:1} 39.100%,100%{opacity:0} }
+@keyframes subseg014{ 0%,40.600%{opacity:0} 40.850%,50.286%{opacity:1} 50.486%,100%{opacity:0} }
+@keyframes subseg015{ 0%,53.890%{opacity:0} 54.140%,66.508%{opacity:1} 66.708%,100%{opacity:0} }
+@keyframes subseg016{ 0%,66.708%{opacity:0} 66.958%,81.891%{opacity:1} 82.091%,100%{opacity:0} }
+@keyframes subseg017{ 0%,83.387%{opacity:0} 83.637%,98.828%{opacity:1} 99.028%,100%{opacity:0} }
+@keyframes subseg018{ 0%,99.757%{opacity:0} 100.007%,108.013%{opacity:1} 108.213%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="24.680">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜導入</div>
+  <div class="kicker">導入</div>
   <div class="segtitle">月1万円を、<span class="g">仕組み</span>にする</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="paper" style="width:600px;text-align:center;padding:44px 20px;flex:none;animation:popin 0.55s ease-out 0.3s both"><div style="font-size:29px;font-weight:700;color:var(--muted)">前回の設計（EP001）</div><div class="big" style="font-size:96px">月1万円</div><div style="font-size:26px;color:var(--gold-deep);font-weight:700">目標／単価と件数に分解</div></div><ul class="rows" style="flex:1"><li class="paper" style="animation:fadeup 0.5s ease-out 5.8839999999999995s both">今日は、その先の話<small>月1万円を、どうやって「仕組み」にするか</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 11.856000000000002s both">頑張って稼ぐ月と、回る仕組みで稼ぐ月<small>金額が同じでも、中身がまったく違います</small></li></ul></div></div>
+  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="paper" style="width:600px;text-align:center;padding:44px 20px;flex:none;animation:popin 0.55s ease-out 0.3s both"><div style="font-size:29px;font-weight:700;color:var(--muted)">前回の設計</div><div class="big" style="font-size:96px">月1万円</div><div style="font-size:26px;color:var(--gold-deep);font-weight:700">目標／単価と件数に分解</div></div><ul class="rows" style="flex:1"><li class="paper" style="animation:fadeup 0.5s ease-out 7.9799999999999995s both">今日は、その先の話<small>月1万円を、どうやって「仕組み」にするか</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 13.3s both">頑張って稼ぐ月と、回る仕組みで稼ぐ月<small>金額が同じでも、中身がまったく違います</small></li></ul></div></div>
   
   
   <img class="wm" src="assets/avatar.webp" alt="">

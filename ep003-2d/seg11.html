@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg11 — givemotion composition, 35.13s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg11 — givemotion composition, 35.13s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,26 +87,26 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg110{ 0%,9.530%{opacity:0} 9.780%,17.896%{opacity:1} 18.096%,100%{opacity:0} }
-@keyframes subseg111{ 0%,18.096%{opacity:0} 18.346%,29.290%{opacity:1} 29.490%,100%{opacity:0} }
-@keyframes subseg112{ 0%,29.490%{opacity:0} 29.740%,32.160%{opacity:1} 32.360%,100%{opacity:0} }
-@keyframes subseg113{ 0%,32.360%{opacity:0} 32.610%,40.682%{opacity:1} 40.882%,100%{opacity:0} }
-@keyframes subseg114{ 0%,40.882%{opacity:0} 41.132%,49.598%{opacity:1} 49.798%,100%{opacity:0} }
-@keyframes subseg115{ 0%,49.798%{opacity:0} 50.048%,54.947%{opacity:1} 55.147%,100%{opacity:0} }
-@keyframes subseg116{ 0%,55.147%{opacity:0} 55.397%,66.119%{opacity:1} 66.319%,100%{opacity:0} }
-@keyframes subseg117{ 0%,66.319%{opacity:0} 66.569%,74.685%{opacity:1} 74.885%,100%{opacity:0} }
-@keyframes subseg118{ 0%,74.885%{opacity:0} 75.135%,85.881%{opacity:1} 86.081%,100%{opacity:0} }
-@keyframes subseg119{ 0%,86.081%{opacity:0} 86.331%,89.080%{opacity:1} 89.280%,100%{opacity:0} }
-@keyframes subseg1110{ 0%,89.280%{opacity:0} 89.530%,97.648%{opacity:1} 97.848%,100%{opacity:0} }
-@keyframes subseg1111{ 0%,100.510%{opacity:0} 100.760%,108.912%{opacity:1} 109.112%,100%{opacity:0} }
+@keyframes subseg110{ 0%,10.589%{opacity:0} 10.839%,17.221%{opacity:1} 17.421%,100%{opacity:0} }
+@keyframes subseg111{ 0%,19.300%{opacity:0} 19.550%,27.810%{opacity:1} 28.010%,100%{opacity:0} }
+@keyframes subseg112{ 0%,28.580%{opacity:0} 28.830%,31.482%{opacity:1} 31.682%,100%{opacity:0} }
+@keyframes subseg113{ 0%,34.557%{opacity:0} 34.807%,40.677%{opacity:1} 40.877%,100%{opacity:0} }
+@keyframes subseg114{ 0%,42.926%{opacity:0} 43.176%,49.973%{opacity:1} 50.173%,100%{opacity:0} }
+@keyframes subseg115{ 0%,50.173%{opacity:0} 50.423%,54.320%{opacity:1} 54.520%,100%{opacity:0} }
+@keyframes subseg116{ 0%,57.842%{opacity:0} 58.092%,64.303%{opacity:1} 64.503%,100%{opacity:0} }
+@keyframes subseg117{ 0%,66.325%{opacity:0} 66.575%,73.668%{opacity:1} 73.868%,100%{opacity:0} }
+@keyframes subseg118{ 0%,75.206%{opacity:0} 75.456%,85.390%{opacity:1} 85.590%,100%{opacity:0} }
+@keyframes subseg119{ 0%,85.590%{opacity:0} 85.840%,88.357%{opacity:1} 88.557%,100%{opacity:0} }
+@keyframes subseg1110{ 0%,90.635%{opacity:0} 90.885%,98.747%{opacity:1} 98.947%,100%{opacity:0} }
+@keyframes subseg1111{ 0%,101.053%{opacity:0} 101.303%,108.462%{opacity:1} 108.662%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="35.130">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜失敗</div>
+  <div class="kicker">失敗</div>
   <div class="segtitle">先に潰す、<span class="g">3つの失敗</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 3.3479999999999563s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">失敗 1</div><h3 style="font-size:38px">自動化先行</h3><p>仕事が来ていないのに、道具と仕組みだけが立派になる。本末転倒です</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 11.367999999999938s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">失敗 2</div><h3 style="font-size:38px">道具過多</h3><p>新しいAIツールが出るたびに乗り換えると、型が永遠に固まりません</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 19.372999999999934s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">失敗 3</div><h3 style="font-size:38px">目的化</h3><p>仕組み作りに時間を使い切ったら、副業ではなく趣味の工作です</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 31.36399999999992s both">この3つは、私自身への<span class="g">戒め</span>でもあります。仕組みは、仕事を軽くするための手段です。</p></div>
+  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 3.3479999999999563s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">失敗 1</div><h3 style="font-size:38px">自動化先行</h3><p>仕事が来ていないのに、道具と仕組みだけが立派になる。本末転倒です</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 11.367999999999938s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">失敗 2</div><h3 style="font-size:38px">道具過多</h3><p>新しいAIツールが出るたびに乗り換えると、型が永遠に固まりません</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 19.372999999999934s both"><div style="font-size:26px;font-weight:700;color:var(--warn);letter-spacing:.2em">失敗 3</div><h3 style="font-size:38px">目的化</h3><p>仕組み作りに時間を使い切ったら、副業ではなく趣味の工作です</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 31.84s both">この3つは、私自身への<span class="g">戒め</span>でもあります。仕組みは、仕事を軽くするための手段です。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>7/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip on new" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

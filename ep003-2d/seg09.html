@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg09 — givemotion composition, 32.03s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg09 — givemotion composition, 32.03s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,26 +87,26 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg090{ 0%,4.752%{opacity:0} 5.002%,14.055%{opacity:1} 14.255%,100%{opacity:0} }
-@keyframes subseg091{ 0%,14.255%{opacity:0} 14.505%,23.503%{opacity:1} 23.703%,100%{opacity:0} }
-@keyframes subseg092{ 0%,23.703%{opacity:0} 23.953%,35.969%{opacity:1} 36.169%,100%{opacity:0} }
-@keyframes subseg093{ 0%,36.169%{opacity:0} 36.419%,41.995%{opacity:1} 42.195%,100%{opacity:0} }
-@keyframes subseg094{ 0%,42.195%{opacity:0} 42.445%,45.214%{opacity:1} 45.414%,100%{opacity:0} }
-@keyframes subseg095{ 0%,45.414%{opacity:0} 45.664%,51.548%{opacity:1} 51.748%,100%{opacity:0} }
-@keyframes subseg096{ 0%,51.748%{opacity:0} 51.998%,64.062%{opacity:1} 64.262%,100%{opacity:0} }
-@keyframes subseg097{ 0%,64.262%{opacity:0} 64.512%,73.412%{opacity:1} 73.612%,100%{opacity:0} }
-@keyframes subseg098{ 0%,73.612%{opacity:0} 73.862%,79.491%{opacity:1} 79.691%,100%{opacity:0} }
-@keyframes subseg099{ 0%,79.691%{opacity:0} 79.941%,85.822%{opacity:1} 86.022%,100%{opacity:0} }
-@keyframes subseg0910{ 0%,86.022%{opacity:0} 86.272%,98.339%{opacity:1} 98.539%,100%{opacity:0} }
-@keyframes subseg0911{ 0%,98.648%{opacity:0} 98.898%,110.687%{opacity:1} 110.887%,100%{opacity:0} }
+@keyframes subseg090{ 0%,6.088%{opacity:0} 6.338%,13.568%{opacity:1} 13.768%,100%{opacity:0} }
+@keyframes subseg091{ 0%,15.766%{opacity:0} 16.016%,23.996%{opacity:1} 24.196%,100%{opacity:0} }
+@keyframes subseg092{ 0%,26.382%{opacity:0} 26.632%,35.517%{opacity:1} 35.717%,100%{opacity:0} }
+@keyframes subseg093{ 0%,37.371%{opacity:0} 37.621%,40.168%{opacity:1} 40.368%,100%{opacity:0} }
+@keyframes subseg094{ 0%,41.929%{opacity:0} 42.179%,45.476%{opacity:1} 45.676%,100%{opacity:0} }
+@keyframes subseg095{ 0%,46.613%{opacity:0} 46.863%,52.095%{opacity:1} 52.295%,100%{opacity:0} }
+@keyframes subseg096{ 0%,53.544%{opacity:0} 53.794%,64.645%{opacity:1} 64.845%,100%{opacity:0} }
+@keyframes subseg097{ 0%,66.656%{opacity:0} 66.906%,73.731%{opacity:1} 73.931%,100%{opacity:0} }
+@keyframes subseg098{ 0%,75.336%{opacity:0} 75.586%,78.164%{opacity:1} 78.364%,100%{opacity:0} }
+@keyframes subseg099{ 0%,78.770%{opacity:0} 79.020%,85.751%{opacity:1} 85.951%,100%{opacity:0} }
+@keyframes subseg0910{ 0%,87.637%{opacity:0} 87.887%,98.801%{opacity:1} 99.001%,100%{opacity:0} }
+@keyframes subseg0911{ 0%,100.874%{opacity:0} 101.124%,108.105%{opacity:1} 108.305%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="32.030">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜順番</div>
+  <div class="kicker">順番</div>
   <div class="segtitle">まず、<span class="g">1件</span>の仕事から</div>
   <div class="headrule"></div>
-  <div class="stage"><p style="font-size:34px;font-weight:700;margin-bottom:36px;animation:fadeup 0.5s ease-out 4.565999999999974s both">仕組みは、仕事がない状態では作れません——</p><div class="flowrow"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 7.5919999999999845s both">1件受ける<small>まず仕事を取る</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 14.545999999999992s both">丁寧にやり切る<small>印を付けながら</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 16.57499999999999s both">印を付ける<small>次も同じ手順の部分に</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 20.58299999999997s both">型にする<small>印の部分だけを</small></div></div><p style="font-size:33px;margin-top:60px;animation:fadeup 0.5s ease-out 25.524999999999977s both">型は、<span class="g">経験から抜く</span>もの。頭の中だけで設計した型は、大体、現場で使えません。</p></div>
+  <div class="stage"><p style="font-size:34px;font-weight:700;margin-bottom:36px;animation:fadeup 0.5s ease-out 4.565999999999974s both">仕組みは、仕事がない状態では作れません——</p><div class="flowrow"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 7.5919999999999845s both">1件受ける<small>まず仕事を取る</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 14.545999999999992s both">丁寧にやり切る<small>印を付けながら</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 16.57499999999999s both">印を付ける<small>次も同じ手順の部分に</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 20.58299999999997s both">型にする<small>印の部分だけを</small></div></div><p style="font-size:33px;margin-top:60px;animation:fadeup 0.5s ease-out 25.23s both">型は、<span class="g">経験から抜く</span>もの。頭の中だけで設計した型は、大体、現場で使えません。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>5/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on new" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

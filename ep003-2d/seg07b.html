@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg07b — givemotion composition, 36.05s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg07b — givemotion composition, 36.05s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,27 +87,27 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg07b0{ 0%,6.405%{opacity:0} 6.655%,9.145%{opacity:1} 9.345%,100%{opacity:0} }
-@keyframes subseg07b1{ 0%,9.345%{opacity:0} 9.595%,14.757%{opacity:1} 14.957%,100%{opacity:0} }
-@keyframes subseg07b2{ 0%,14.957%{opacity:0} 15.207%,23.696%{opacity:1} 23.896%,100%{opacity:0} }
-@keyframes subseg07b3{ 0%,23.896%{opacity:0} 24.146%,28.613%{opacity:1} 28.813%,100%{opacity:0} }
-@keyframes subseg07b4{ 0%,28.813%{opacity:0} 29.063%,38.699%{opacity:1} 38.899%,100%{opacity:0} }
-@keyframes subseg07b5{ 0%,38.899%{opacity:0} 39.149%,45.095%{opacity:1} 45.295%,100%{opacity:0} }
-@keyframes subseg07b6{ 0%,45.295%{opacity:0} 45.545%,56.933%{opacity:1} 57.133%,100%{opacity:0} }
-@keyframes subseg07b7{ 0%,57.133%{opacity:0} 57.383%,61.756%{opacity:1} 61.956%,100%{opacity:0} }
-@keyframes subseg07b8{ 0%,61.956%{opacity:0} 62.206%,64.696%{opacity:1} 64.896%,100%{opacity:0} }
-@keyframes subseg07b9{ 0%,64.896%{opacity:0} 65.146%,75.742%{opacity:1} 75.942%,100%{opacity:0} }
-@keyframes subseg07b10{ 0%,75.942%{opacity:0} 76.192%,86.702%{opacity:1} 86.902%,100%{opacity:0} }
-@keyframes subseg07b11{ 0%,86.902%{opacity:0} 87.152%,97.928%{opacity:1} 98.128%,100%{opacity:0} }
-@keyframes subseg07b12{ 0%,100.721%{opacity:0} 100.971%,106.066%{opacity:1} 106.266%,100%{opacity:0} }
+@keyframes subseg07b0{ 0%,6.130%{opacity:0} 6.380%,9.786%{opacity:1} 9.986%,100%{opacity:0} }
+@keyframes subseg07b1{ 0%,11.845%{opacity:0} 12.095%,17.401%{opacity:1} 17.601%,100%{opacity:0} }
+@keyframes subseg07b2{ 0%,19.445%{opacity:0} 19.695%,27.334%{opacity:1} 27.534%,100%{opacity:0} }
+@keyframes subseg07b3{ 0%,27.534%{opacity:0} 27.784%,31.783%{opacity:1} 31.983%,100%{opacity:0} }
+@keyframes subseg07b4{ 0%,33.759%{opacity:0} 34.009%,41.277%{opacity:1} 41.477%,100%{opacity:0} }
+@keyframes subseg07b5{ 0%,41.477%{opacity:0} 41.727%,46.172%{opacity:1} 46.372%,100%{opacity:0} }
+@keyframes subseg07b6{ 0%,50.105%{opacity:0} 50.355%,59.892%{opacity:1} 60.092%,100%{opacity:0} }
+@keyframes subseg07b7{ 0%,60.092%{opacity:0} 60.342%,63.961%{opacity:1} 64.161%,100%{opacity:0} }
+@keyframes subseg07b8{ 0%,64.716%{opacity:0} 64.966%,68.538%{opacity:1} 68.738%,100%{opacity:0} }
+@keyframes subseg07b9{ 0%,70.541%{opacity:0} 70.791%,78.607%{opacity:1} 78.807%,100%{opacity:0} }
+@keyframes subseg07b10{ 0%,80.361%{opacity:0} 80.611%,88.066%{opacity:1} 88.266%,100%{opacity:0} }
+@keyframes subseg07b11{ 0%,91.234%{opacity:0} 91.484%,98.566%{opacity:1} 98.766%,100%{opacity:0} }
+@keyframes subseg07b12{ 0%,101.859%{opacity:0} 102.109%,106.319%{opacity:1} 106.519%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="36.050">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜型</div>
+  <div class="kicker">型</div>
   <div class="segtitle"><span class="g">穴埋め</span>の形にしておく</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="mockwin paper" style="width:1560px;animation:fadeup 0.5s ease-out 2.309000000000026s both"><div class="bar2"><span>プロンプトの型（4要素）</span><span class="dots">●●●</span></div><div class="body" style="font-size:33px"><span class="lbl">穴埋め型プロンプト（例）</span><br>読者は、<span class="blank">副業が初めての会社員</span>です。悩みは、<span class="blank">案件ごとに差し替え</span>。構成は<span class="blank">固定の型</span>、文字数は<span class="blank">案件ごとに指定</span>。</div></div><p style="font-size:32px;margin-top:34px;animation:fadeup 0.5s ease-out 16.329000000000008s both">差し替える場所と、固定する場所を分ける。考える場所が減る分、仕上げに時間を使えます。</p><p style="font-size:32px;margin-top:6px;animation:fadeup 0.5s ease-out 31.32800000000003s both">型とは、<span class="g">考えることをやめる場所</span>を決めることでもあります。</p></div>
+  <div class="stage"><div class="mockwin paper" style="width:1560px;animation:fadeup 0.5s ease-out 2.309000000000026s both"><div class="bar2"><span>プロンプトの型（4要素）</span><span class="dots">●●●</span></div><div class="body" style="font-size:33px"><span class="lbl">穴埋め型プロンプト（例）</span><br>読者は、<span class="blank">副業が初めての会社員</span>です。悩みは、<span class="blank">案件ごとに差し替え</span>。構成は<span class="blank">固定の型</span>、文字数は<span class="blank">案件ごとに指定</span>。</div></div><p style="font-size:32px;margin-top:34px;animation:fadeup 0.5s ease-out 18.063s both">差し替える場所と、固定する場所を分ける。考える場所が減る分、仕上げに時間を使えます。</p><p style="font-size:32px;margin-top:6px;animation:fadeup 0.5s ease-out 31.32800000000003s both">型とは、<span class="g">考えることをやめる場所</span>を決めることでもあります。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

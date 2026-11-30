@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg08 — givemotion composition, 33.04s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg08 — givemotion composition, 33.04s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,27 +87,27 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg080{ 0%,5.778%{opacity:0} 6.028%,8.804%{opacity:1} 9.004%,100%{opacity:0} }
-@keyframes subseg081{ 0%,9.004%{opacity:0} 9.254%,20.908%{opacity:1} 21.108%,100%{opacity:0} }
-@keyframes subseg082{ 0%,21.108%{opacity:0} 21.358%,26.858%{opacity:1} 27.058%,100%{opacity:0} }
-@keyframes subseg083{ 0%,27.058%{opacity:0} 27.308%,38.982%{opacity:1} 39.182%,100%{opacity:0} }
-@keyframes subseg084{ 0%,39.182%{opacity:0} 39.432%,44.909%{opacity:1} 45.109%,100%{opacity:0} }
-@keyframes subseg085{ 0%,45.109%{opacity:0} 45.359%,54.037%{opacity:1} 54.237%,100%{opacity:0} }
-@keyframes subseg086{ 0%,54.237%{opacity:0} 54.487%,63.163%{opacity:1} 63.363%,100%{opacity:0} }
-@keyframes subseg087{ 0%,63.363%{opacity:0} 63.613%,73.445%{opacity:1} 73.645%,100%{opacity:0} }
-@keyframes subseg088{ 0%,73.645%{opacity:0} 73.895%,78.341%{opacity:1} 78.541%,100%{opacity:0} }
-@keyframes subseg089{ 0%,78.541%{opacity:0} 78.791%,81.516%{opacity:1} 81.716%,100%{opacity:0} }
-@keyframes subseg0810{ 0%,81.716%{opacity:0} 81.966%,91.911%{opacity:1} 92.111%,100%{opacity:0} }
-@keyframes subseg0811{ 0%,92.111%{opacity:0} 92.361%,99.419%{opacity:1} 99.619%,100%{opacity:0} }
-@keyframes subseg0812{ 0%,99.725%{opacity:0} 99.975%,105.466%{opacity:1} 105.666%,100%{opacity:0} }
+@keyframes subseg080{ 0%,7.930%{opacity:0} 8.180%,12.815%{opacity:1} 13.015%,100%{opacity:0} }
+@keyframes subseg081{ 0%,14.225%{opacity:0} 14.475%,25.063%{opacity:1} 25.263%,100%{opacity:0} }
+@keyframes subseg082{ 0%,27.603%{opacity:0} 27.853%,30.641%{opacity:1} 30.841%,100%{opacity:0} }
+@keyframes subseg083{ 0%,32.930%{opacity:0} 33.180%,41.979%{opacity:1} 42.179%,100%{opacity:0} }
+@keyframes subseg084{ 0%,42.179%{opacity:0} 42.429%,46.501%{opacity:1} 46.701%,100%{opacity:0} }
+@keyframes subseg085{ 0%,47.155%{opacity:0} 47.405%,55.520%{opacity:1} 55.720%,100%{opacity:0} }
+@keyframes subseg086{ 0%,58.293%{opacity:0} 58.543%,66.325%{opacity:1} 66.525%,100%{opacity:0} }
+@keyframes subseg087{ 0%,68.462%{opacity:0} 68.712%,76.478%{opacity:1} 76.678%,100%{opacity:0} }
+@keyframes subseg088{ 0%,76.678%{opacity:0} 76.928%,80.390%{opacity:1} 80.590%,100%{opacity:0} }
+@keyframes subseg089{ 0%,84.746%{opacity:0} 84.996%,86.241%{opacity:1} 86.441%,100%{opacity:0} }
+@keyframes subseg0810{ 0%,89.104%{opacity:0} 89.354%,94.914%{opacity:1} 95.114%,100%{opacity:0} }
+@keyframes subseg0811{ 0%,95.114%{opacity:0} 95.364%,99.255%{opacity:1} 99.455%,100%{opacity:0} }
+@keyframes subseg0812{ 0%,101.392%{opacity:0} 101.642%,105.157%{opacity:1} 105.357%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="33.040">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜受け皿</div>
+  <div class="kicker">受け皿</div>
   <div class="segtitle">お金は、<span class="g">分けて</span>受け取る</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="flowrow" style="margin-top:70px"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 2.974999999999966s both">副業の収入<small>プラットフォーム等から</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 2.974999999999966s both">専用の受け皿<small>生活費の口座と分ける</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 14.903999999999996s both">記録が残る<small>通帳の履歴＝正直な記録</small></div></div><div style="display:flex;gap:28px;margin-top:50px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 6.9739999999999895s both"><h3 style="font-size:36px">理由 1</h3><p>副業でいくら入って、いくら出たかが、一目で分かります。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 14.903999999999996s both"><h3 style="font-size:36px">理由 2</h3><p>記録がそのまま残ります。確定申告の準備も、この受け皿でずっと楽になります。</p></div></div></div>
+  <div class="stage"><div class="flowrow" style="margin-top:70px"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 2.974999999999966s both">副業の収入<small>プラットフォーム等から</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 2.974999999999966s both">専用の受け皿<small>生活費の口座と分ける</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 14.903999999999996s both">記録が残る<small>通帳の履歴＝正直な記録</small></div></div><div style="display:flex;gap:28px;margin-top:50px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 6.9739999999999895s both"><h3 style="font-size:36px">理由 1</h3><p>副業でいくら入って、いくら出たかが、一目で分かります。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 15.58s both"><h3 style="font-size:36px">理由 2</h3><p>記録がそのまま残ります。確定申告の準備も、この受け皿でずっと楽になります。</p></div></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

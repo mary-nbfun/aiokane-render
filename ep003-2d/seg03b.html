@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- EP003 seg03b — givemotion composition, 30.33s local. Master table: 08_timestamps.json.
-     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
-     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+<!-- seg03b — givemotion composition, 30.33s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: ASR-measured
+     sentence windows + anchors (final stage; tools/anchors.json).
      No SFX this episode (sfx_slot '-' on every segment). -->
 <html data-width="1920" data-height="1080" data-fps="30">
 <head><meta charset="utf-8"><style>
@@ -87,24 +87,24 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg03b0{ 0%,12.331%{opacity:0} 12.581%,18.600%{opacity:1} 18.800%,100%{opacity:0} }
-@keyframes subseg03b1{ 0%,18.800%{opacity:0} 19.050%,28.511%{opacity:1} 28.711%,100%{opacity:0} }
-@keyframes subseg03b2{ 0%,28.711%{opacity:0} 28.961%,38.478%{opacity:1} 38.678%,100%{opacity:0} }
-@keyframes subseg03b3{ 0%,38.678%{opacity:0} 38.928%,51.785%{opacity:1} 51.985%,100%{opacity:0} }
-@keyframes subseg03b4{ 0%,51.985%{opacity:0} 52.235%,61.643%{opacity:1} 61.843%,100%{opacity:0} }
-@keyframes subseg03b5{ 0%,61.843%{opacity:0} 62.093%,71.554%{opacity:1} 71.754%,100%{opacity:0} }
-@keyframes subseg03b6{ 0%,71.754%{opacity:0} 72.004%,79.001%{opacity:1} 79.201%,100%{opacity:0} }
-@keyframes subseg03b7{ 0%,79.201%{opacity:0} 79.451%,88.043%{opacity:1} 88.243%,100%{opacity:0} }
-@keyframes subseg03b8{ 0%,88.243%{opacity:0} 88.493%,97.901%{opacity:1} 98.101%,100%{opacity:0} }
-@keyframes subseg03b9{ 0%,98.213%{opacity:0} 98.463%,114.294%{opacity:1} 114.494%,100%{opacity:0} }
+@keyframes subseg03b0{ 0%,13.419%{opacity:0} 13.669%,17.011%{opacity:1} 17.211%,100%{opacity:0} }
+@keyframes subseg03b1{ 0%,18.826%{opacity:0} 19.076%,27.660%{opacity:1} 27.860%,100%{opacity:0} }
+@keyframes subseg03b2{ 0%,29.641%{opacity:0} 29.891%,37.650%{opacity:1} 37.850%,100%{opacity:0} }
+@keyframes subseg03b3{ 0%,39.070%{opacity:0} 39.320%,51.894%{opacity:1} 52.094%,100%{opacity:0} }
+@keyframes subseg03b4{ 0%,54.369%{opacity:0} 54.619%,61.191%{opacity:1} 61.391%,100%{opacity:0} }
+@keyframes subseg03b5{ 0%,62.545%{opacity:0} 62.795%,72.237%{opacity:1} 72.437%,100%{opacity:0} }
+@keyframes subseg03b6{ 0%,74.876%{opacity:0} 75.126%,81.526%{opacity:1} 81.726%,100%{opacity:0} }
+@keyframes subseg03b7{ 0%,81.726%{opacity:0} 81.976%,89.843%{opacity:1} 90.043%,100%{opacity:0} }
+@keyframes subseg03b8{ 0%,90.439%{opacity:0} 90.689%,98.613%{opacity:1} 98.813%,100%{opacity:0} }
+@keyframes subseg03b9{ 0%,101.846%{opacity:0} 102.096%,111.439%{opacity:1} 111.639%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="30.330">
   <div class="bgimg"></div><div class="veil"></div>
-  <div class="kicker">EP003｜頑張り型</div>
+  <div class="kicker">頑張り型</div>
   <div class="segtitle">続かない理由は、<span class="g">波</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div class="paper" style="padding:30px 40px 18px"><div style="font-size:28px;font-weight:700;color:var(--green);margin-bottom:14px">頑張りの波（週ごと）</div><div style="display:flex;gap:26px;align-items:flex-end;height:340px"><span class="wavebar" style="height:300px;animation:growx .5s ease-out 3.74s both;transform-origin:bottom"></span><span class="wavebar dim" style="height:120px;animation:growx .5s ease-out 4.09s both;transform-origin:bottom"></span><span class="wavebar" style="height:330px;animation:growx .5s ease-out 4.44s both;transform-origin:bottom"></span><span class="wavebar dim" style="height:90px;animation:growx .5s ease-out 4.79s both;transform-origin:bottom"></span><span class="wavebar" style="height:280px;animation:growx .5s ease-out 5.14s both;transform-origin:bottom"></span><span class="wavebar dim" style="height:140px;animation:growx .5s ease-out 5.49s both;transform-origin:bottom"></span><span class="wavebar" style="height:310px;animation:growx .5s ease-out 5.84s both;transform-origin:bottom"></span></div><div style="display:flex;gap:26px;margin-top:10px;font-size:24px;color:var(--muted)"><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span></div></div><p style="font-size:32px;margin-top:26px;animation:fadeup 0.5s ease-out 8.707999999999998s both">波のたびに、自分を責める材料が増えます。続かない理由の多くは、能力ではなく、この波です。</p><p style="font-size:32px;margin-top:6px;animation:fadeup 0.5s ease-out 21.76299999999999s both">だから、波があっても回る形を、先に設計します。</p></div>
+  <div class="stage"><div class="paper" style="padding:30px 40px 18px"><div style="font-size:28px;font-weight:700;color:var(--green);margin-bottom:14px">頑張りの波（週ごと）</div><div style="display:flex;gap:26px;align-items:flex-end;height:340px"><span class="wavebar" style="height:300px;animation:growx .5s ease-out 4.07s both;transform-origin:bottom"></span><span class="wavebar dim" style="height:120px;animation:growx .5s ease-out 4.42s both;transform-origin:bottom"></span><span class="wavebar" style="height:330px;animation:growx .5s ease-out 4.77s both;transform-origin:bottom"></span><span class="wavebar dim" style="height:90px;animation:growx .5s ease-out 5.12s both;transform-origin:bottom"></span><span class="wavebar" style="height:280px;animation:growx .5s ease-out 5.47s both;transform-origin:bottom"></span><span class="wavebar dim" style="height:140px;animation:growx .5s ease-out 5.82s both;transform-origin:bottom"></span><span class="wavebar" style="height:310px;animation:growx .5s ease-out 6.17s both;transform-origin:bottom"></span></div><div style="display:flex;gap:26px;margin-top:10px;font-size:24px;color:var(--muted)"><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span><span style="width:118px;text-align:center">週</span></div></div><p style="font-size:32px;margin-top:26px;animation:fadeup 0.5s ease-out 8.99s both">波のたびに、自分を責める材料が増えます。続かない理由の多くは、能力ではなく、この波です。</p><p style="font-size:32px;margin-top:6px;animation:fadeup 0.5s ease-out 22.71s both">だから、波があっても回る形を、先に設計します。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>1/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">
