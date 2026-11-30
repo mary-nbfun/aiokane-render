@@ -109,8 +109,8 @@ const stripPiece = (expr) => P2.drawnPiece((g, ink) => {
 const amountPiece = P2.drawnPiece((g, ink) => {
   g.fillStyle = ink(C.card); D.rect(g, -2.7, 0, 5.4, 2.2, 0.18);
   g.strokeStyle = ink(C.goldDeep); g.lineWidth = 0.05; D.rect(g, -2.45, 0.25, 4.9, 1.7, 0.12);
-  text(g, ink, '240万円', 0, 1.38, 1.15, C.green, 800);
-  text(g, ink, '成長投資枠の年間上限', 0, 0.58, 0.5, C.goldDeep, 700);
+  text(g, ink, '月2万円', 0, 1.38, 1.15, C.green, 800);
+  text(g, ink, '家賃の按分・計算の例', 0, 0.58, 0.5, C.goldDeep, 700);
 }, { w: 5.8, h: 2.6, name: 'amount card' });
 
 if (SEG === 'title') {
@@ -137,8 +137,8 @@ if (SEG === 'title') {
   // the three chart paper cards lie flat around the coin from the start (the coin's flat centre is
   // (-6.4, -0.55): its disc centre sits 2.05 in front of its hinge line). During 4.6-5.8 s they slide
   // the last stretch into alignment; before that they rest scattered where they lie.
-  const flatA = popup(...stripPiece('制度・時間・通貨の3つの関門'), { x: -6.4, z: -3.15, yaw: 0 });
-  const flatB = popup(...stripPiece('米国株の始め方'), { x: -6.4, z: 3.75, yaw: 0 });
+  const flatA = popup(...stripPiece('落ちる・落ちないの線引き'), { x: -6.4, z: -3.15, yaw: 0 });
+  const flatB = popup(...stripPiece('副業の経費'), { x: -6.4, z: 3.75, yaw: 0 });
   const flatM = popup(amountPiece[0], amountPiece[1], { x: -1.15, z: 0.55, yaw: 0 });
   const slides = [
     { h: flatA, dx: -1.8, dz: -0.8, r: 0.10 },
@@ -351,19 +351,19 @@ else if (SEG === 'groundtop') {
   }, { w: 30.4, h: 17.4, name: 'blank card texture' });
   popup(blank[0], blank[1], { x: 0, z: 8.5, yaw: 0 });
 } else if (SEG === 'boardfull') {
-  // EP005 summary blackboard: N1-N8 in a snake flow (row1 L->R, row2 R->L, row3 L->R: N7 N8).
-  // ?nodes=k renders the board state with the first k nodes risen (0 = empty board, 8 = complete).
-  // Colour code (spec): all eight nodes are institutional-fact nodes -> ink-green solid borders
+  // EP006 summary blackboard: N1-N7 in a snake flow (row1 L->R, row2 R->L, row3 L->R: N7).
+  // ?nodes=k renders the board state with the first k nodes risen (0 = empty board, 7 = complete).
+  // Colour code (spec): all seven nodes are institutional-fact nodes -> ink-green solid borders
   // (this episode has no future/speculative node). Node labels are shortened from the master
   // table's blackboard_nodes labels; meaning unchanged (see REPORT-assembly.md mapping table).
-  const K = (() => { const v = parseInt(new URLSearchParams(location.search).get('nodes') || '8', 10); return Math.max(0, Math.min(8, v)); })();
+  const K = (() => { const v = parseInt(new URLSearchParams(location.search).get('nodes') || '7', 10); return Math.max(0, Math.min(7, v)); })();
   const panel = P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.card); D.rect(g, -18, 0, 36, 12.5, 0.3);
     g.fillStyle = ink(C.green); D.rect(g, -18, 10.1, 36, 2.4, 0.25);
     g.fillStyle = ink(C.gold); D.rect(g, -18, 9.85, 36, 0.25, 0.05);
     text(g, ink, 'まとめボード', -17.2, 11.3, 1.3, '#F8F2E2', 800, 'left');
-    text(g, ink, '制度 → 時間 → 通貨', 17.2, 11.3, 0.8, C.goldPale, 500, 'right');
-    text(g, ink, 'この回の流れ：米国株を買う仕組みの地図', -17.2, 8.9, 0.85, C.green, 700, 'left');
+    text(g, ink, '定義 → 線引き → 按分 → 証拠', 17.2, 11.3, 0.8, C.goldPale, 500, 'right');
+    text(g, ink, 'この回の流れ：経費の線引きの地図', -17.2, 8.9, 0.85, C.green, 700, 'left');
   }, { w: 36.6, h: 13.1, name: 'full summary board panel' });
   const bNode = (num, main, sub, gold = false, subSize = 0.66, mainSize = 1.24) => P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.card); D.rect(g, -4.6, 0, 9.2, 4.9, 0.3);
@@ -387,20 +387,19 @@ else if (SEG === 'groundtop') {
   }, { w: 1.9, h: 2.4, name: 'row link arrow' });
   const banner2 = P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.green); D.rect(g, -8.6, 0, 17.2, 1.7, 0.2);
-    text(g, ink, '仕組みは、3つの関門で読む', 0, 0.85, 0.78, '#F8F2E2', 700);
+    text(g, ink, '迷うものは、税務署・税理士に確認', 0, 0.85, 0.78, '#F8F2E2', 700);
   }, { w: 17.6, h: 2.0, name: 'board banner' });
 
   const panelH = popup(panel[0], panel[1], { x: 0, z: -14.5, height: 12.5 });
   // snake flow: row1 L->R (N1 N2 N3), row2 R->L (N4 N5 N6 placed R,C,L), row3 L->R (N7 N8)
   const defs = [
-    { n: 1, main: '仕組みだけ', sub: '銘柄は薦めない', x: -11.5, z: -8.6, mainSize: 1.05, subSize: 0.58 },
-    { n: 2, main: '全体の流れ', sub: '日本の口座→米国市場', x: 0, z: -8.6, mainSize: 0.95, subSize: 0.56 },
-    { n: 3, main: '成長投資枠', sub: '米国株の現物はここ', x: 11.5, z: -8.6, mainSize: 0.95, subSize: 0.56 },
-    { n: 4, main: '年間240万', sub: '総枠1,800万', x: 11.5, z: -3.4, mainSize: 1.05, subSize: 0.6 },
-    { n: 5, main: '非課税', sub: '通常は約20%の税金', x: 0, z: -3.4, mainSize: 1.24, subSize: 0.58 },
-    { n: 6, main: '1人1口座', sub: 'NISA口座の決まり', x: -11.5, z: -3.4, mainSize: 1.05, subSize: 0.58 },
-    { n: 7, main: '市場は日本の夜', sub: '時間の関門', x: -11.5, z: 1.8, mainSize: 0.82, subSize: 0.6 },
-    { n: 8, main: '変動は二重', sub: '株価×為替', x: 0, z: 1.8, mainSize: 1.05, subSize: 0.6 },
+    { n: 1, main: '必要経費', sub: '収入に直接必要な支出', x: -11.5, z: -8.6, mainSize: 1.05, subSize: 0.56 },
+    { n: 2, main: '落ちないもの', sub: '税金・罰金・私的支出', x: 0, z: -8.6, mainSize: 0.95, subSize: 0.56 },
+    { n: 3, main: '家事按分', sub: '根拠は面積・時間', x: 11.5, z: -8.6, mainSize: 1.05, subSize: 0.58 },
+    { n: 4, main: '証拠', sub: '領収書＋メモ', x: 11.5, z: -3.4, mainSize: 1.24, subSize: 0.6 },
+    { n: 5, main: '債務確定主義', sub: '計上は確定した年', x: 0, z: -3.4, mainSize: 0.95, subSize: 0.58 },
+    { n: 6, main: 'グレーなもの', sub: '判断せず窓口へ', x: -11.5, z: -3.4, mainSize: 0.95, subSize: 0.58 },
+    { n: 7, main: 'AIは下書きまで', sub: '判断は人間', x: -11.5, z: 1.8, mainSize: 0.9, subSize: 0.6 },
   ];
   const handles = defs.map(d => {
     const piece = bNode(d.n, d.main, d.sub, !!d.gold, d.subSize || 0.66, d.mainSize || 1.24);
@@ -410,7 +409,6 @@ else if (SEG === 'groundtop') {
   const chevs = [
     chevAt(-5.7, -7.9, false), chevAt(5.7, -7.9, false),           // N1->N2, N2->N3
     chevAt(5.7, -2.7, true), chevAt(-5.7, -2.7, true),             // N4->N5, N5->N6 (right to left)
-    chevAt(-5.7, 2.5, false),                                      // N7->N8
   ];
   popup(downArrow[0], downArrow[1], { x: 11.5, z: -6.0, yaw: 0 });  // N3 -> N4 (flat ground link)
   popup(downArrow[0], downArrow[1], { x: -11.5, z: -0.8, yaw: 0 });  // N6 -> N7 (flat ground link)
@@ -421,7 +419,7 @@ else if (SEG === 'groundtop') {
   H.cue(0.2, () => H.fold(panelH, true));
   handles.forEach((h, i) => { if (i < K) H.cue(0.45 + i * 0.22, () => H.fold(h, true)); });
   chevs.forEach((h, i) => { if (i < K) H.cue(0.55 + i * 0.22, () => H.fold(h, true)); });
-  if (K >= 8) H.cue(2.6, () => { H.fold(bannerH, true); H.fold(bd1, true); H.fold(bd2, true); H.fold(bd3, true); });
+  if (K >= 7) H.cue(2.6, () => { H.fold(bannerH, true); H.fold(bd1, true); H.fold(bd2, true); H.fold(bd3, true); });
 }
 
 H.start();
