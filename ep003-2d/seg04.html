@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- EP003 seg04 — givemotion composition, 30.17s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: SRT-estimated
+     sentence anchors (preview stage; ASR-measured anchors replace them at the final stage).
+     No SFX this episode (sfx_slot '-' on every segment). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+.strip{ position:relative; height:170px; padding:0 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:66px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:48px; margin:0 10px; }
+.strip .track{ position:relative; flex:1; height:72px; margin-left:44px; background:var(--track); border-radius:4px; overflow:hidden; }
+.strip .bar{ position:absolute; inset:0; background:linear-gradient(180deg,#cfa844,#bd9433); transform-origin:left center; }
+.eqtag{ font-size:50px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .bar2{ background:var(--green); color:#f8f2e2; padding:16px 28px; font-size:28px; font-weight:700;
+                display:flex; justify-content:space-between; }
+.mockwin .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .body{ padding:28px 34px; font-size:31px; line-height:1.6; }
+.mockwin .body .lbl{ font-size:24px; font-weight:700; color:var(--gold-deep); letter-spacing:.18em; }
+.mockwin .body .blank{ background:var(--gold-pale); border-radius:6px; padding:0 10px; font-weight:800; color:var(--green); white-space:nowrap; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+.wavebar{ display:inline-block; width:118px; background:linear-gradient(180deg,#cfa844,#bd9433); border-radius:6px 6px 0 0; vertical-align:bottom; }
+.wavebar.dim{ background:var(--track); }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg040{ 0%,13.444%{opacity:0} 13.694%,25.269%{opacity:1} 25.469%,100%{opacity:0} }
+@keyframes subseg041{ 0%,25.469%{opacity:0} 25.719%,33.111%{opacity:1} 33.311%,100%{opacity:0} }
+@keyframes subseg042{ 0%,33.311%{opacity:0} 33.561%,42.992%{opacity:1} 43.192%,100%{opacity:0} }
+@keyframes subseg043{ 0%,43.192%{opacity:0} 43.442%,53.134%{opacity:1} 53.334%,100%{opacity:0} }
+@keyframes subseg044{ 0%,53.334%{opacity:0} 53.584%,63.068%{opacity:1} 63.268%,100%{opacity:0} }
+@keyframes subseg045{ 0%,63.268%{opacity:0} 63.518%,75.093%{opacity:1} 75.293%,100%{opacity:0} }
+@keyframes subseg046{ 0%,75.293%{opacity:0} 75.543%,82.936%{opacity:1} 83.136%,100%{opacity:0} }
+@keyframes subseg047{ 0%,83.136%{opacity:0} 83.386%,92.816%{opacity:1} 93.016%,100%{opacity:0} }
+@keyframes subseg048{ 0%,93.016%{opacity:0} 93.266%,99.353%{opacity:1} 99.553%,100%{opacity:0} }
+@keyframes subseg049{ 0%,99.672%{opacity:0} 99.922%,106.257%{opacity:1} 106.457%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="30.170">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">EP003｜定義</div>
+  <div class="segtitle">「仕組み」とは、<span class="g">型のある仕事</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div class="card paper" style="width:1500px;animation:fadeup 0.5s ease-out 4.055999999999997s both"><h3>仕組みの定義</h3><p style="font-size:38px">自分が手を動かしていない時間にも、<span class="g">価値が生まれる</span>状態のこと。</p></div><div style="display:flex;gap:28px;margin-top:26px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 13.030999999999992s both"><h3 style="font-size:36px"><span class="warnmark">ではありません</span></h3><p>「寝ていてもお金が入る」話でも、不労所得の夢を売る話でもありません。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 19.088000000000008s both"><h3 style="font-size:36px">型のある仕事に変える</h3><p>毎回ゼロから始める仕事を、型のある仕事に。一度作った型が、次の仕事を軽くします。</p></div></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>2/9</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on new" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span><span class="chip" style="animation-delay:0.5s">9</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg040 30.170s linear both"><span class="g">仕組み</span>とは、自分が手を動かしていない時間にも、</div>
+<div class="sub" style="animation:subseg041 30.170s linear both">価値が生まれる状態のことです。</div>
+<div class="sub" style="animation:subseg042 30.170s linear both">ただし、ここで大事な線引きをします。</div>
+<div class="sub" style="animation:subseg043 30.170s linear both">寝ていてもお金が入る、という話ではありません。</div>
+<div class="sub" style="animation:subseg044 30.170s linear both">不労所得の夢を売る動画でもありません。</div>
+<div class="sub" style="animation:subseg045 30.170s linear both">副業の<span class="g"><span class="g">仕組み</span>化</span>とは、毎回ゼロから始める仕事を、</div>
+<div class="sub" style="animation:subseg046 30.170s linear both">型のある仕事に変えることです。</div>
+<div class="sub" style="animation:subseg047 30.170s linear both">一度作った型が、次の仕事を軽くする。</div>
+<div class="sub" style="animation:subseg048 30.170s linear both">その積み重ねの話です。</div>
+<div class="sub" style="animation:subseg049 30.170s linear both"><span class="g">仕組み</span>は、<span class="g">3つ</span>の層で考えます。</div>
+</section></main></body></html>
