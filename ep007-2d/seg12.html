@@ -84,18 +84,18 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg120{ 0%,0.000%{opacity:0} 0.250%,2.996%{opacity:1} 3.196%,100%{opacity:0} }
-@keyframes subseg121{ 0%,3.196%{opacity:0} 3.446%,15.827%{opacity:1} 16.027%,100%{opacity:0} }
-@keyframes subseg122{ 0%,16.027%{opacity:0} 16.277%,27.056%{opacity:1} 27.256%,100%{opacity:0} }
-@keyframes subseg123{ 0%,27.256%{opacity:0} 27.506%,38.284%{opacity:1} 38.484%,100%{opacity:0} }
-@keyframes subseg124{ 0%,38.484%{opacity:0} 38.734%,51.576%{opacity:1} 51.776%,100%{opacity:0} }
-@keyframes subseg125{ 0%,51.776%{opacity:0} 52.026%,57.001%{opacity:1} 57.201%,100%{opacity:0} }
-@keyframes subseg126{ 0%,57.201%{opacity:0} 57.451%,65.188%{opacity:1} 65.388%,100%{opacity:0} }
-@keyframes subseg127{ 0%,65.388%{opacity:0} 65.638%,75.714%{opacity:1} 75.914%,100%{opacity:0} }
-@keyframes subseg128{ 0%,75.914%{opacity:0} 76.164%,89.619%{opacity:1} 89.819%,100%{opacity:0} }
-@keyframes subseg129{ 0%,89.819%{opacity:0} 90.069%,92.293%{opacity:1} 92.493%,100%{opacity:0} }
-@keyframes subseg1210{ 0%,92.493%{opacity:0} 92.743%,99.777%{opacity:1} 99.977%,100%{opacity:0} }
-@keyframes sumw0{ 0%,3.196%{opacity:0} 4.396%,12.515%{opacity:1} 13.515%,100%{opacity:0} }@keyframes sumw1{ 0%,16.027%{opacity:0} 17.227%,25.346%{opacity:1} 26.346%,100%{opacity:0} }@keyframes sumw2{ 0%,27.256%{opacity:0} 28.456%,36.575%{opacity:1} 37.575%,100%{opacity:0} }@keyframes sumw3{ 0%,38.484%{opacity:0} 39.684%,47.804%{opacity:1} 48.804%,100%{opacity:0} }
+@keyframes subseg120{ 0%,0.000%{opacity:0} 0.250%,1.638%{opacity:1} 1.838%,100%{opacity:0} }
+@keyframes subseg121{ 0%,3.773%{opacity:0} 4.023%,15.214%{opacity:1} 15.414%,100%{opacity:0} }
+@keyframes subseg122{ 0%,18.091%{opacity:0} 18.341%,27.027%{opacity:1} 27.227%,100%{opacity:0} }
+@keyframes subseg123{ 0%,29.378%{opacity:0} 29.628%,36.982%{opacity:1} 37.182%,100%{opacity:0} }
+@keyframes subseg124{ 0%,39.181%{opacity:0} 39.431%,51.256%{opacity:1} 51.456%,100%{opacity:0} }
+@keyframes subseg125{ 0%,51.456%{opacity:0} 51.706%,56.266%{opacity:1} 56.466%,100%{opacity:0} }
+@keyframes subseg126{ 0%,59.755%{opacity:0} 60.005%,66.581%{opacity:1} 66.781%,100%{opacity:0} }
+@keyframes subseg127{ 0%,66.781%{opacity:0} 67.031%,75.614%{opacity:1} 75.814%,100%{opacity:0} }
+@keyframes subseg128{ 0%,78.072%{opacity:0} 78.322%,87.997%{opacity:1} 88.197%,100%{opacity:0} }
+@keyframes subseg129{ 0%,90.842%{opacity:0} 91.092%,91.932%{opacity:1} 92.132%,100%{opacity:0} }
+@keyframes subseg1210{ 0%,93.421%{opacity:0} 93.671%,98.204%{opacity:1} 98.404%,100%{opacity:0} }
+@keyframes sumw0{ 0%,3.773%{opacity:0} 4.973%,13.092%{opacity:1} 14.092%,100%{opacity:0} }@keyframes sumw1{ 0%,18.091%{opacity:0} 19.291%,27.410%{opacity:1} 28.410%,100%{opacity:0} }@keyframes sumw2{ 0%,29.378%{opacity:0} 30.578%,38.697%{opacity:1} 39.697%,100%{opacity:0} }@keyframes sumw3{ 0%,39.181%{opacity:0} 40.381%,48.500%{opacity:1} 49.500%,100%{opacity:0} }
 .plate{ position:absolute; inset:0; z-index:0; background:url(assets/board-full.png) center/cover no-repeat; }
 .sumline{ position:absolute; left:400px; top:225px; width:1180px; z-index:6; text-align:center; font-size:37px; font-weight:800; color:var(--green); opacity:0; }
 .next{ position:absolute; left:0; top:190px; width:100%; text-align:center; z-index:6; font-size:36px; font-weight:700; line-height:1.5; color:var(--green); }
@@ -104,7 +104,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 <section class="scene" data-duration="31.010">
   <div class="plate"></div>
   <div class="sumline" style="animation:sumw0 31.010s linear both">損益は、株価と為替の掛け算</div><div class="sumline" style="animation:sumw1 31.010s linear both">株価が動かなくても、為替で金額は動く</div><div class="sumline" style="animation:sumw2 31.010s linear both">2つの変動は、打ち消し合うこともある</div><div class="sumline" style="animation:sumw3 31.010s linear both">両替は3場面、コストがかかる</div>
-  <div class="next" style="animation:fadeup 0.5s ease-out 17.738000000000056s both">次回は、新NISAの口座開設を、AIに相談しながら進める画面実践です。<br>『マネーの行方』仕組み編、次回は決済を扱います。</div>
+  <div class="next" style="animation:fadeup 0.5s ease-out 18.53s both">次回は、新NISAの口座開設を、AIに相談しながら進める画面実践です。<br>『マネーの行方』仕組み編、次回は決済を扱います。</div>
   <img class="wm" src="assets/avatar.webp" alt="">
   <div class="sub" style="animation:subseg120 31.010s linear both">まとめます。</div>
 <div class="sub" style="animation:subseg121 31.010s linear both">米国株の円換算の損益は、株価と為替の掛け算です。</div>
