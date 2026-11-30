@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,18 +104,18 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg06b0{ 0%,0.000%{opacity:0} 0.250%,5.295%{opacity:1} 5.495%,100%{opacity:0} }
-@keyframes subseg06b1{ 0%,5.495%{opacity:0} 5.745%,10.342%{opacity:1} 10.542%,100%{opacity:0} }
-@keyframes subseg06b2{ 0%,10.542%{opacity:0} 10.792%,20.384%{opacity:1} 20.584%,100%{opacity:0} }
-@keyframes subseg06b3{ 0%,20.584%{opacity:0} 20.834%,27.317%{opacity:1} 27.517%,100%{opacity:0} }
-@keyframes subseg06b4{ 0%,27.517%{opacity:0} 27.767%,38.017%{opacity:1} 38.217%,100%{opacity:0} }
-@keyframes subseg06b5{ 0%,38.217%{opacity:0} 38.467%,43.833%{opacity:1} 44.033%,100%{opacity:0} }
-@keyframes subseg06b6{ 0%,44.033%{opacity:0} 44.283%,50.714%{opacity:1} 50.914%,100%{opacity:0} }
-@keyframes subseg06b7{ 0%,50.914%{opacity:0} 51.164%,58.055%{opacity:1} 58.255%,100%{opacity:0} }
-@keyframes subseg06b8{ 0%,58.255%{opacity:0} 58.505%,68.605%{opacity:1} 68.805%,100%{opacity:0} }
-@keyframes subseg06b9{ 0%,68.805%{opacity:0} 69.055%,80.534%{opacity:1} 80.734%,100%{opacity:0} }
-@keyframes subseg06b10{ 0%,80.734%{opacity:0} 80.984%,90.628%{opacity:1} 90.828%,100%{opacity:0} }
-@keyframes subseg06b11{ 0%,90.828%{opacity:0} 91.078%,99.803%{opacity:1} 100.003%,100%{opacity:0} }
+@keyframes subseg06b0{ 0%,0.495%{opacity:0} 0.745%,3.987%{opacity:1} 4.187%,100%{opacity:0} }
+@keyframes subseg06b1{ 0%,6.439%{opacity:0} 6.689%,9.678%{opacity:1} 9.878%,100%{opacity:0} }
+@keyframes subseg06b2{ 0%,12.325%{opacity:0} 12.575%,20.928%{opacity:1} 21.128%,100%{opacity:0} }
+@keyframes subseg06b3{ 0%,21.128%{opacity:0} 21.378%,27.006%{opacity:1} 27.206%,100%{opacity:0} }
+@keyframes subseg06b4{ 0%,29.458%{opacity:0} 29.708%,38.093%{opacity:1} 38.293%,100%{opacity:0} }
+@keyframes subseg06b5{ 0%,38.293%{opacity:0} 38.543%,42.894%{opacity:1} 43.094%,100%{opacity:0} }
+@keyframes subseg06b6{ 0%,45.134%{opacity:0} 45.384%,50.827%{opacity:1} 51.027%,100%{opacity:0} }
+@keyframes subseg06b7{ 0%,51.027%{opacity:0} 51.277%,57.114%{opacity:1} 57.314%,100%{opacity:0} }
+@keyframes subseg06b8{ 0%,59.645%{opacity:0} 59.895%,67.332%{opacity:1} 67.532%,100%{opacity:0} }
+@keyframes subseg06b9{ 0%,68.969%{opacity:0} 69.219%,78.588%{opacity:1} 78.788%,100%{opacity:0} }
+@keyframes subseg06b10{ 0%,80.390%{opacity:0} 80.640%,89.019%{opacity:1} 89.219%,100%{opacity:0} }
+@keyframes subseg06b11{ 0%,91.521%{opacity:0} 91.771%,98.984%{opacity:1} 99.184%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="34.320">
@@ -123,7 +123,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">按分の例</div>
   <div class="segtitle">家賃10万円 × 面積<span class="g">2割</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div class="paper strip" style="animation:fadeup 0.5s ease-out 9.444000000000017s both"><div class="expr">家賃 月10万円<span class="x">×</span>面積 2割</div><div class="eqtag">＝ 月2万円が目安</div></div><div class="paper" style="margin-top:28px;padding:26px 34px;animation:fadeup 0.5s ease-out 10.244000000000018s both"><div style="font-size:26px;font-weight:700;color:var(--green);margin-bottom:12px">家の面積の内訳（イメージ）</div><div style="display:flex;height:64px;border-radius:8px;overflow:hidden"><div style="width:20%;background:var(--green);color:#f8f2e2;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center">仕事 2割</div><div style="width:80%;background:var(--track);color:var(--muted);font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center">私生活 8割</div></div></div><p style="font-size:33px;margin-top:34px;animation:fadeup 0.5s ease-out 23.614000000000033s both">電気代や通信費も、面積や使用時間の割合で分けます。大事なのは、<span class="g">なぜ2割なのかを説明できる</span>こと。材料のない按分は、ただの希望の数字です。</p></div>
+  <div class="stage"><div class="paper strip" style="animation:fadeup 0.5s ease-out 11.15s both"><div class="expr">家賃 月10万円<span class="x">×</span>面積 2割</div><div class="eqtag">＝ 月2万円が目安</div></div><div class="paper" style="margin-top:28px;padding:26px 34px;animation:fadeup 0.5s ease-out 11.950000000000001s both"><div style="font-size:26px;font-weight:700;color:var(--green);margin-bottom:12px">家の面積の内訳（イメージ）</div><div style="display:flex;height:64px;border-radius:8px;overflow:hidden"><div style="width:20%;background:var(--green);color:#f8f2e2;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center">仕事 2割</div><div style="width:80%;background:var(--track);color:var(--muted);font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center">私生活 8割</div></div></div><p style="font-size:33px;margin-top:34px;animation:fadeup 0.5s ease-out 23.67s both">電気代や通信費も、面積や使用時間の割合で分けます。大事なのは、<span class="g">なぜ2割なのかを説明できる</span>こと。材料のない按分は、ただの希望の数字です。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>3/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   <div class="foot">あくまで計算の例です</div>
   <img class="wm" src="assets/avatar.webp" alt="">

@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,18 +104,18 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg100{ 0%,0.000%{opacity:0} 0.250%,8.279%{opacity:1} 8.479%,100%{opacity:0} }
-@keyframes subseg101{ 0%,8.479%{opacity:0} 8.729%,19.885%{opacity:1} 20.085%,100%{opacity:0} }
-@keyframes subseg102{ 0%,20.085%{opacity:0} 20.335%,27.027%{opacity:1} 27.227%,100%{opacity:0} }
-@keyframes subseg103{ 0%,27.227%{opacity:0} 27.477%,39.526%{opacity:1} 39.726%,100%{opacity:0} }
-@keyframes subseg104{ 0%,39.726%{opacity:0} 39.976%,43.544%{opacity:1} 43.744%,100%{opacity:0} }
-@keyframes subseg105{ 0%,43.744%{opacity:0} 43.994%,52.473%{opacity:1} 52.673%,100%{opacity:0} }
-@keyframes subseg106{ 0%,52.673%{opacity:0} 52.923%,57.383%{opacity:1} 57.583%,100%{opacity:0} }
-@keyframes subseg107{ 0%,57.583%{opacity:0} 57.833%,68.989%{opacity:1} 69.189%,100%{opacity:0} }
-@keyframes subseg108{ 0%,69.189%{opacity:0} 69.439%,75.685%{opacity:1} 75.885%,100%{opacity:0} }
-@keyframes subseg109{ 0%,75.885%{opacity:0} 76.135%,81.489%{opacity:1} 81.689%,100%{opacity:0} }
-@keyframes subseg1010{ 0%,81.689%{opacity:0} 81.939%,89.525%{opacity:1} 89.725%,100%{opacity:0} }
-@keyframes subseg1011{ 0%,89.725%{opacity:0} 89.975%,99.791%{opacity:1} 99.991%,100%{opacity:0} }
+@keyframes subseg100{ 0%,0.000%{opacity:0} 0.250%,5.422%{opacity:1} 5.622%,100%{opacity:0} }
+@keyframes subseg101{ 0%,7.882%{opacity:0} 8.132%,18.134%{opacity:1} 18.334%,100%{opacity:0} }
+@keyframes subseg102{ 0%,18.334%{opacity:0} 18.584%,24.567%{opacity:1} 24.767%,100%{opacity:0} }
+@keyframes subseg103{ 0%,27.123%{opacity:0} 27.373%,38.122%{opacity:1} 38.322%,100%{opacity:0} }
+@keyframes subseg104{ 0%,38.322%{opacity:0} 38.572%,41.721%{opacity:1} 41.921%,100%{opacity:0} }
+@keyframes subseg105{ 0%,42.191%{opacity:0} 42.441%,50.777%{opacity:1} 50.977%,100%{opacity:0} }
+@keyframes subseg106{ 0%,50.977%{opacity:0} 51.227%,55.610%{opacity:1} 55.810%,100%{opacity:0} }
+@keyframes subseg107{ 0%,58.708%{opacity:0} 58.958%,66.949%{opacity:1} 67.149%,100%{opacity:0} }
+@keyframes subseg108{ 0%,68.096%{opacity:0} 68.346%,73.634%{opacity:1} 73.834%,100%{opacity:0} }
+@keyframes subseg109{ 0%,75.688%{opacity:0} 75.938%,80.969%{opacity:1} 81.169%,100%{opacity:0} }
+@keyframes subseg1010{ 0%,81.169%{opacity:0} 81.419%,88.557%{opacity:1} 88.757%,100%{opacity:0} }
+@keyframes subseg1011{ 0%,89.134%{opacity:0} 89.384%,98.902%{opacity:1} 99.102%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="34.510">
@@ -123,7 +123,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">グレー</div>
   <div class="segtitle"><span class="g">説明できない</span>ものは、入れない</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 2.925999999999931s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">グレーなもの</div><h3 style="font-size:38px">本</h3><p>仕事の本は整理しやすい部類。趣味と重なる本は、つながりの説明が難しくなります</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 9.395999999999958s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">グレーなもの</div><h3 style="font-size:38px">飲食</h3><p>仕事の相手との飲食は、目的と相手を記録できるかどうかで、扱いが変わります</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 15.096000000000004s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">グレーなもの</div><h3 style="font-size:38px">服</h3><p>仕事専用と言い切れないものが多く、一般に難しい部類です</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 23.876999999999953s both">態度を先に決めておきます。<span class="g">説明できないものは、入れない</span>。迷うものは、メモを残して、申告の前に税務署か税理士に確認する。</p></div>
+  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 2.925999999999931s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">グレーなもの</div><h3 style="font-size:38px">本</h3><p>仕事の本は整理しやすい部類。趣味と重なる本は、つながりの説明が難しくなります</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 9.395999999999958s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">グレーなもの</div><h3 style="font-size:38px">飲食</h3><p>仕事の相手との飲食は、目的と相手を記録できるかどうかで、扱いが変わります</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 15.096000000000004s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">グレーなもの</div><h3 style="font-size:38px">服</h3><p>仕事専用と言い切れないものが多く、一般に難しい部類です</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 23.5s both">態度を先に決めておきます。<span class="g">説明できないものは、入れない</span>。迷うものは、メモを残して、申告の前に税務署か税理士に確認する。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>6/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on new" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

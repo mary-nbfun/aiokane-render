@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,14 +104,14 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg010{ 0%,0.000%{opacity:0} 0.250%,2.182%{opacity:1} 2.382%,100%{opacity:0} }
-@keyframes subseg011{ 0%,2.382%{opacity:0} 2.632%,10.446%{opacity:1} 10.646%,100%{opacity:0} }
-@keyframes subseg012{ 0%,10.646%{opacity:0} 10.896%,29.966%{opacity:1} 30.166%,100%{opacity:0} }
-@keyframes subseg013{ 0%,30.166%{opacity:0} 30.416%,47.235%{opacity:1} 47.435%,100%{opacity:0} }
-@keyframes subseg014{ 0%,47.435%{opacity:0} 47.685%,56.245%{opacity:1} 56.445%,100%{opacity:0} }
-@keyframes subseg015{ 0%,56.445%{opacity:0} 56.695%,63.753%{opacity:1} 63.953%,100%{opacity:0} }
-@keyframes subseg016{ 0%,63.953%{opacity:0} 64.203%,78.774%{opacity:1} 78.974%,100%{opacity:0} }
-@keyframes subseg017{ 0%,78.974%{opacity:0} 79.224%,99.795%{opacity:1} 99.995%,100%{opacity:0} }
+@keyframes subseg010{ 0%,0.000%{opacity:0} 0.250%,1.220%{opacity:1} 1.420%,100%{opacity:0} }
+@keyframes subseg011{ 0%,2.199%{opacity:0} 2.449%,9.053%{opacity:1} 9.253%,100%{opacity:0} }
+@keyframes subseg012{ 0%,11.452%{opacity:0} 11.702%,29.433%{opacity:1} 29.633%,100%{opacity:0} }
+@keyframes subseg013{ 0%,29.633%{opacity:0} 29.883%,45.517%{opacity:1} 45.717%,100%{opacity:0} }
+@keyframes subseg014{ 0%,47.916%{opacity:0} 48.166%,52.571%{opacity:1} 52.771%,100%{opacity:0} }
+@keyframes subseg015{ 0%,55.795%{opacity:0} 56.045%,60.450%{opacity:1} 60.650%,100%{opacity:0} }
+@keyframes subseg016{ 0%,62.391%{opacity:0} 62.641%,75.691%{opacity:1} 75.891%,100%{opacity:0} }
+@keyframes subseg017{ 0%,81.722%{opacity:0} 81.972%,98.046%{opacity:1} 98.246%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="21.830">
@@ -119,7 +119,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">導入</div>
   <div class="segtitle">副業の<span class="g">経費</span>、どこまで落とせる？</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="paper" style="width:600px;text-align:center;padding:44px 20px;flex:none;animation:popin 0.55s ease-out 2.3240000000000007s both"><div style="font-size:29px;font-weight:700;color:var(--muted)">確定申告・税金の回</div><div class="big" style="font-size:88px">副業の経費</div><div style="font-size:26px;color:var(--gold-deep);font-weight:700">どこまで落とせるのか</div></div><ul class="rows" style="flex:1"><li class="paper" style="animation:fadeup 0.5s ease-out 2.3240000000000007s both">線引きは、使う時に決まる<small>領収書をもらうか、メモを残すか。その積み重ねが、申告の時に効いてきます</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 17.240000000000002s both">今日は、国税庁の案内に沿って整理<small>公式の物差しで、落ちるものと落ちないものを分けます</small></li></ul></div></div>
+  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="paper" style="width:600px;text-align:center;padding:44px 20px;flex:none;animation:popin 0.55s ease-out 5.326s both"><div style="font-size:29px;font-weight:700;color:var(--muted)">確定申告・税金の回</div><div class="big" style="font-size:88px">副業の経費</div><div style="font-size:26px;color:var(--gold-deep);font-weight:700">どこまで落とせるのか</div></div><ul class="rows" style="flex:1"><li class="paper" style="animation:fadeup 0.5s ease-out 5.326s both">線引きは、使う時に決まる<small>領収書をもらうか、メモを残すか。その積み重ねが、申告の時に効いてきます</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 18.12s both">今日は、国税庁の案内に沿って整理<small>公式の物差しで、落ちるものと落ちないものを分けます</small></li></ul></div></div>
   
   
   <img class="wm" src="assets/avatar.webp" alt="">

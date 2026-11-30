@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,17 +104,17 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg050{ 0%,0.000%{opacity:0} 0.250%,9.355%{opacity:1} 9.555%,100%{opacity:0} }
-@keyframes subseg051{ 0%,9.555%{opacity:0} 9.805%,18.048%{opacity:1} 18.248%,100%{opacity:0} }
-@keyframes subseg052{ 0%,18.248%{opacity:0} 18.498%,28.048%{opacity:1} 28.248%,100%{opacity:0} }
-@keyframes subseg053{ 0%,28.248%{opacity:0} 28.498%,37.176%{opacity:1} 37.376%,100%{opacity:0} }
-@keyframes subseg054{ 0%,37.376%{opacity:0} 37.626%,48.046%{opacity:1} 48.246%,100%{opacity:0} }
-@keyframes subseg055{ 0%,48.246%{opacity:0} 48.496%,55.870%{opacity:1} 56.070%,100%{opacity:0} }
-@keyframes subseg056{ 0%,56.070%{opacity:0} 56.320%,64.564%{opacity:1} 64.764%,100%{opacity:0} }
-@keyframes subseg057{ 0%,64.764%{opacity:0} 65.014%,71.955%{opacity:1} 72.155%,100%{opacity:0} }
-@keyframes subseg058{ 0%,72.155%{opacity:0} 72.405%,83.694%{opacity:1} 83.894%,100%{opacity:0} }
-@keyframes subseg059{ 0%,83.894%{opacity:0} 84.144%,91.084%{opacity:1} 91.284%,100%{opacity:0} }
-@keyframes subseg0510{ 0%,91.284%{opacity:0} 91.534%,99.779%{opacity:1} 99.979%,100%{opacity:0} }
+@keyframes subseg050{ 0%,0.000%{opacity:0} 0.250%,7.774%{opacity:1} 7.974%,100%{opacity:0} }
+@keyframes subseg051{ 0%,10.327%{opacity:0} 10.577%,18.240%{opacity:1} 18.440%,100%{opacity:0} }
+@keyframes subseg052{ 0%,20.021%{opacity:0} 20.271%,26.723%{opacity:1} 26.923%,100%{opacity:0} }
+@keyframes subseg053{ 0%,29.557%{opacity:0} 29.807%,37.964%{opacity:1} 38.164%,100%{opacity:0} }
+@keyframes subseg054{ 0%,39.779%{opacity:0} 40.029%,48.799%{opacity:1} 48.999%,100%{opacity:0} }
+@keyframes subseg055{ 0%,51.528%{opacity:0} 51.778%,57.316%{opacity:1} 57.516%,100%{opacity:0} }
+@keyframes subseg056{ 0%,57.798%{opacity:0} 58.048%,65.828%{opacity:1} 66.028%,100%{opacity:0} }
+@keyframes subseg057{ 0%,66.028%{opacity:0} 66.278%,72.824%{opacity:1} 73.024%,100%{opacity:0} }
+@keyframes subseg058{ 0%,74.447%{opacity:0} 74.697%,84.600%{opacity:1} 84.800%,100%{opacity:0} }
+@keyframes subseg059{ 0%,85.195%{opacity:0} 85.445%,91.362%{opacity:1} 91.562%,100%{opacity:0} }
+@keyframes subseg0510{ 0%,91.562%{opacity:0} 91.812%,98.852%{opacity:1} 99.052%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="37.960">
@@ -122,7 +122,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">落ちないもの</div>
   <div class="segtitle"><span class="g">税金</span>そのものは、経費にできない</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:28px;align-items:flex-start"><div class="paper" style="padding:12px 8px;flex:1"><table class="pt"><tr style="animation:fadeup 0.5s ease-out 3.6270000000000095s both"><th>所得税・住民税</th><td style="text-align:center;font-weight:800">✕</td><td>経費にならない</td></tr><tr style="animation:fadeup 0.5s ease-out 10.723000000000013s both"><th>事業税</th><td style="text-align:center;font-weight:800">○</td><td>全額を経費にできる</td></tr><tr style="animation:fadeup 0.5s ease-out 14.188000000000017s both"><th>固定資産税</th><td style="text-align:center;font-weight:800">△</td><td>仕事に使う部分に限る</td></tr><tr style="animation:fadeup 0.5s ease-out 18.31400000000002s both"><th>罰金・反則金</th><td style="text-align:center;font-weight:800">✕</td><td>経費にならない</td></tr><tr style="animation:fadeup 0.5s ease-out 21.28400000000002s both"><th>家族への家賃</th><td style="text-align:center;font-weight:800">✕</td><td>生計を一にする家族への支払い</td></tr></table></div><div class="snapframe paper" style="width:520px;flex:none;animation:fadeup 0.5s ease-out -0.003999999999990678s both"><div class="bar2"><span>国税庁ウェブサイト</span><span class="dots">●●●</span></div><div class="snapimg" style="height:470px"><img src="assets/snap-no2210.png" alt="" style="object-position:50% 45%"></div><div class="srcbar">出典：国税庁 タックスアンサー No.2210「必要経費の知識」／2026年11月29日閲覧</div></div></div></div>
+  <div class="stage"><div style="display:flex;gap:28px;align-items:flex-start"><div class="paper" style="padding:12px 8px;flex:1"><table class="pt"><tr style="animation:fadeup 0.5s ease-out 3.6270000000000095s both"><th>所得税・住民税</th><td style="text-align:center;font-weight:800">✕</td><td>経費にならない</td></tr><tr style="animation:fadeup 0.5s ease-out 10.723000000000013s both"><th>事業税</th><td style="text-align:center;font-weight:800">○</td><td>全額を経費にできる</td></tr><tr style="animation:fadeup 0.5s ease-out 14.188000000000017s both"><th>固定資産税</th><td style="text-align:center;font-weight:800">△</td><td>仕事に使う部分に限る</td></tr><tr style="animation:fadeup 0.5s ease-out 18.31400000000002s both"><th>罰金・反則金</th><td style="text-align:center;font-weight:800">✕</td><td>経費にならない</td></tr><tr style="animation:fadeup 0.5s ease-out 21.28400000000002s both"><th>家族への家賃</th><td style="text-align:center;font-weight:800">✕</td><td>生計を一にする家族への支払い</td></tr></table></div><div class="snapframe paper" style="width:520px;flex:none;animation:fadeup 0.5s ease-out 1.02s both"><div class="bar2"><span>国税庁ウェブサイト</span><span class="dots">●●●</span></div><div class="snapimg" style="height:470px"><img src="assets/snap-no2210.png" alt="" style="object-position:50% 45%"></div><div class="srcbar">出典：国税庁 タックスアンサー No.2210「必要経費の知識」／2026年11月29日閲覧</div></div></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>2/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on new" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

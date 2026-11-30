@@ -65,7 +65,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -102,31 +102,31 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg120{ 0%,0.011%{opacity:0} 0.261%,2.640%{opacity:1} 2.840%,100%{opacity:0} }
-@keyframes subseg121{ 0%,2.840%{opacity:0} 3.090%,13.017%{opacity:1} 13.217%,100%{opacity:0} }
-@keyframes subseg122{ 0%,13.217%{opacity:0} 13.467%,24.340%{opacity:1} 24.540%,100%{opacity:0} }
-@keyframes subseg123{ 0%,24.540%{opacity:0} 24.790%,34.245%{opacity:1} 34.445%,100%{opacity:0} }
-@keyframes subseg124{ 0%,34.445%{opacity:0} 34.695%,40.849%{opacity:1} 41.049%,100%{opacity:0} }
-@keyframes subseg125{ 0%,41.049%{opacity:0} 41.299%,47.925%{opacity:1} 48.125%,100%{opacity:0} }
-@keyframes subseg126{ 0%,48.125%{opacity:0} 48.375%,58.302%{opacity:1} 58.502%,100%{opacity:0} }
-@keyframes subseg127{ 0%,58.502%{opacity:0} 58.752%,70.565%{opacity:1} 70.765%,100%{opacity:0} }
-@keyframes subseg128{ 0%,70.765%{opacity:0} 71.015%,75.754%{opacity:1} 75.954%,100%{opacity:0} }
-@keyframes subseg129{ 0%,75.954%{opacity:0} 76.204%,83.302%{opacity:1} 83.502%,100%{opacity:0} }
-@keyframes subseg1210{ 0%,83.502%{opacity:0} 83.752%,90.849%{opacity:1} 91.049%,100%{opacity:0} }
-@keyframes subseg1211{ 0%,91.049%{opacity:0} 91.299%,93.207%{opacity:1} 93.407%,100%{opacity:0} }
-@keyframes subseg1212{ 0%,93.407%{opacity:0} 93.657%,99.811%{opacity:1} 100.011%,100%{opacity:0} }
-@keyframes sumw0{ 0%,2.840%{opacity:0} 4.040%,10.769%{opacity:1} 11.769%,100%{opacity:0} }@keyframes sumw1{ 0%,13.217%{opacity:0} 14.417%,21.146%{opacity:1} 22.146%,100%{opacity:0} }@keyframes sumw2{ 0%,24.540%{opacity:0} 25.740%,32.468%{opacity:1} 33.468%,100%{opacity:0} }@keyframes sumw3{ 0%,34.445%{opacity:0} 35.645%,42.373%{opacity:1} 43.373%,100%{opacity:0} }@keyframes sumw4{ 0%,41.049%{opacity:0} 42.249%,48.978%{opacity:1} 49.978%,100%{opacity:0} }
+@keyframes subseg120{ 0%,0.000%{opacity:0} 0.250%,1.418%{opacity:1} 1.618%,100%{opacity:0} }
+@keyframes subseg121{ 0%,3.348%{opacity:0} 3.598%,12.077%{opacity:1} 12.277%,100%{opacity:0} }
+@keyframes subseg122{ 0%,16.239%{opacity:0} 16.489%,23.377%{opacity:1} 23.577%,100%{opacity:0} }
+@keyframes subseg123{ 0%,26.451%{opacity:0} 26.701%,33.263%{opacity:1} 33.463%,100%{opacity:0} }
+@keyframes subseg124{ 0%,35.547%{opacity:0} 35.797%,40.277%{opacity:1} 40.477%,100%{opacity:0} }
+@keyframes subseg125{ 0%,43.359%{opacity:0} 43.609%,47.958%{opacity:1} 48.158%,100%{opacity:0} }
+@keyframes subseg126{ 0%,50.223%{opacity:0} 50.473%,57.370%{opacity:1} 57.570%,100%{opacity:0} }
+@keyframes subseg127{ 0%,59.040%{opacity:0} 59.290%,68.927%{opacity:1} 69.127%,100%{opacity:0} }
+@keyframes subseg128{ 0%,71.205%{opacity:0} 71.455%,75.079%{opacity:1} 75.279%,100%{opacity:0} }
+@keyframes subseg129{ 0%,78.683%{opacity:0} 78.933%,83.826%{opacity:1} 84.026%,100%{opacity:0} }
+@keyframes subseg1210{ 0%,84.026%{opacity:0} 84.276%,89.169%{opacity:1} 89.369%,100%{opacity:0} }
+@keyframes subseg1211{ 0%,91.016%{opacity:0} 91.266%,92.007%{opacity:1} 92.207%,100%{opacity:0} }
+@keyframes subseg1212{ 0%,92.522%{opacity:0} 92.772%,96.633%{opacity:1} 96.833%,100%{opacity:0} }
+@keyframes sumw0{ 0%,3.348%{opacity:0} 4.548%,11.277%{opacity:1} 12.277%,100%{opacity:0} }@keyframes sumw1{ 0%,16.239%{opacity:0} 17.439%,24.167%{opacity:1} 25.167%,100%{opacity:0} }@keyframes sumw2{ 0%,26.451%{opacity:0} 27.651%,34.379%{opacity:1} 35.379%,100%{opacity:0} }@keyframes sumw3{ 0%,35.547%{opacity:0} 36.747%,43.475%{opacity:1} 44.475%,100%{opacity:0} }@keyframes sumw4{ 0%,43.359%{opacity:0} 44.559%,51.288%{opacity:1} 52.288%,100%{opacity:0} }
 .plate{ position:absolute; inset:0; z-index:0; background:url(assets/board-full.png) center/cover no-repeat; }
 .sumline{ position:absolute; left:400px; top:225px; width:1180px; z-index:6; text-align:center; font-size:37px; font-weight:800; color:var(--green); opacity:0; }
-.disc{ position:absolute; left:110px; bottom:200px; width:1500px; z-index:6; font-size:26px; color:var(--muted); }
-.next{ position:absolute; left:110px; bottom:250px; width:1500px; z-index:6; font-size:28px; font-weight:700; color:var(--green); }
+.disc{ position:absolute; left:0; top:148px; width:100%; text-align:center; z-index:6; font-size:26px; color:var(--muted); }
+.next{ position:absolute; left:0; top:225px; width:100%; text-align:center; z-index:6; font-size:36px; font-weight:700; line-height:1.45; color:var(--green); }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="35.840">
   <div class="plate"></div>
   <div class="sumline" style="animation:sumw0 35.840s linear both">経費の物差しは、収入に直接必要かどうか</div><div class="sumline" style="animation:sumw1 35.840s linear both">家事関連費は、区分できる部分だけ</div><div class="sumline" style="animation:sumw2 35.840s linear both">按分は、説明できる根拠とセットで</div><div class="sumline" style="animation:sumw3 35.840s linear both">証拠は、使った時に残す</div><div class="sumline" style="animation:sumw4 35.840s linear both">計上は、債務が確定した年</div>
-  <div class="disc" style="animation:fadeup 0.5s ease-out 17.248000000000047s both">この動画は、個別の税務の助言ではありません。判断に迷う支出は、税務署か税理士に確認してください。</div>
-  <div class="next" style="animation:fadeup 0.5s ease-out 25.361999999999966s both">次回は、円とドルの話。為替で米国株の損益はどう動くか、『マネーの行方』の仕組み編です。</div>
+  <div class="disc" style="animation:fadeup 0.5s ease-out 18.0s both">この動画は、個別の税務の助言ではありません。判断に迷う支出は、税務署か税理士に確認してください。</div>
+  <div class="next" style="animation:fadeup 0.5s ease-out 25.52s both">次回は、円とドルの話。為替で米国株の損益はどう動くか、『マネーの行方』の仕組み編です。</div>
   <img class="wm" src="assets/avatar.webp" alt="">
   <div class="sub" style="animation:subseg120 35.840s linear both">まとめます。</div>
 <div class="sub" style="animation:subseg121 35.840s linear both">経費の物差しは、収入に直接必要かどうかです。</div>

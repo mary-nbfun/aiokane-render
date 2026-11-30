@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,16 +104,16 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg08b0{ 0%,0.000%{opacity:0} 0.250%,6.157%{opacity:1} 6.357%,100%{opacity:0} }
-@keyframes subseg08b1{ 0%,6.357%{opacity:0} 6.607%,18.430%{opacity:1} 18.630%,100%{opacity:0} }
-@keyframes subseg08b2{ 0%,18.630%{opacity:0} 18.880%,29.424%{opacity:1} 29.624%,100%{opacity:0} }
-@keyframes subseg08b3{ 0%,29.624%{opacity:0} 29.874%,34.336%{opacity:1} 34.536%,100%{opacity:0} }
-@keyframes subseg08b4{ 0%,34.536%{opacity:0} 34.786%,44.790%{opacity:1} 44.990%,100%{opacity:0} }
-@keyframes subseg08b5{ 0%,44.990%{opacity:0} 45.240%,53.879%{opacity:1} 54.079%,100%{opacity:0} }
-@keyframes subseg08b6{ 0%,54.079%{opacity:0} 54.329%,65.244%{opacity:1} 65.444%,100%{opacity:0} }
-@keyframes subseg08b7{ 0%,65.444%{opacity:0} 65.694%,78.878%{opacity:1} 79.078%,100%{opacity:0} }
-@keyframes subseg08b8{ 0%,79.078%{opacity:0} 79.328%,89.786%{opacity:1} 89.986%,100%{opacity:0} }
-@keyframes subseg08b9{ 0%,89.986%{opacity:0} 90.236%,99.783%{opacity:1} 99.983%,100%{opacity:0} }
+@keyframes subseg08b0{ 0%,0.000%{opacity:0} 0.250%,3.509%{opacity:1} 3.709%,100%{opacity:0} }
+@keyframes subseg08b1{ 0%,7.603%{opacity:0} 7.853%,16.351%{opacity:1} 16.551%,100%{opacity:0} }
+@keyframes subseg08b2{ 0%,19.110%{opacity:0} 19.360%,29.980%{opacity:1} 30.180%,100%{opacity:0} }
+@keyframes subseg08b3{ 0%,30.180%{opacity:0} 30.430%,34.926%{opacity:1} 35.126%,100%{opacity:0} }
+@keyframes subseg08b4{ 0%,35.993%{opacity:0} 36.243%,47.030%{opacity:1} 47.230%,100%{opacity:0} }
+@keyframes subseg08b5{ 0%,47.615%{opacity:0} 47.865%,54.738%{opacity:1} 54.938%,100%{opacity:0} }
+@keyframes subseg08b6{ 0%,57.155%{opacity:0} 57.405%,66.178%{opacity:1} 66.378%,100%{opacity:0} }
+@keyframes subseg08b7{ 0%,69.008%{opacity:0} 69.258%,80.179%{opacity:1} 80.379%,100%{opacity:0} }
+@keyframes subseg08b8{ 0%,80.630%{opacity:0} 80.880%,90.144%{opacity:1} 90.344%,100%{opacity:0} }
+@keyframes subseg08b9{ 0%,90.864%{opacity:0} 91.114%,98.797%{opacity:1} 98.997%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="34.590">
@@ -121,7 +121,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">保存</div>
   <div class="segtitle">帳簿<span class="g">7年</span>、書類<span class="g">5年</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="paper" style="width:520px;text-align:center;padding:40px 20px;flex:none;animation:popin 0.55s ease-out 6.444000000000017s both"><div style="font-size:29px;font-weight:700;color:var(--muted)">保存の基本</div><div class="big" style="font-size:84px">帳簿7年・書類5年</div><div style="font-size:26px;color:var(--gold-deep);font-weight:700">青色・白色で細部は異なります</div></div><ul class="rows" style="flex:1"><li class="paper" style="animation:fadeup 0.5s ease-out 22.637s both">保管の形は、紙でも電子データでも<small>条件を満たした電子データでも構いません</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 27.35300000000001s both">大事なのは、後から探せる形<small>箱に放り込んだままでは、記録とは呼べません</small></li></ul></div></div>
+  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="paper" style="width:520px;text-align:center;padding:40px 20px;flex:none;animation:popin 0.55s ease-out 9.553s both"><div style="font-size:29px;font-weight:700;color:var(--muted)">保存の基本</div><div class="big" style="font-size:84px">帳簿7年・書類5年</div><div style="font-size:26px;color:var(--gold-deep);font-weight:700">青色・白色で細部は異なります</div></div><ul class="rows" style="flex:1"><li class="paper" style="animation:fadeup 0.5s ease-out 24.97s both">保管の形は、紙でも電子データでも<small>条件を満たした電子データでも構いません</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 28.87s both">大事なのは、後から探せる形<small>箱に放り込んだままでは、記録とは呼べません</small></li></ul></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

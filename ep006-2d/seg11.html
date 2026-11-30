@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,16 +104,16 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg110{ 0%,0.013%{opacity:0} 0.263%,6.675%{opacity:1} 6.875%,100%{opacity:0} }
-@keyframes subseg111{ 0%,6.875%{opacity:0} 7.125%,19.910%{opacity:1} 20.110%,100%{opacity:0} }
-@keyframes subseg112{ 0%,20.110%{opacity:0} 20.360%,31.676%{opacity:1} 31.876%,100%{opacity:0} }
-@keyframes subseg113{ 0%,31.876%{opacity:0} 32.126%,36.088%{opacity:1} 36.288%,100%{opacity:0} }
-@keyframes subseg114{ 0%,36.288%{opacity:0} 36.538%,45.890%{opacity:1} 46.090%,100%{opacity:0} }
-@keyframes subseg115{ 0%,46.090%{opacity:0} 46.340%,59.615%{opacity:1} 59.815%,100%{opacity:0} }
-@keyframes subseg116{ 0%,59.815%{opacity:0} 60.065%,67.949%{opacity:1} 68.149%,100%{opacity:0} }
-@keyframes subseg117{ 0%,68.149%{opacity:0} 68.399%,79.712%{opacity:1} 79.912%,100%{opacity:0} }
-@keyframes subseg118{ 0%,79.912%{opacity:0} 80.162%,89.518%{opacity:1} 89.718%,100%{opacity:0} }
-@keyframes subseg119{ 0%,89.718%{opacity:0} 89.968%,99.813%{opacity:1} 100.013%,100%{opacity:0} }
+@keyframes subseg110{ 0%,0.000%{opacity:0} 0.250%,4.309%{opacity:1} 4.509%,100%{opacity:0} }
+@keyframes subseg111{ 0%,6.621%{opacity:0} 6.871%,18.658%{opacity:1} 18.858%,100%{opacity:0} }
+@keyframes subseg112{ 0%,22.372%{opacity:0} 22.622%,29.765%{opacity:1} 29.965%,100%{opacity:0} }
+@keyframes subseg113{ 0%,32.852%{opacity:0} 33.102%,35.225%{opacity:1} 35.425%,100%{opacity:0} }
+@keyframes subseg114{ 0%,37.120%{opacity:0} 37.370%,44.638%{opacity:1} 44.838%,100%{opacity:0} }
+@keyframes subseg115{ 0%,47.286%{opacity:0} 47.536%,57.839%{opacity:1} 58.039%,100%{opacity:0} }
+@keyframes subseg116{ 0%,60.213%{opacity:0} 60.463%,65.473%{opacity:1} 65.673%,100%{opacity:0} }
+@keyframes subseg117{ 0%,66.489%{opacity:0} 66.739%,79.091%{opacity:1} 79.291%,100%{opacity:0} }
+@keyframes subseg118{ 0%,79.856%{opacity:0} 80.106%,88.018%{opacity:1} 88.218%,100%{opacity:0} }
+@keyframes subseg119{ 0%,90.273%{opacity:0} 90.523%,98.592%{opacity:1} 98.792%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="31.870">
@@ -121,7 +121,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">AIの出番</div>
   <div class="segtitle"><span class="g">下書き</span>はAI、判断は人間</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="mockwin paper" style="width:1060px;animation:fadeup 0.5s ease-out 2.191000000000031s both"><div class="bar2"><span>AIの仕分け下書き（画面モック）</span><span class="dots">●●●</span></div><div class="body"><div class="mrow" style="animation:fadeup 0.5s ease-out 2.191000000000031s both"><span>○月○日　サンプル商店　¥2,400</span><span class="mtag">消耗品？</span></div><div class="mrow" style="animation:fadeup 0.5s ease-out 6.408999999999992s both"><span>○月○日　回線料金　¥5,200</span><span class="mtag">通信費？</span></div><div class="mrow" style="animation:fadeup 0.5s ease-out 10.158999999999992s both"><span>家賃 ¥100,000 × 2割</span><span class="mtag">按分計算</span></div><div style="font-size:25px;color:var(--muted);margin-top:14px">※画面はイメージです。仕分けは下書きで、最終確認は人間が行います</div></div></div><p style="font-size:34px;font-weight:700;margin-top:36px;animation:fadeup 0.5s ease-out 21.71900000000005s both">ただし、経費に入れるかどうかの判断は、AIに任せません。<span class="g">下書きはAI、判断は人間</span>、そして公式の案内です。</p></div>
+  <div class="stage"><div class="mockwin paper" style="width:1060px;animation:fadeup 0.5s ease-out 2.11s both"><div class="bar2"><span>AIの仕分け下書き（画面モック）</span><span class="dots">●●●</span></div><div class="body"><div class="mrow" style="animation:fadeup 0.5s ease-out 2.11s both"><span>○月○日　サンプル商店　¥2,400</span><span class="mtag">消耗品？</span></div><div class="mrow" style="animation:fadeup 0.5s ease-out 7.13s both"><span>○月○日　回線料金　¥5,200</span><span class="mtag">通信費？</span></div><div class="mrow" style="animation:fadeup 0.5s ease-out 10.47s both"><span>家賃 ¥100,000 × 2割</span><span class="mtag">按分計算</span></div><div style="font-size:25px;color:var(--muted);margin-top:14px">※画面はイメージです。仕分けは下書きで、最終確認は人間が行います</div></div></div><p style="font-size:34px;font-weight:700;margin-top:36px;animation:fadeup 0.5s ease-out 21.19s both">ただし、経費に入れるかどうかの判断は、AIに任せません。<span class="g">下書きはAI、判断は人間</span>、そして公式の案内です。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>7/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip on new" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

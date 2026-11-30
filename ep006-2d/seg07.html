@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,17 +104,17 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg070{ 0%,0.003%{opacity:0} 0.253%,5.739%{opacity:1} 5.939%,100%{opacity:0} }
-@keyframes subseg071{ 0%,5.939%{opacity:0} 6.189%,16.240%{opacity:1} 16.440%,100%{opacity:0} }
-@keyframes subseg072{ 0%,16.440%{opacity:0} 16.690%,24.915%{opacity:1} 25.115%,100%{opacity:0} }
-@keyframes subseg073{ 0%,25.115%{opacity:0} 25.365%,33.590%{opacity:1} 33.790%,100%{opacity:0} }
-@keyframes subseg074{ 0%,33.790%{opacity:0} 34.040%,42.721%{opacity:1} 42.921%,100%{opacity:0} }
-@keyframes subseg075{ 0%,42.921%{opacity:0} 43.171%,50.940%{opacity:1} 51.140%,100%{opacity:0} }
-@keyframes subseg076{ 0%,51.140%{opacity:0} 51.390%,60.527%{opacity:1} 60.727%,100%{opacity:0} }
-@keyframes subseg077{ 0%,60.727%{opacity:0} 60.977%,68.290%{opacity:1} 68.490%,100%{opacity:0} }
-@keyframes subseg078{ 0%,68.490%{opacity:0} 68.740%,76.965%{opacity:1} 77.165%,100%{opacity:0} }
-@keyframes subseg079{ 0%,77.165%{opacity:0} 77.415%,89.293%{opacity:1} 89.493%,100%{opacity:0} }
-@keyframes subseg0710{ 0%,89.493%{opacity:0} 89.743%,99.795%{opacity:1} 99.995%,100%{opacity:0} }
+@keyframes subseg070{ 0%,0.054%{opacity:0} 0.304%,4.253%{opacity:1} 4.453%,100%{opacity:0} }
+@keyframes subseg071{ 0%,7.457%{opacity:0} 7.707%,14.124%{opacity:1} 14.324%,100%{opacity:0} }
+@keyframes subseg072{ 0%,18.455%{opacity:0} 18.705%,23.405%{opacity:1} 23.605%,100%{opacity:0} }
+@keyframes subseg073{ 0%,26.448%{opacity:0} 26.698%,33.008%{opacity:1} 33.208%,100%{opacity:0} }
+@keyframes subseg074{ 0%,34.764%{opacity:0} 35.014%,41.592%{opacity:1} 41.792%,100%{opacity:0} }
+@keyframes subseg075{ 0%,42.436%{opacity:0} 42.686%,49.693%{opacity:1} 49.893%,100%{opacity:0} }
+@keyframes subseg076{ 0%,52.468%{opacity:0} 52.718%,59.188%{opacity:1} 59.388%,100%{opacity:0} }
+@keyframes subseg077{ 0%,62.715%{opacity:0} 62.965%,69.060%{opacity:1} 69.260%,100%{opacity:0} }
+@keyframes subseg078{ 0%,71.513%{opacity:0} 71.763%,76.927%{opacity:1} 77.127%,100%{opacity:0} }
+@keyframes subseg079{ 0%,78.970%{opacity:0} 79.220%,87.246%{opacity:1} 87.446%,100%{opacity:0} }
+@keyframes subseg0710{ 0%,89.914%{opacity:0} 90.164%,98.754%{opacity:1} 98.954%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="37.280">
@@ -122,7 +122,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">根拠</div>
   <div class="segtitle">割合より、<span class="g">説明できる根拠</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div class="paper" style="padding:12px 8px;width:1660px"><table class="pt"><tr style="animation:fadeup 0.5s ease-out 9.363s both"><th>家賃</th><td>仕事に使う部屋の面積の割合</td></tr><tr style="animation:fadeup 0.5s ease-out 12.59699999999998s both"><th>通信費</th><td>仕事に使う時間や用途の割合</td></tr><tr style="animation:fadeup 0.5s ease-out 16.001000000000033s both"><th>車</th><td>仕事で走った距離の割合</td></tr></table></div><p style="font-size:33px;margin-top:32px;animation:fadeup 0.5s ease-out 28.766999999999996s both">按分の割合は、感覚では決めません。費目ごとに<span class="g">説明できる基準</span>を選び、計算したメモを残します。割合そのものより、根拠を説明できることのほうが大事です。</p></div>
+  <div class="stage"><div class="paper" style="padding:12px 8px;width:1660px"><table class="pt"><tr style="animation:fadeup 0.5s ease-out 9.363s both"><th>家賃</th><td>仕事に使う部屋の面積の割合</td></tr><tr style="animation:fadeup 0.5s ease-out 12.59699999999998s both"><th>通信費</th><td>仕事に使う時間や用途の割合</td></tr><tr style="animation:fadeup 0.5s ease-out 16.001000000000033s both"><th>車</th><td>仕事で走った距離の割合</td></tr></table></div><p style="font-size:33px;margin-top:32px;animation:fadeup 0.5s ease-out 29.44s both">按分の割合は、感覚では決めません。費目ごとに<span class="g">説明できる基準</span>を選び、計算したメモを残します。割合そのものより、根拠を説明できることのほうが大事です。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>3/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

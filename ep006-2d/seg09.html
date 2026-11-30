@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,17 +104,17 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg090{ 0%,0.012%{opacity:0} 0.262%,8.569%{opacity:1} 8.769%,100%{opacity:0} }
-@keyframes subseg091{ 0%,8.769%{opacity:0} 9.019%,15.482%{opacity:1} 15.682%,100%{opacity:0} }
-@keyframes subseg092{ 0%,15.682%{opacity:0} 15.932%,23.318%{opacity:1} 23.518%,100%{opacity:0} }
-@keyframes subseg093{ 0%,23.518%{opacity:0} 23.768%,32.947%{opacity:1} 33.147%,100%{opacity:0} }
-@keyframes subseg094{ 0%,33.147%{opacity:0} 33.397%,39.447%{opacity:1} 39.647%,100%{opacity:0} }
-@keyframes subseg095{ 0%,39.647%{opacity:0} 39.897%,46.820%{opacity:1} 47.020%,100%{opacity:0} }
-@keyframes subseg096{ 0%,47.020%{opacity:0} 47.270%,60.647%{opacity:1} 60.847%,100%{opacity:0} }
-@keyframes subseg097{ 0%,60.847%{opacity:0} 61.097%,66.638%{opacity:1} 66.838%,100%{opacity:0} }
-@keyframes subseg098{ 0%,66.838%{opacity:0} 67.088%,76.778%{opacity:1} 76.978%,100%{opacity:0} }
-@keyframes subseg099{ 0%,76.978%{opacity:0} 77.228%,89.220%{opacity:1} 89.420%,100%{opacity:0} }
-@keyframes subseg0910{ 0%,89.420%{opacity:0} 89.670%,99.821%{opacity:1} 100.021%,100%{opacity:0} }
+@keyframes subseg090{ 0%,1.195%{opacity:0} 1.445%,5.568%{opacity:1} 5.768%,100%{opacity:0} }
+@keyframes subseg091{ 0%,7.352%{opacity:0} 7.602%,13.778%{opacity:1} 13.978%,100%{opacity:0} }
+@keyframes subseg092{ 0%,13.978%{opacity:0} 14.228%,21.288%{opacity:1} 21.488%,100%{opacity:0} }
+@keyframes subseg093{ 0%,23.610%{opacity:0} 23.860%,31.844%{opacity:1} 32.044%,100%{opacity:0} }
+@keyframes subseg094{ 0%,32.044%{opacity:0} 32.294%,37.538%{opacity:1} 37.738%,100%{opacity:0} }
+@keyframes subseg095{ 0%,37.956%{opacity:0} 38.206%,45.945%{opacity:1} 46.145%,100%{opacity:0} }
+@keyframes subseg096{ 0%,46.623%{opacity:0} 46.873%,58.877%{opacity:1} 59.077%,100%{opacity:0} }
+@keyframes subseg097{ 0%,59.077%{opacity:0} 59.327%,64.274%{opacity:1} 64.474%,100%{opacity:0} }
+@keyframes subseg098{ 0%,67.603%{opacity:0} 67.853%,76.369%{opacity:1} 76.569%,100%{opacity:0} }
+@keyframes subseg099{ 0%,76.808%{opacity:0} 77.058%,87.687%{opacity:1} 87.887%,100%{opacity:0} }
+@keyframes subseg0910{ 0%,89.480%{opacity:0} 89.730%,98.814%{opacity:1} 99.014%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="33.460">
@@ -122,7 +122,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">タイミング</div>
   <div class="segtitle">計上は、<span class="g">債務が確定</span>した年</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="flowrow" style="margin-top:30px"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 7.869000000000028s both">12月：サービスを使う<small>この時点で債務が確定</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 9.469000000000028s both">使った年の経費<small>計上はここで決まる</small></div><div class="conn"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 11.069000000000027s both">翌年1月：支払い<small>お金の動きは後から</small></div></div><div style="display:flex;gap:28px;margin-top:44px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 2.934000000000026s both"><h3 style="font-size:36px">債務確定主義</h3><p>必要経費は、払った日ではなく、<span class="g">債務が確定した年</span>の金額で数えます。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 15.733000000000004s both"><h3 style="font-size:36px">前払いの注意</h3><p>前払いでも、まだ提供されていないサービスの分は、その年の経費になりません。</p></div></div></div>
+  <div class="stage"><div class="flowrow" style="margin-top:30px"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 8.51s both">12月：利用開始<small>この時点で債務が確定</small></div><div class="conn" style="animation:fadeup 0.5s ease-out 10.11s both"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 10.11s both">使った年の経費<small>計上はここで決まる</small></div><div class="conn" style="animation:fadeup 0.5s ease-out 11.71s both"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 11.71s both">翌年1月：支払い<small>お金の動きは後から</small></div></div><div style="display:flex;gap:28px;margin-top:44px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 3.276s both"><h3 style="font-size:36px">債務確定主義</h3><p>必要経費は、払った日ではなく、<span class="g">債務が確定した年</span>の金額で数えます。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 17.76s both"><h3 style="font-size:36px">前払いの注意</h3><p>前払いでも、まだ提供されていないサービスの分は、その年の経費になりません。</p></div></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>5/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on new" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,18 +104,18 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg07b0{ 0%,0.000%{opacity:0} 0.250%,7.271%{opacity:1} 7.471%,100%{opacity:0} }
-@keyframes subseg07b1{ 0%,7.471%{opacity:0} 7.721%,17.552%{opacity:1} 17.752%,100%{opacity:0} }
-@keyframes subseg07b2{ 0%,17.752%{opacity:0} 18.002%,24.562%{opacity:1} 24.762%,100%{opacity:0} }
-@keyframes subseg07b3{ 0%,24.762%{opacity:0} 25.012%,37.180%{opacity:1} 37.380%,100%{opacity:0} }
-@keyframes subseg07b4{ 0%,37.380%{opacity:0} 37.630%,43.720%{opacity:1} 43.920%,100%{opacity:0} }
-@keyframes subseg07b5{ 0%,43.920%{opacity:0} 44.170%,51.664%{opacity:1} 51.864%,100%{opacity:0} }
-@keyframes subseg07b6{ 0%,51.864%{opacity:0} 52.114%,58.207%{opacity:1} 58.407%,100%{opacity:0} }
-@keyframes subseg07b7{ 0%,58.407%{opacity:0} 58.657%,65.217%{opacity:1} 65.417%,100%{opacity:0} }
-@keyframes subseg07b8{ 0%,65.417%{opacity:0} 65.667%,73.628%{opacity:1} 73.828%,100%{opacity:0} }
-@keyframes subseg07b9{ 0%,73.828%{opacity:0} 74.078%,78.768%{opacity:1} 78.968%,100%{opacity:0} }
-@keyframes subseg07b10{ 0%,78.968%{opacity:0} 79.218%,91.853%{opacity:1} 92.053%,100%{opacity:0} }
-@keyframes subseg07b11{ 0%,92.053%{opacity:0} 92.303%,99.797%{opacity:1} 99.997%,100%{opacity:0} }
+@keyframes subseg07b0{ 0%,0.000%{opacity:0} 0.250%,6.670%{opacity:1} 6.870%,100%{opacity:0} }
+@keyframes subseg07b1{ 0%,10.277%{opacity:0} 10.527%,19.202%{opacity:1} 19.402%,100%{opacity:0} }
+@keyframes subseg07b2{ 0%,19.402%{opacity:0} 19.652%,25.423%{opacity:1} 25.623%,100%{opacity:0} }
+@keyframes subseg07b3{ 0%,27.285%{opacity:0} 27.535%,38.692%{opacity:1} 38.892%,100%{opacity:0} }
+@keyframes subseg07b4{ 0%,40.803%{opacity:0} 41.053%,46.227%{opacity:1} 46.427%,100%{opacity:0} }
+@keyframes subseg07b5{ 0%,46.898%{opacity:0} 47.148%,53.493%{opacity:1} 53.693%,100%{opacity:0} }
+@keyframes subseg07b6{ 0%,55.263%{opacity:0} 55.513%,60.022%{opacity:1} 60.222%,100%{opacity:0} }
+@keyframes subseg07b7{ 0%,63.518%{opacity:0} 63.768%,68.128%{opacity:1} 68.328%,100%{opacity:0} }
+@keyframes subseg07b8{ 0%,68.328%{opacity:0} 68.578%,73.900%{opacity:1} 74.100%,100%{opacity:0} }
+@keyframes subseg07b9{ 0%,76.371%{opacity:0} 76.621%,80.406%{opacity:1} 80.606%,100%{opacity:0} }
+@keyframes subseg07b10{ 0%,80.606%{opacity:0} 80.856%,91.185%{opacity:1} 91.385%,100%{opacity:0} }
+@keyframes subseg07b11{ 0%,93.047%{opacity:0} 93.297%,98.830%{opacity:1} 99.030%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="36.100">
@@ -123,7 +123,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">根拠の資料</div>
   <div class="segtitle"><span class="g">日常の記録</span>の組み合わせ</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="paper" style="padding:12px 8px;width:1660px"><table class="pt"><tr style="animation:fadeup 0.5s ease-out 2.6970000000000027s both"><th>家賃の按分</th><td>賃貸借契約書・間取り図・各部屋の面積のメモ</td></tr><tr style="animation:fadeup 0.5s ease-out 8.939000000000021s both"><th>通信費の按分</th><td>料金の明細・仕事に使った時間の記録</td></tr><tr style="animation:fadeup 0.5s ease-out 13.494000000000028s both"><th>車の按分</th><td>走行距離の記録</td></tr></table></div><p style="font-size:33px;margin-top:32px;animation:fadeup 0.5s ease-out 15.855000000000018s both">どれも<span class="g">特別な書類ではありません</span>。日常の記録の組み合わせで、申告の直前に作るものではなく、年の途中で積み上がっていくものです。</p></div>
+  <div class="stage"><div class="paper" style="padding:12px 8px;width:1660px"><table class="pt"><tr style="animation:fadeup 0.5s ease-out 2.6970000000000027s both"><th>家賃の按分</th><td>賃貸借契約書・間取り図・各部屋の面積のメモ</td></tr><tr style="animation:fadeup 0.5s ease-out 8.939000000000021s both"><th>通信費の按分</th><td>料金の明細・仕事に使った時間の記録</td></tr><tr style="animation:fadeup 0.5s ease-out 13.494000000000028s both"><th>車の按分</th><td>走行距離の記録</td></tr></table></div><p style="font-size:33px;margin-top:32px;animation:fadeup 0.5s ease-out 17.421s both">どれも<span class="g">特別な書類ではありません</span>。日常の記録の組み合わせで、申告の直前に作るものではなく、年の途中で積み上がっていくものです。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>3/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,16 +104,16 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg03b0{ 0%,0.009%{opacity:0} 0.259%,11.196%{opacity:1} 11.396%,100%{opacity:0} }
-@keyframes subseg03b1{ 0%,11.396%{opacity:0} 11.646%,23.076%{opacity:1} 23.276%,100%{opacity:0} }
-@keyframes subseg03b2{ 0%,23.276%{opacity:0} 23.526%,30.996%{opacity:1} 31.196%,100%{opacity:0} }
-@keyframes subseg03b3{ 0%,31.196%{opacity:0} 31.446%,38.423%{opacity:1} 38.623%,100%{opacity:0} }
-@keyframes subseg03b4{ 0%,38.623%{opacity:0} 38.873%,48.819%{opacity:1} 49.019%,100%{opacity:0} }
-@keyframes subseg03b5{ 0%,49.019%{opacity:0} 49.269%,62.680%{opacity:1} 62.880%,100%{opacity:0} }
-@keyframes subseg03b6{ 0%,62.880%{opacity:0} 63.130%,73.572%{opacity:1} 73.772%,100%{opacity:0} }
-@keyframes subseg03b7{ 0%,73.772%{opacity:0} 74.022%,79.018%{opacity:1} 79.218%,100%{opacity:0} }
-@keyframes subseg03b8{ 0%,79.218%{opacity:0} 79.468%,91.889%{opacity:1} 92.089%,100%{opacity:0} }
-@keyframes subseg03b9{ 0%,92.089%{opacity:0} 92.339%,99.809%{opacity:1} 100.009%,100%{opacity:0} }
+@keyframes subseg03b0{ 0%,0.000%{opacity:0} 0.250%,9.493%{opacity:1} 9.693%,100%{opacity:0} }
+@keyframes subseg03b1{ 0%,10.583%{opacity:0} 10.833%,22.070%{opacity:1} 22.270%,100%{opacity:0} }
+@keyframes subseg03b2{ 0%,24.693%{opacity:0} 24.943%,31.119%{opacity:1} 31.319%,100%{opacity:0} }
+@keyframes subseg03b3{ 0%,32.423%{opacity:0} 32.673%,39.607%{opacity:1} 39.807%,100%{opacity:0} }
+@keyframes subseg03b4{ 0%,40.399%{opacity:0} 40.649%,49.279%{opacity:1} 49.479%,100%{opacity:0} }
+@keyframes subseg03b5{ 0%,49.479%{opacity:0} 49.729%,61.386%{opacity:1} 61.586%,100%{opacity:0} }
+@keyframes subseg03b6{ 0%,64.018%{opacity:0} 64.268%,73.532%{opacity:1} 73.732%,100%{opacity:0} }
+@keyframes subseg03b7{ 0%,73.732%{opacity:0} 73.982%,78.389%{opacity:1} 78.589%,100%{opacity:0} }
+@keyframes subseg03b8{ 0%,79.110%{opacity:0} 79.360%,91.282%{opacity:1} 91.482%,100%{opacity:0} }
+@keyframes subseg03b9{ 0%,91.748%{opacity:0} 91.998%,98.788%{opacity:1} 98.988%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="32.600">
@@ -121,7 +121,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">所得の計算</div>
   <div class="segtitle"><span class="g">収入 − 経費</span> ＝ 所得</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:28px;align-items:flex-start"><div class="snapframe paper" style="width:920px;flex:none;animation:fadeup 0.5s ease-out 0.4s both"><div class="bar2"><span>国税庁ウェブサイト</span><span class="dots">●●●</span></div><div class="snapimg" style="height:430px"><img src="assets/snap-no1350.png" alt="" style="object-position:50% 20%"></div><div class="srcbar">出典：国税庁 タックスアンサー No.1350「事業所得の課税のしくみ」／2026年11月29日閲覧</div></div><div style="flex:1;display:flex;flex-direction:column;gap:16px"><div class="paper" style="padding:22px 30px;text-align:center;animation:fadeup 0.5s ease-out 3.7150000000000034s both"><span style="font-size:46px;font-weight:800">収入 − 必要経費 ＝ <span style="color:var(--green)">所得</span></span></div><div class="card paper" style="padding:22px 30px;animation:fadeup 0.5s ease-out 7.587999999999994s both"><h3 style="font-size:32px">経費が増えれば</h3><p style="font-size:28px">所得は減ります。所得が減れば、税金も減ります。</p></div><div class="card paper" style="padding:22px 30px;animation:fadeup 0.5s ease-out 12.590999999999994s both"><h3 style="font-size:32px"><span class="warnmark">入らないものを入れると</span></h3><p style="font-size:28px">所得が実際より小さくなり、申告が間違ったものになります。</p></div></div></div><p style="font-size:32px;font-weight:700;margin-top:22px;animation:fadeup 0.5s ease-out 20.498999999999995s both">線引きは、節税のテクニックである前に、<span class="g">正しい申告の土台</span>です。</p></div>
+  <div class="stage"><div style="display:flex;gap:28px;align-items:flex-start"><div class="snapframe paper" style="width:920px;flex:none;animation:fadeup 0.5s ease-out 0.4s both"><div class="bar2"><span>国税庁ウェブサイト</span><span class="dots">●●●</span></div><div class="snapimg" style="height:430px"><img src="assets/snap-no1350.png" alt="" style="object-position:50% 20%"></div><div class="srcbar">出典：国税庁 タックスアンサー No.1350「事業所得の課税のしくみ」／2026年11月29日閲覧</div></div><div style="flex:1;display:flex;flex-direction:column;gap:16px"><div class="paper" style="padding:22px 30px;text-align:center;animation:fadeup 0.5s ease-out 3.45s both"><span style="font-size:46px;font-weight:800">収入 − 必要経費 ＝ <span style="color:var(--green)">所得</span></span></div><div class="card paper" style="padding:22px 30px;animation:fadeup 0.5s ease-out 8.05s both"><h3 style="font-size:32px">経費が増えれば</h3><p style="font-size:28px">所得は減ります。所得が減れば、税金も減ります。</p></div><div class="card paper" style="padding:22px 30px;animation:fadeup 0.5s ease-out 13.91s both"><h3 style="font-size:32px"><span class="warnmark">入らないものを入れると</span></h3><p style="font-size:28px">所得が実際より小さくなり、申告が間違ったものになります。</p></div></div></div><p style="font-size:32px;font-weight:700;margin-top:22px;animation:fadeup 0.5s ease-out 21.978s both">線引きは、節税のテクニックである前に、<span class="g">正しい申告の土台</span>です。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>1/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

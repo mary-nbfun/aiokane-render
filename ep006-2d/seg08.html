@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,18 +104,18 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg080{ 0%,0.000%{opacity:0} 0.250%,3.834%{opacity:1} 4.034%,100%{opacity:0} }
-@keyframes subseg081{ 0%,4.034%{opacity:0} 4.284%,15.940%{opacity:1} 16.140%,100%{opacity:0} }
-@keyframes subseg082{ 0%,16.140%{opacity:0} 16.390%,26.703%{opacity:1} 26.903%,100%{opacity:0} }
-@keyframes subseg083{ 0%,26.903%{opacity:0} 27.153%,33.428%{opacity:1} 33.628%,100%{opacity:0} }
-@keyframes subseg084{ 0%,33.628%{opacity:0} 33.878%,45.537%{opacity:1} 45.737%,100%{opacity:0} }
-@keyframes subseg085{ 0%,45.737%{opacity:0} 45.987%,53.158%{opacity:1} 53.358%,100%{opacity:0} }
-@keyframes subseg086{ 0%,53.358%{opacity:0} 53.608%,58.988%{opacity:1} 59.188%,100%{opacity:0} }
-@keyframes subseg087{ 0%,59.188%{opacity:0} 59.438%,67.958%{opacity:1} 68.158%,100%{opacity:0} }
-@keyframes subseg088{ 0%,68.158%{opacity:0} 68.408%,81.410%{opacity:1} 81.610%,100%{opacity:0} }
-@keyframes subseg089{ 0%,81.610%{opacity:0} 81.860%,89.482%{opacity:1} 89.682%,100%{opacity:0} }
-@keyframes subseg0810{ 0%,89.682%{opacity:0} 89.932%,93.070%{opacity:1} 93.270%,100%{opacity:0} }
-@keyframes subseg0811{ 0%,93.270%{opacity:0} 93.520%,99.795%{opacity:1} 99.995%,100%{opacity:0} }
+@keyframes subseg080{ 0%,0.000%{opacity:0} 0.250%,2.817%{opacity:1} 3.017%,100%{opacity:0} }
+@keyframes subseg081{ 0%,4.912%{opacity:0} 5.162%,14.295%{opacity:1} 14.495%,100%{opacity:0} }
+@keyframes subseg082{ 0%,16.231%{opacity:0} 16.481%,26.797%{opacity:1} 26.997%,100%{opacity:0} }
+@keyframes subseg083{ 0%,29.151%{opacity:0} 29.401%,33.556%{opacity:1} 33.756%,100%{opacity:0} }
+@keyframes subseg084{ 0%,33.956%{opacity:0} 34.206%,43.740%{opacity:1} 43.940%,100%{opacity:0} }
+@keyframes subseg085{ 0%,45.916%{opacity:0} 46.166%,51.642%{opacity:1} 51.842%,100%{opacity:0} }
+@keyframes subseg086{ 0%,53.924%{opacity:0} 54.174%,60.131%{opacity:1} 60.331%,100%{opacity:0} }
+@keyframes subseg087{ 0%,62.253%{opacity:0} 62.503%,68.746%{opacity:1} 68.946%,100%{opacity:0} }
+@keyframes subseg088{ 0%,70.635%{opacity:0} 70.885%,80.766%{opacity:1} 80.966%,100%{opacity:0} }
+@keyframes subseg089{ 0%,84.143%{opacity:0} 84.393%,88.089%{opacity:1} 88.289%,100%{opacity:0} }
+@keyframes subseg0810{ 0%,89.856%{opacity:0} 90.106%,92.379%{opacity:1} 92.579%,100%{opacity:0} }
+@keyframes subseg0811{ 0%,93.219%{opacity:0} 93.469%,99.053%{opacity:1} 99.253%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="37.460">
@@ -123,7 +123,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">証拠</div>
   <div class="segtitle"><span class="g">領収書</span>＋メモ</div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px;align-items:flex-start"><div class="receipt" style="width:560px;flex:none;animation:popin 0.55s ease-out 6.046000000000049s both"><div class="rhead">領収書</div><div class="stamp">見本</div><div style="text-align:center;font-size:23px;color:var(--muted);margin:6px 0 10px">サンプル商店（モック）</div><div class="rrow"><span>日付</span><b>○月○日</b></div><div class="rrow"><span>金額</span><b>¥2,400</b></div><div class="rrow"><span>相手</span><b>サンプル商店</b></div><div class="rrow"><span>内容</span><b>文房具・印刷用紙</b></div><div style="font-size:23px;color:var(--muted);margin-top:12px">※実在の領収書ではありません（モック）</div></div><div style="flex:1;display:flex;flex-direction:column;gap:18px"><div class="card paper" style="padding:26px 30px;animation:fadeup 0.5s ease-out 10.078000000000031s both"><h3 style="font-size:34px">領収書が出ない支出</h3><p style="font-size:29px">交通費のように、自動販売機や電子マネーで払うもの。その場合は、自分で記録を作ります。</p></div><div class="card paper" style="padding:26px 30px;animation:fadeup 0.5s ease-out 19.988s both"><h3 style="font-size:34px">メモの4つ</h3><p style="font-size:29px"><span class="g">日付・金額・行き先・目的</span>。この4つを残せば、記録になります。</p></div><p style="font-size:31px;font-weight:700;animation:fadeup 0.5s ease-out 33.59500000000003s both">申告の時に思い出すのではありません。<span class="g">使った時に残す</span>。それが経費の実務の中心です。</p></div></div></div>
+  <div class="stage"><div style="display:flex;gap:30px;align-items:flex-start"><div class="receipt" style="width:560px;flex:none;animation:popin 0.55s ease-out 6.08s both"><div class="rhead">領収書</div><div class="stamp">見本</div><div style="text-align:center;font-size:23px;color:var(--muted);margin:6px 0 10px">サンプル商店（モック）</div><div class="rrow"><span>日付</span><b>○月○日</b></div><div class="rrow"><span>金額</span><b>¥2,400</b></div><div class="rrow"><span>相手</span><b>サンプル商店</b></div><div class="rrow"><span>内容</span><b>文房具・印刷用紙</b></div><div style="font-size:23px;color:var(--muted);margin-top:12px">※実在の領収書ではありません（モック）</div></div><div style="flex:1;display:flex;flex-direction:column;gap:18px"><div class="card paper" style="padding:26px 30px;animation:fadeup 0.5s ease-out 10.92s both"><h3 style="font-size:34px">領収書が出ない支出</h3><p style="font-size:29px">交通費のように、自動販売機や電子マネーで払うもの。その場合は、自分で記録を作ります。</p></div><div class="card paper" style="padding:26px 30px;animation:fadeup 0.5s ease-out 20.2s both"><h3 style="font-size:34px">メモの4つ</h3><p style="font-size:29px"><span class="g">日付・金額・行き先・目的</span>。この4つを残せば、記録になります。</p></div><p style="font-size:31px;font-weight:700;animation:fadeup 0.5s ease-out 33.66s both">申告の時に思い出すのではありません。<span class="g">使った時に残す</span>。それが経費の実務の中心です。</p></div></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>4/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on new" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

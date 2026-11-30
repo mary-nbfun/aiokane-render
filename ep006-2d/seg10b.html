@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,18 +104,18 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg10b0{ 0%,0.000%{opacity:0} 0.250%,7.315%{opacity:1} 7.515%,100%{opacity:0} }
-@keyframes subseg10b1{ 0%,7.515%{opacity:0} 7.765%,18.817%{opacity:1} 19.017%,100%{opacity:0} }
-@keyframes subseg10b2{ 0%,19.017%{opacity:0} 19.267%,24.569%{opacity:1} 24.769%,100%{opacity:0} }
-@keyframes subseg10b3{ 0%,24.769%{opacity:0} 25.019%,36.957%{opacity:1} 37.157%,100%{opacity:0} }
-@keyframes subseg10b4{ 0%,37.157%{opacity:0} 37.407%,44.037%{opacity:1} 44.237%,100%{opacity:0} }
-@keyframes subseg10b5{ 0%,44.237%{opacity:0} 44.487%,52.000%{opacity:1} 52.200%,100%{opacity:0} }
-@keyframes subseg10b6{ 0%,52.200%{opacity:0} 52.450%,56.423%{opacity:1} 56.623%,100%{opacity:0} }
-@keyframes subseg10b7{ 0%,56.623%{opacity:0} 56.873%,68.372%{opacity:1} 68.572%,100%{opacity:0} }
-@keyframes subseg10b8{ 0%,68.572%{opacity:0} 68.822%,76.777%{opacity:1} 76.977%,100%{opacity:0} }
-@keyframes subseg10b9{ 0%,76.977%{opacity:0} 77.227%,84.298%{opacity:1} 84.498%,100%{opacity:0} }
-@keyframes subseg10b10{ 0%,84.498%{opacity:0} 84.748%,90.935%{opacity:1} 91.135%,100%{opacity:0} }
-@keyframes subseg10b11{ 0%,91.135%{opacity:0} 91.385%,99.783%{opacity:1} 99.983%,100%{opacity:0} }
+@keyframes subseg10b0{ 0%,0.000%{opacity:0} 0.250%,4.857%{opacity:1} 5.057%,100%{opacity:0} }
+@keyframes subseg10b1{ 0%,6.200%{opacity:0} 6.450%,20.226%{opacity:1} 20.426%,100%{opacity:0} }
+@keyframes subseg10b2{ 0%,22.640%{opacity:0} 22.890%,26.537%{opacity:1} 26.737%,100%{opacity:0} }
+@keyframes subseg10b3{ 0%,28.453%{opacity:0} 28.703%,38.624%{opacity:1} 38.824%,100%{opacity:0} }
+@keyframes subseg10b4{ 0%,40.188%{opacity:0} 40.438%,45.690%{opacity:1} 45.890%,100%{opacity:0} }
+@keyframes subseg10b5{ 0%,46.720%{opacity:0} 46.970%,53.993%{opacity:1} 54.193%,100%{opacity:0} }
+@keyframes subseg10b6{ 0%,55.522%{opacity:0} 55.772%,57.923%{opacity:1} 58.123%,100%{opacity:0} }
+@keyframes subseg10b7{ 0%,58.622%{opacity:0} 58.872%,68.698%{opacity:1} 68.898%,100%{opacity:0} }
+@keyframes subseg10b8{ 0%,70.745%{opacity:0} 70.995%,77.366%{opacity:1} 77.566%,100%{opacity:0} }
+@keyframes subseg10b9{ 0%,77.566%{opacity:0} 77.816%,83.470%{opacity:1} 83.670%,100%{opacity:0} }
+@keyframes subseg10b10{ 0%,84.971%{opacity:0} 85.221%,90.777%{opacity:1} 90.977%,100%{opacity:0} }
+@keyframes subseg10b11{ 0%,91.281%{opacity:0} 91.531%,98.887%{opacity:1} 99.087%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="36.130">
@@ -123,7 +123,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">記録の例</div>
   <div class="segtitle">迷う支出ほど、<span class="g">メモを厚く</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 2.715000000000032s both"><h3 style="font-size:36px">食事のメモ：5つ</h3><p><span class="g">日付・金額・店・相手・目的</span>。記録があれば、仕事とのつながりを説明する材料になります。記録がなければ、ただの食事です。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 15.983000000000061s both"><h3 style="font-size:36px">書籍のメモ：1行</h3><p>買った理由を1行残します。例：「次の記事の資料」。この1行があるかどうかで、説明のしやすさが変わります。</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 24.77500000000009s both">グレーの正体は、支出そのものではなく、<span class="g">記録のなさ</span>であることが多い。迷う支出ほど、メモを厚くする。</p></div>
+  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 5.067s both"><h3 style="font-size:36px">食事のメモ：5つ</h3><p><span class="g">日付・金額・店・相手・目的</span>。記録があれば、仕事とのつながりを説明する材料になります。記録がなければ、ただの食事です。</p></div><div class="card paper" style="flex:1;animation:fadeup 0.5s ease-out 17.555s both"><h3 style="font-size:36px">書籍のメモ：1行</h3><p>買った理由を1行残します。例：「次の記事の資料」。この1行があるかどうかで、説明のしやすさが変わります。</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 25.56s both">グレーの正体は、支出そのものではなく、<span class="g">記録のなさ</span>であることが多い。迷う支出ほど、メモを厚くする。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>6/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">

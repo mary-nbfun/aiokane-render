@@ -67,7 +67,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 .flowrow{ display:flex; align-items:center; gap:24px; }
 .fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
 .fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
-.conn{ flex:1; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative; min-width:56px;
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
        border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
 .conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
               border-top:11px solid transparent; border-bottom:11px solid transparent; }
@@ -104,16 +104,16 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-@keyframes subseg020{ 0%,0.000%{opacity:0} 0.250%,5.496%{opacity:1} 5.696%,100%{opacity:0} }
-@keyframes subseg021{ 0%,5.696%{opacity:0} 5.946%,15.341%{opacity:1} 15.541%,100%{opacity:0} }
-@keyframes subseg022{ 0%,15.541%{opacity:0} 15.791%,29.851%{opacity:1} 30.051%,100%{opacity:0} }
-@keyframes subseg023{ 0%,30.051%{opacity:0} 30.301%,45.395%{opacity:1} 45.595%,100%{opacity:0} }
-@keyframes subseg024{ 0%,45.595%{opacity:0} 45.845%,56.273%{opacity:1} 56.473%,100%{opacity:0} }
-@keyframes subseg025{ 0%,56.473%{opacity:0} 56.723%,59.382%{opacity:1} 59.582%,100%{opacity:0} }
-@keyframes subseg026{ 0%,59.582%{opacity:0} 59.832%,74.408%{opacity:1} 74.608%,100%{opacity:0} }
-@keyframes subseg027{ 0%,74.608%{opacity:0} 74.858%,81.145%{opacity:1} 81.345%,100%{opacity:0} }
-@keyframes subseg028{ 0%,81.345%{opacity:0} 81.595%,95.652%{opacity:1} 95.852%,100%{opacity:0} }
-@keyframes subseg029{ 0%,95.852%{opacity:0} 96.102%,99.797%{opacity:1} 99.997%,100%{opacity:0} }
+@keyframes subseg020{ 0%,0.000%{opacity:0} 0.250%,3.584%{opacity:1} 3.784%,100%{opacity:0} }
+@keyframes subseg021{ 0%,3.996%{opacity:0} 4.246%,13.723%{opacity:1} 13.923%,100%{opacity:0} }
+@keyframes subseg022{ 0%,16.239%{opacity:0} 16.489%,28.217%{opacity:1} 28.417%,100%{opacity:0} }
+@keyframes subseg023{ 0%,30.637%{opacity:0} 30.887%,41.554%{opacity:1} 41.754%,100%{opacity:0} }
+@keyframes subseg024{ 0%,43.197%{opacity:0} 43.447%,52.788%{opacity:1} 52.988%,100%{opacity:0} }
+@keyframes subseg025{ 0%,53.283%{opacity:0} 53.533%,55.979%{opacity:1} 56.179%,100%{opacity:0} }
+@keyframes subseg026{ 0%,56.179%{opacity:0} 56.429%,69.978%{opacity:1} 70.178%,100%{opacity:0} }
+@keyframes subseg027{ 0%,72.249%{opacity:0} 72.499%,78.941%{opacity:1} 79.141%,100%{opacity:0} }
+@keyframes subseg028{ 0%,79.987%{opacity:0} 80.237%,94.391%{opacity:1} 94.591%,100%{opacity:0} }
+@keyframes subseg029{ 0%,94.591%{opacity:0} 94.841%,98.563%{opacity:1} 98.763%,100%{opacity:0} }
 </style></head>
 <body><main data-sequence>
 <section class="scene" data-duration="31.530">
@@ -121,7 +121,7 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="kicker">約束</div>
   <div class="segtitle">個別の判断は、<span class="g">しません</span></div>
   <div class="headrule"></div>
-  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 4.900000000000002s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">約束 1</div><h3 style="font-size:36px">個別の判断はしません</h3><p>あなたの支出が経費になるかどうか、個別の判断はしません</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 17.806s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">約束 2</div><h3 style="font-size:36px">土台は公式の案内</h3><p>国税庁のタックスアンサーという公式の案内を土台に話します</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 25.648s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">約束 3</div><h3 style="font-size:36px">順番を置きます</h3><p>定義、落ちるもの、落ちないもの、按分、証拠、タイミング</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 9.474999999999998s both">具体的な判断が要るものは、<span class="g">税務署か税理士に確認</span>してください。税金の話は、個別の事情で結論が変わります。</p></div>
+  <div class="stage"><div style="display:flex;gap:30px"><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 4.900000000000002s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">約束 1</div><h3 style="font-size:36px">個別の判断はしません</h3><p>あなたの支出が経費になるかどうか、個別の判断はしません</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 17.806s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">約束 2</div><h3 style="font-size:36px">土台は公式の案内</h3><p>国税庁のタックスアンサーという公式の案内を土台に話します</p></div><div class="card paper" style="width:540px;animation:popin 0.55s ease-out 25.648s both"><div style="font-size:26px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em">約束 3</div><h3 style="font-size:36px">順番を置きます</h3><p>定義、落ちるもの、落ちないもの、按分、証拠、タイミング</p></div></div><p style="font-size:34px;font-weight:700;margin-top:44px;animation:fadeup 0.5s ease-out 9.66s both">具体的な判断が要るものは、<span class="g">税務署か税理士に確認</span>してください。税金の話は、個別の事情で結論が変わります。</p></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>0/7</span></div><span class="chip" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
   
   <img class="wm" src="assets/avatar.webp" alt="">
