@@ -109,8 +109,8 @@ const stripPiece = (expr) => P2.drawnPiece((g, ink) => {
 const amountPiece = P2.drawnPiece((g, ink) => {
   g.fillStyle = ink(C.card); D.rect(g, -2.7, 0, 5.4, 2.2, 0.18);
   g.strokeStyle = ink(C.goldDeep); g.lineWidth = 0.05; D.rect(g, -2.45, 0.25, 4.9, 1.7, 0.12);
-  text(g, ink, '= 10,000円', 0, 1.38, 0.95, C.green, 800);
-  text(g, ink, '目標', 0, 0.58, 0.5, C.goldDeep, 700);
+  text(g, ink, '15分', 0, 1.38, 1.15, C.green, 800);
+  text(g, ink, '週1回の入力', 0, 0.58, 0.5, C.goldDeep, 700);
 }, { w: 5.8, h: 2.6, name: 'amount card' });
 
 if (SEG === 'title') {
@@ -137,8 +137,8 @@ if (SEG === 'title') {
   // the three chart paper cards lie flat around the coin from the start (the coin's flat centre is
   // (-6.4, -0.55): its disc centre sits 2.05 in front of its hinge line). During 4.6-5.8 s they slide
   // the last stretch into alignment; before that they rest scattered where they lie.
-  const flatA = popup(...stripPiece('入口・型・受け皿'), { x: -6.4, z: -3.15, yaw: 0 });
-  const flatB = popup(...stripPiece('型のある仕事へ'), { x: -6.4, z: 3.75, yaw: 0 });
+  const flatA = popup(...stripPiece('分類は3つ・入力は週1回'), { x: -6.4, z: -3.15, yaw: 0 });
+  const flatB = popup(...stripPiece('続く仕組みの設計'), { x: -6.4, z: 3.75, yaw: 0 });
   const flatM = popup(amountPiece[0], amountPiece[1], { x: -1.15, z: 0.55, yaw: 0 });
   const slides = [
     { h: flatA, dx: -1.8, dz: -0.8, r: 0.10 },
@@ -351,19 +351,19 @@ else if (SEG === 'groundtop') {
   }, { w: 30.4, h: 17.4, name: 'blank card texture' });
   popup(blank[0], blank[1], { x: 0, z: 8.5, yaw: 0 });
 } else if (SEG === 'boardfull') {
-  // EP003 summary blackboard: N1-N9 in a snake flow (row1 L->R, row2 R->L, row3 L->R).
-  // ?nodes=k renders the board state with the first k nodes risen (0 = empty board, 9 = complete).
-  // Colour code (spec): fact/method nodes = ink-green solid; N9 (the future connection to
-  // the new NISA) = gold dashed border. Node labels are shortened from the master table's
-  // blackboard_nodes labels; meaning unchanged (see REPORT-assembly.md mapping table).
-  const K = (() => { const v = parseInt(new URLSearchParams(location.search).get('nodes') || '9', 10); return Math.max(0, Math.min(9, v)); })();
+  // EP004 summary blackboard: N1-N7 in a snake flow (row1 L->R, row2 R->L, row3 left: N7).
+  // ?nodes=k renders the board state with the first k nodes risen (0 = empty board, 7 = complete).
+  // Colour code (spec): all seven nodes are method/fact nodes -> ink-green solid borders
+  // (this episode has no future/speculative node). Node labels are shortened from the master
+  // table's blackboard_nodes labels; meaning unchanged (see REPORT-assembly.md mapping table).
+  const K = (() => { const v = parseInt(new URLSearchParams(location.search).get('nodes') || '7', 10); return Math.max(0, Math.min(7, v)); })();
   const panel = P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.card); D.rect(g, -18, 0, 36, 12.5, 0.3);
     g.fillStyle = ink(C.green); D.rect(g, -18, 10.1, 36, 2.4, 0.25);
     g.fillStyle = ink(C.gold); D.rect(g, -18, 9.85, 36, 0.25, 0.05);
     text(g, ink, 'まとめボード', -17.2, 11.3, 1.3, '#F8F2E2', 800, 'left');
-    text(g, ink, '入口 → 型 → 受け皿', 17.2, 11.3, 0.8, C.goldPale, 500, 'right');
-    text(g, ink, 'この回の流れ：月1万円の「仕組み」の設計図', -17.2, 8.9, 0.85, C.green, 700, 'left');
+    text(g, ink, '分類 → 入力 → 振り返り', 17.2, 11.3, 0.8, C.goldPale, 500, 'right');
+    text(g, ink, 'この回の流れ：家計簿が続く仕組みの設計', -17.2, 8.9, 0.85, C.green, 700, 'left');
   }, { w: 36.6, h: 13.1, name: 'full summary board panel' });
   const bNode = (num, main, sub, gold = false, subSize = 0.66, mainSize = 1.24) => P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.card); D.rect(g, -4.6, 0, 9.2, 4.9, 0.3);
@@ -387,21 +387,19 @@ else if (SEG === 'groundtop') {
   }, { w: 1.9, h: 2.4, name: 'row link arrow' });
   const banner2 = P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.green); D.rect(g, -8.6, 0, 17.2, 1.7, 0.2);
-    text(g, ink, '仕組みは、3層で作る', 0, 0.85, 0.78, '#F8F2E2', 700);
+    text(g, ink, '続く仕組みは、形で作る', 0, 0.85, 0.78, '#F8F2E2', 700);
   }, { w: 17.6, h: 2.0, name: 'board banner' });
 
   const panelH = popup(panel[0], panel[1], { x: 0, z: -14.5, height: 12.5 });
-  // snake flow: row1 L->R (N1 N2 N3), row2 R->L (N4 N5 N6 placed R,C,L), row3 L->R (N7 N8 N9)
+  // snake flow: row1 L->R (N1 N2 N3), row2 R->L (N4 N5 N6 placed R,C,L), row3 left (N7)
   const defs = [
-    { n: 1, main: '頑張り型', sub: '時間の切り売りで止まる', x: -11.5, z: -8.6, mainSize: 1.05, subSize: 0.58 },
-    { n: 2, main: '仕組みの定義', sub: '型のある仕事に変える', x: 0, z: -8.6, mainSize: 0.95, subSize: 0.58 },
-    { n: 3, main: '3層', sub: '入口・型・受け皿', x: 11.5, z: -8.6, mainSize: 1.45 },
-    { n: 4, main: '入口', sub: '判断の手間を減らす準備', x: 11.5, z: -3.4, subSize: 0.56 },
-    { n: 5, main: '型は経験から', sub: '1件の仕事から抜く', x: 0, z: -3.4, mainSize: 0.95, subSize: 0.58 },
-    { n: 6, main: '効果は時間に', sub: '売上より先に現れる', x: -11.5, z: -3.4, mainSize: 0.95, subSize: 0.58 },
-    { n: 7, main: '失敗パターン', sub: '自動化先行・道具過多・目的化', x: -11.5, z: 1.8, mainSize: 0.95, subSize: 0.48 },
-    { n: 8, main: '30日の進め方', sub: '週ごとに1つずつ', x: 0, z: 1.8, mainSize: 0.95, subSize: 0.6 },
-    { n: 9, main: '接続：新NISA', sub: '残ったお金→将来へ', x: 11.5, z: 1.8, gold: true, mainSize: 0.95, subSize: 0.58 },
+    { n: 1, main: '意志ではない', sub: '続かないのは設計の問題', x: -11.5, z: -8.6, mainSize: 0.95, subSize: 0.52 },
+    { n: 2, main: '記録ではなく仕組み', sub: '流れを眺める仕組み', x: 0, z: -8.6, mainSize: 0.82, subSize: 0.58 },
+    { n: 3, main: '分類は3つ', sub: '固定費・変動費・特別費', x: 11.5, z: -8.6, mainSize: 0.95, subSize: 0.56 },
+    { n: 4, main: '入力は週1回', sub: '15分に集約', x: 11.5, z: -3.4, mainSize: 0.95, subSize: 0.6 },
+    { n: 5, main: 'AIは下書き', sub: '最終確認は本人', x: 0, z: -3.4, mainSize: 0.95, subSize: 0.58 },
+    { n: 6, main: '振り返り', sub: '見る数字は3つだけ', x: -11.5, z: -3.4, mainSize: 1.05, subSize: 0.58 },
+    { n: 7, main: '30日の回し方', sub: '週ごとに1つずつ', x: -11.5, z: 1.8, mainSize: 0.95, subSize: 0.6 },
   ];
   const handles = defs.map(d => {
     const piece = bNode(d.n, d.main, d.sub, !!d.gold, d.subSize || 0.66, d.mainSize || 1.24);
@@ -411,7 +409,6 @@ else if (SEG === 'groundtop') {
   const chevs = [
     chevAt(-5.7, -7.9, false), chevAt(5.7, -7.9, false),           // N1->N2, N2->N3
     chevAt(5.7, -2.7, true), chevAt(-5.7, -2.7, true),             // N4->N5, N5->N6 (right to left)
-    chevAt(-5.7, 2.5, false), chevAt(5.7, 2.5, false),             // N7->N8, N8->N9
   ];
   popup(downArrow[0], downArrow[1], { x: 11.5, z: -6.0, yaw: 0 });  // N3 -> N4 (flat ground link)
   popup(downArrow[0], downArrow[1], { x: -11.5, z: -0.8, yaw: 0 });  // N6 -> N7 (flat ground link)
@@ -422,7 +419,7 @@ else if (SEG === 'groundtop') {
   H.cue(0.2, () => H.fold(panelH, true));
   handles.forEach((h, i) => { if (i < K) H.cue(0.45 + i * 0.22, () => H.fold(h, true)); });
   chevs.forEach((h, i) => { if (i < K) H.cue(0.55 + i * 0.22, () => H.fold(h, true)); });
-  if (K >= 9) H.cue(2.6, () => { H.fold(bannerH, true); H.fold(bd1, true); H.fold(bd2, true); H.fold(bd3, true); });
+  if (K >= 7) H.cue(2.6, () => { H.fold(bannerH, true); H.fold(bd1, true); H.fold(bd2, true); H.fold(bd3, true); });
 }
 
 H.start();
