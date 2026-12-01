@@ -102,7 +102,20 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
 @keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
 @keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
 
-
+@keyframes subseg120{ 0%,0.010%{opacity:0} 0.260%,2.464%{opacity:1} 2.664%,100%{opacity:0} }
+@keyframes subseg121{ 0%,2.664%{opacity:0} 2.914%,11.757%{opacity:1} 11.957%,100%{opacity:0} }
+@keyframes subseg122{ 0%,11.957%{opacity:0} 12.207%,18.391%{opacity:1} 18.591%,100%{opacity:0} }
+@keyframes subseg123{ 0%,18.591%{opacity:0} 18.841%,30.338%{opacity:1} 30.538%,100%{opacity:0} }
+@keyframes subseg124{ 0%,30.538%{opacity:0} 30.788%,39.631%{opacity:1} 39.831%,100%{opacity:0} }
+@keyframes subseg125{ 0%,39.831%{opacity:0} 40.081%,50.250%{opacity:1} 50.450%,100%{opacity:0} }
+@keyframes subseg126{ 0%,50.450%{opacity:0} 50.700%,53.347%{opacity:1} 53.547%,100%{opacity:0} }
+@keyframes subseg127{ 0%,53.547%{opacity:0} 53.797%,63.080%{opacity:1} 63.280%,100%{opacity:0} }
+@keyframes subseg128{ 0%,63.280%{opacity:0} 63.530%,69.717%{opacity:1} 69.917%,100%{opacity:0} }
+@keyframes subseg129{ 0%,69.917%{opacity:0} 70.167%,77.240%{opacity:1} 77.440%,100%{opacity:0} }
+@keyframes subseg1210{ 0%,77.440%{opacity:0} 77.690%,86.089%{opacity:1} 86.289%,100%{opacity:0} }
+@keyframes subseg1211{ 0%,86.289%{opacity:0} 86.539%,91.398%{opacity:1} 91.598%,100%{opacity:0} }
+@keyframes subseg1212{ 0%,91.598%{opacity:0} 91.848%,93.610%{opacity:1} 93.810%,100%{opacity:0} }
+@keyframes subseg1213{ 0%,93.810%{opacity:0} 94.060%,99.805%{opacity:1} 100.005%,100%{opacity:0} }
 @keyframes sumw0{ 0%,2.664%{opacity:0} 3.864%,9.980%{opacity:1} 10.980%,100%{opacity:0} }@keyframes sumw1{ 0%,11.957%{opacity:0} 13.157%,19.273%{opacity:1} 20.273%,100%{opacity:0} }@keyframes sumw2{ 0%,18.591%{opacity:0} 19.791%,25.907%{opacity:1} 26.907%,100%{opacity:0} }@keyframes sumw3{ 0%,39.831%{opacity:0} 41.031%,47.147%{opacity:1} 48.147%,100%{opacity:0} }
 .plate{ position:absolute; inset:0; z-index:0; background:url(assets/board-full.png) center/cover no-repeat; }
 .sumline{ position:absolute; left:400px; top:225px; width:1180px; z-index:6; text-align:center; font-size:37px; font-weight:800; color:var(--green); opacity:0; }
@@ -114,5 +127,18 @@ ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--mu
   <div class="sumline" style="animation:sumw0 38.480s linear both">差は、控除だけではない</div><div class="sumline" style="animation:sumw1 38.480s linear both">白色にも、記帳の義務がある</div><div class="sumline" style="animation:sumw2 38.480s linear both">青色は、最大65万円の控除と3つの特典</div><div class="sumline" style="animation:sumw3 38.480s linear both">判断の軸は、所得・手間・将来の形</div>
   <div class="next" style="animation:fadeup 0.5s ease-out 29.799000000000092s both">次回は、『マネーの行方』入門編の第3回。<br>米国株の注文と決済です。</div>
   <img class="wm" src="assets/avatar.webp" alt="">
-  
+  <div class="sub" style="animation:subseg120 38.480s linear both">まとめます。</div>
+<div class="sub" style="animation:subseg121 38.480s linear both">青色と白色の差は、控除だけではありません。</div>
+<div class="sub" style="animation:subseg122 38.480s linear both">白色にも記帳の義務はあります。</div>
+<div class="sub" style="animation:subseg123 38.480s linear both">青色には、最大<span class="g">65万円</span>の控除と、<span class="g">3つ</span>の特典があります。</div>
+<div class="sub" style="animation:subseg124 38.480s linear both">代償は、事前申請の期限と、複式の手間です。</div>
+<div class="sub" style="animation:subseg125 38.480s linear both">判断の軸は、所得の大きさ、手間の許容、将来の形。</div>
+<div class="sub" style="animation:subseg126 38.480s linear both">この<span class="g">3つ</span>です。</div>
+<div class="sub" style="animation:subseg127 38.480s linear both">この動画は、個別の税務の助言ではありません。</div>
+<div class="sub" style="animation:subseg128 38.480s linear both">自分の区分や判断に迷う場合は、</div>
+<div class="sub" style="animation:subseg129 38.480s linear both">税務署か税理士に確認してください。</div>
+<div class="sub" style="animation:subseg1210 38.480s linear both">次回は、『マネーの行方』入門編の第<span class="g">3回</span>。</div>
+<div class="sub" style="animation:subseg1211 38.480s linear both">米国株の注文と決済です。</div>
+<div class="sub" style="animation:subseg1212 38.480s linear both">境でした。</div>
+<div class="sub" style="animation:subseg1213 38.480s linear both">また次回、お会いしましょう。</div>
 </section></main></body></html>
