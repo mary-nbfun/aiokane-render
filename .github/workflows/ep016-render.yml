@@ -27,7 +27,9 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        seg: [seg12]
+        seg: [seg01, seg02, seg02b, seg03, seg03b, seg04, seg04b, seg05,
+              seg06, seg06b, seg07, seg07b, seg08, seg08b, seg09, seg09b,
+              seg10, seg10b, seg11, seg11b, seg12]
     steps:
       - uses: actions/checkout@v4
 
