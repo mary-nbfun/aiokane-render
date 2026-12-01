@@ -1,6 +1,6 @@
 name: ep015-render
 
-# EP014 2D compositions (givemotion HTML -> MP4), one matrix job per segment.
+# EP015 2D compositions (givemotion HTML -> MP4), one matrix job per segment.
 # Note: seg01 renders only its post-title part (duration - 6.2 s); the frozen
 # 3D channel title comes from the paper line and is prepended at assembly.
 # Same line as render.yml (givemotion@0.1.6, native 1080p render); the EP014
@@ -27,9 +27,9 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        seg: [seg01, seg02, seg02b, seg03, seg03b, seg03c, seg04, seg04b, seg05,
-              seg05b, seg06, seg06b, seg07, seg07b, seg08, seg08b, seg09, seg10,
-              seg10b, seg11]
+        seg: [seg01, seg02, seg02b, seg03, seg03b, seg04, seg04b, seg05,
+              seg05b, seg06, seg06b, seg07, seg07b, seg08, seg08b, seg09, seg09b,
+              seg10, seg10b, seg11, seg12]
     steps:
       - uses: actions/checkout@v4
 
