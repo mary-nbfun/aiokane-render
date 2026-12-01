@@ -109,8 +109,8 @@ const stripPiece = (expr) => P2.drawnPiece((g, ink) => {
 const amountPiece = P2.drawnPiece((g, ink) => {
   g.fillStyle = ink(C.card); D.rect(g, -2.7, 0, 5.4, 2.2, 0.18);
   g.strokeStyle = ink(C.goldDeep); g.lineWidth = 0.05; D.rect(g, -2.45, 0.25, 4.9, 1.7, 0.12);
-  text(g, ink, '5ステップ', 0, 1.38, 1.05, C.green, 800);
-  text(g, ink, '申し込みから設定まで', 0, 0.58, 0.46, C.goldDeep, 700);
+  text(g, ink, '65万円', 0, 1.38, 1.05, C.green, 800);
+  text(g, ink, '青色申告特別控除の最大', 0, 0.58, 0.46, C.goldDeep, 700);
 }, { w: 5.8, h: 2.6, name: 'amount card' });
 
 if (SEG === 'title') {
@@ -137,8 +137,8 @@ if (SEG === 'title') {
   // the three chart paper cards lie flat around the coin from the start (the coin's flat centre is
   // (-6.4, -0.55): its disc centre sits 2.05 in front of its hinge line). During 4.6-5.8 s they slide
   // the last stretch into alignment; before that they rest scattered where they lie.
-  const flatA = popup(...stripPiece('口座開設は5ステップ'), { x: -6.4, z: -3.15, yaw: 0 });
-  const flatB = popup(...stripPiece('新NISAの口座開設'), { x: -6.4, z: 3.75, yaw: 0 });
+  const flatA = popup(...stripPiece('青色と白色の違い'), { x: -6.4, z: -3.15, yaw: 0 });
+  const flatB = popup(...stripPiece('控除と手間の実像'), { x: -6.4, z: 3.75, yaw: 0 });
   const flatM = popup(amountPiece[0], amountPiece[1], { x: -1.15, z: 0.55, yaw: 0 });
   const slides = [
     { h: flatA, dx: -1.8, dz: -0.8, r: 0.10 },
@@ -351,7 +351,7 @@ else if (SEG === 'groundtop') {
   }, { w: 30.4, h: 17.4, name: 'blank card texture' });
   popup(blank[0], blank[1], { x: 0, z: 8.5, yaw: 0 });
 } else if (SEG === 'boardfull') {
-  // EP008 summary blackboard: N1-N7 in a snake flow (row1 L->R, row2 R->L, row3 L->R: N7).
+  // EP009 summary blackboard: N1-N7 in a snake flow (row1 L->R, row2 R->L, row3 L->R: N7).
   // ?nodes=k renders the board state with the first k nodes risen (0 = empty board, 7 = complete).
   // Colour code (spec): all seven nodes are institutional-fact nodes -> ink-green solid borders
   // (this episode has no future/speculative node). Node labels are shortened from the master
@@ -362,8 +362,8 @@ else if (SEG === 'groundtop') {
     g.fillStyle = ink(C.green); D.rect(g, -18, 10.1, 36, 2.4, 0.25);
     g.fillStyle = ink(C.gold); D.rect(g, -18, 9.85, 36, 0.25, 0.05);
     text(g, ink, 'まとめボード', -17.2, 11.3, 1.3, '#F8F2E2', 800, 'left');
-    text(g, ink, '準備 → 手続き → 確認 → 設定', 17.2, 11.3, 0.8, C.goldPale, 500, 'right');
-    text(g, ink, 'この回の流れ：口座開設の地図', -17.2, 8.9, 0.85, C.green, 700, 'left');
+    text(g, ink, '前提 → 控除 → 特典と代償 → 判断', 17.2, 11.3, 0.8, C.goldPale, 500, 'right');
+    text(g, ink, 'この回の流れ：青色と白色の地図', -17.2, 8.9, 0.85, C.green, 700, 'left');
   }, { w: 36.6, h: 13.1, name: 'full summary board panel' });
   const bNode = (num, main, sub, gold = false, subSize = 0.66, mainSize = 1.24) => P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.card); D.rect(g, -4.6, 0, 9.2, 4.9, 0.3);
@@ -387,19 +387,19 @@ else if (SEG === 'groundtop') {
   }, { w: 1.9, h: 2.4, name: 'row link arrow' });
   const banner2 = P2.drawnPiece((g, ink) => {
     g.fillStyle = ink(C.green); D.rect(g, -8.6, 0, 17.2, 1.7, 0.2);
-    text(g, ink, '制度の確認は金融庁の公式情報で', 0, 0.85, 0.78, '#F8F2E2', 700);
+    text(g, ink, '数字と要件は国税庁の公式情報で確認', 0, 0.85, 0.78, '#F8F2E2', 700);
   }, { w: 17.6, h: 2.0, name: 'board banner' });
 
   const panelH = popup(panel[0], panel[1], { x: 0, z: -14.5, height: 12.5 });
   // snake flow: row1 L->R (N1 N2 N3), row2 R->L (N4 N5 N6 placed R,C,L), row3 L->R (N7 N8)
   const defs = [
-    { n: 1, main: '開設は5ステップ', sub: '全体の流れを先に置く', x: -11.5, z: -8.6, mainSize: 0.95, subSize: 0.54 },
-    { n: 2, main: '準備は本人確認書類', sub: 'マイナンバーの届出も', x: 0, z: -8.6, mainSize: 0.88, subSize: 0.56 },
-    { n: 3, main: 'AIには入れない', sub: '個人情報の線引き', x: 11.5, z: -8.6, mainSize: 1.05, subSize: 0.58 },
-    { n: 4, main: 'NISAは1人1口座', sub: '重複に注意', x: 11.5, z: -3.4, mainSize: 0.95, subSize: 0.58 },
-    { n: 5, main: '開設には審査の時間', sub: '数日から1週間ほど', x: 0, z: -3.4, mainSize: 0.88, subSize: 0.56 },
-    { n: 6, main: '区分の確認', sub: 'NISAと課税を取り違えない', x: -11.5, z: -3.4, mainSize: 1.05, subSize: 0.52 },
-    { n: 7, main: '開設後にやること3つ', sub: '画面・少額・記録', x: -11.5, z: 1.8, mainSize: 0.85, subSize: 0.58 },
+    { n: 1, main: '青色は事業所得の話', sub: '雑所得は対象外', x: -11.5, z: -8.6, mainSize: 0.92, subSize: 0.58 },
+    { n: 2, main: '白色も記帳義務あり', sub: '帳簿保存は7年', x: 0, z: -8.6, mainSize: 0.95, subSize: 0.58 },
+    { n: 3, main: '控除は3段階', sub: '10万・55万・65万', x: 11.5, z: -8.6, mainSize: 1.1, subSize: 0.58 },
+    { n: 4, main: '65万の要件', sub: '複式＋電子帳簿かe-Tax', x: 11.5, z: -3.4, mainSize: 1.05, subSize: 0.5 },
+    { n: 5, main: '青色は事前申請', sub: '期限は3月15日', x: 0, z: -3.4, mainSize: 1.0, subSize: 0.58 },
+    { n: 6, main: '判断の軸は3つ', sub: '所得・手間・将来の形', x: -11.5, z: -3.4, mainSize: 1.0, subSize: 0.52 },
+    { n: 7, main: '切り替えは逆算', sub: '申請期限から考える', x: -11.5, z: 1.8, mainSize: 1.05, subSize: 0.56 },
   ];
   const handles = defs.map(d => {
     const piece = bNode(d.n, d.main, d.sub, !!d.gold, d.subSize || 0.66, d.mainSize || 1.24);
