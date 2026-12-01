@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- seg04 — givemotion composition, 36.21s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+/* generic application-screen mock (L1): code-generated, no real service
+   screens, no personal information; labelled as a mock on screen */
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                display:flex; justify-content:space-between; }
+.mockwin .mbar .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .mbody{ padding:26px 34px 30px; }
+.mockwin .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.field{ border:3px solid rgba(46,42,38,.28); border-radius:8px; padding:13px 20px; font-size:29px;
+        font-weight:700; background:rgba(255,255,255,.5); margin-bottom:14px; }
+.field small{ font-size:22px; color:var(--muted); font-weight:500; margin-left:14px; }
+.field.sel{ border-color:var(--green); background:rgba(31,77,58,.10); }
+.field .tick{ color:var(--green); font-weight:800; }
+.mbtn{ display:inline-block; background:var(--green); color:#f8f2e2; font-size:28px; font-weight:800;
+       padding:13px 32px; border-radius:10px; }
+.bub{ padding:18px 26px; font-size:29px; font-weight:700; line-height:1.45; margin-bottom:18px; }
+.bub.q{ margin-left:120px; background:rgba(31,77,58,.12); }
+.bub .who{ display:block; font-size:22px; color:var(--muted); font-weight:700; margin-bottom:6px; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg040{ 0%,0.000%{opacity:0} 0.250%,3.440%{opacity:1} 3.640%,100%{opacity:0} }
+@keyframes subseg041{ 0%,3.640%{opacity:0} 3.890%,14.854%{opacity:1} 15.054%,100%{opacity:0} }
+@keyframes subseg042{ 0%,15.054%{opacity:0} 15.304%,28.093%{opacity:1} 28.293%,100%{opacity:0} }
+@keyframes subseg043{ 0%,28.293%{opacity:0} 28.543%,40.421%{opacity:1} 40.621%,100%{opacity:0} }
+@keyframes subseg044{ 0%,40.621%{opacity:0} 40.871%,46.815%{opacity:1} 47.015%,100%{opacity:0} }
+@keyframes subseg045{ 0%,47.015%{opacity:0} 47.265%,54.575%{opacity:1} 54.775%,100%{opacity:0} }
+@keyframes subseg046{ 0%,54.775%{opacity:0} 55.025%,65.532%{opacity:1} 65.732%,100%{opacity:0} }
+@keyframes subseg047{ 0%,65.732%{opacity:0} 65.982%,73.294%{opacity:1} 73.494%,100%{opacity:0} }
+@keyframes subseg048{ 0%,73.494%{opacity:0} 73.744%,81.512%{opacity:1} 81.712%,100%{opacity:0} }
+@keyframes subseg049{ 0%,81.712%{opacity:0} 81.962%,92.012%{opacity:1} 92.212%,100%{opacity:0} }
+@keyframes subseg0410{ 0%,92.212%{opacity:0} 92.462%,99.775%{opacity:1} 99.975%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="36.210">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">備えの確保</div>
+  <div class="segtitle">積立の前に、<span class="g">現金の備え</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><ul class="rows"><li class="paper" style="animation:fadeup 0.5s ease-out 5.451000000000022s both">目安は、生活費の数か月分<small>具体的な月数は、仕事の安定性や、家族の形で変わります</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 17.024s both">備えが薄いうちは、積立を急がない<small>ここで大事なのは、順番です</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 26.612000000000023s both">備えは、積立を続けるための土台<small>投資の話の前に、現金の置き場所の話をします</small></li></ul><div class="card paper" style="margin-top:8px;animation:fadeup 0.5s ease-out 17.024s both"><h3 style="font-size:36px"><span class="warnmark">相場が下がった時に、生活の都合で売ると、仕組みが壊れる</span></h3><p style="font-size:29px">備えは、急な支出に耐える現金です。積立の前に置きます。</p></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>3/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on new" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg040 36.210s linear both"><span class="g">備え</span>の確保です。</div>
+<div class="sub" style="animation:subseg041 36.210s linear both"><span class="g">積立</span>の前に、急な支出に耐える現金の<span class="g">備え</span>を置きます。</div>
+<div class="sub" style="animation:subseg042 36.210s linear both">金額の目安は、生活費の数か月分、という考え方が一般的です。</div>
+<div class="sub" style="animation:subseg043 36.210s linear both">具体的な月数は、仕事の安定性や、家族の形で変わります。</div>
+<div class="sub" style="animation:subseg044 36.210s linear both">ここで大事なのは、順番です。</div>
+<div class="sub" style="animation:subseg045 36.210s linear both"><span class="g">備え</span>が薄いうちは、<span class="g">積立</span>を急がない。</div>
+<div class="sub" style="animation:subseg046 36.210s linear both">相場が下がった時に、生活の都合で<span class="g">積立</span>を止めたり、</div>
+<div class="sub" style="animation:subseg047 36.210s linear both">売ったりすると、仕組みが壊れます。</div>
+<div class="sub" style="animation:subseg048 36.210s linear both"><span class="g">備え</span>は、<span class="g">積立</span>を続けるための土台です。</div>
+<div class="sub" style="animation:subseg049 36.210s linear both">投資の話の前に、現金の置き場所の話をすること。</div>
+<div class="sub" style="animation:subseg0410 36.210s linear both">それが、このチャンネルの順番です。</div>
+</section></main></body></html>
