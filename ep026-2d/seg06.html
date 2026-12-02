@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- seg06 — givemotion composition, 34.61s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg060{ 0%,0.000%{opacity:0} 0.250%,7.659%{opacity:1} 7.859%,100%{opacity:0} }
+@keyframes subseg061{ 0%,7.859%{opacity:0} 8.109%,21.086%{opacity:1} 21.286%,100%{opacity:0} }
+@keyframes subseg062{ 0%,21.286%{opacity:0} 21.536%,26.180%{opacity:1} 26.380%,100%{opacity:0} }
+@keyframes subseg063{ 0%,26.380%{opacity:0} 26.630%,30.810%{opacity:1} 31.010%,100%{opacity:0} }
+@keyframes subseg064{ 0%,31.010%{opacity:0} 31.260%,40.534%{opacity:1} 40.734%,100%{opacity:0} }
+@keyframes subseg065{ 0%,40.734%{opacity:0} 40.984%,52.571%{opacity:1} 52.771%,100%{opacity:0} }
+@keyframes subseg066{ 0%,52.771%{opacity:0} 53.021%,64.608%{opacity:1} 64.808%,100%{opacity:0} }
+@keyframes subseg067{ 0%,64.808%{opacity:0} 65.058%,75.258%{opacity:1} 75.458%,100%{opacity:0} }
+@keyframes subseg068{ 0%,75.458%{opacity:0} 75.708%,82.665%{opacity:1} 82.865%,100%{opacity:0} }
+@keyframes subseg069{ 0%,82.865%{opacity:0} 83.115%,89.609%{opacity:1} 89.809%,100%{opacity:0} }
+@keyframes subseg0610{ 0%,89.809%{opacity:0} 90.059%,99.794%{opacity:1} 99.994%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="34.610">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">セクターの移り変わり</div>
+  <div class="segtitle">重心の<span class="g">移動</span>を見る</div>
+  <div class="headrule"></div>
+  <div class="stage"><div class="paper" style="padding:40px 44px 34px;animation:fadeup 0.5s ease-out -0.004000000000019099s both"><div style="display:flex;align-items:center;gap:26px;margin-bottom:30px;animation:fadeup 0.5s ease-out 0.1959999999999809s both"><div style="width:300px;font-size:32px;font-weight:800;text-align:right">かつて</div><div style="width:880px;height:64px;background:var(--green-mid);border-radius:6px"></div><div style="font-size:28px;font-weight:700;color:var(--muted)">製造業・エネルギーが大きい</div></div><div style="display:flex;align-items:center;gap:26px;margin-bottom:30px;animation:fadeup 0.5s ease-out 0.545999999999981s both"><div style="width:300px;font-size:32px;font-weight:800;text-align:right">その後</div><div style="width:640px;height:64px;background:var(--green-mid);border-radius:6px"></div><div style="font-size:28px;font-weight:700;color:var(--muted)">金融が育つ</div></div><div style="display:flex;align-items:center;gap:26px;animation:fadeup 0.5s ease-out 0.8959999999999809s both"><div style="width:300px;font-size:32px;font-weight:800;text-align:right">今</div><div style="width:1020px;height:64px;background:var(--gold);border-radius:6px"></div><div style="font-size:28px;font-weight:700;color:var(--muted)">テクノロジーが中心</div></div></div><div class="card paper" style="margin-top:32px;animation:fadeup 0.5s ease-out 18.263999999999953s both"><h3>この移動は、経済の<span class="g">重心</span>の移動</h3><p>指数の中身を産業ごとに分け、時代ごとに見比べると、重みの移動が見えます。</p></div><div class="strip paper" style="margin-top:32px;animation:fadeup 0.5s ease-out 26.115999999999985s both"><span class="expr" style="font-size:50px">数字の列を、時代の流れとして読む</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>5/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on new" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
+  <div class="foot">セクター推移の概念図です。推移は提供元の資料で確認できます</div>
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg060 34.610s linear both">セクターの移り変わりも、<span class="g">物語</span>です。</div>
+<div class="sub" style="animation:subseg061 34.610s linear both">指数の中身を、産業ごとに分けた姿を、時代ごとに見比べると、</div>
+<div class="sub" style="animation:subseg062 34.610s linear both">重みの移動が見えます。</div>
+<div class="sub" style="animation:subseg063 34.610s linear both">かつては、製造業や、</div>
+<div class="sub" style="animation:subseg064 34.610s linear both">エネルギーの重みが大きい時代がありました。</div>
+<div class="sub" style="animation:subseg065 34.610s linear both">その後、金融が育ち、テクノロジーが中心になりました。</div>
+<div class="sub" style="animation:subseg066 34.610s linear both">この移動は、アメリカ経済の重心の移動、そのものです。</div>
+<div class="sub" style="animation:subseg067 34.610s linear both">セクターの推移は、提供元の資料で確認できます。</div>
+<div class="sub" style="animation:subseg068 34.610s linear both"><span class="g">物語</span>として読むとは、数字の列を、</div>
+<div class="sub" style="animation:subseg069 34.610s linear both">時代の流れとして読むことです。</div>
+<div class="sub" style="animation:subseg0610 34.610s linear both">指数は、そのための、よく整った材料なのです。</div>
+</section></main></body></html>
