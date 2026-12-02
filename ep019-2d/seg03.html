@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- seg03 — givemotion composition, 35.29s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+/* generic application-screen mock (L1): code-generated, no real service
+   screens, no personal information; labelled as a mock on screen */
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                display:flex; justify-content:space-between; }
+.mockwin .mbar .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .mbody{ padding:26px 34px 30px; }
+.mockwin .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.field{ border:3px solid rgba(46,42,38,.28); border-radius:8px; padding:13px 20px; font-size:29px;
+        font-weight:700; background:rgba(255,255,255,.5); margin-bottom:14px; }
+.field small{ font-size:22px; color:var(--muted); font-weight:500; margin-left:14px; }
+.field.sel{ border-color:var(--green); background:rgba(31,77,58,.10); }
+.field .tick{ color:var(--green); font-weight:800; }
+.mbtn{ display:inline-block; background:var(--green); color:#f8f2e2; font-size:28px; font-weight:800;
+       padding:13px 32px; border-radius:10px; }
+.bub{ padding:18px 26px; font-size:29px; font-weight:700; line-height:1.45; margin-bottom:18px; }
+.bub.q{ margin-left:120px; background:rgba(31,77,58,.12); }
+.bub .who{ display:block; font-size:22px; color:var(--muted); font-weight:700; margin-bottom:6px; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg030{ 0%,0.000%{opacity:0} 0.250%,6.235%{opacity:1} 6.435%,100%{opacity:0} }
+@keyframes subseg031{ 0%,6.435%{opacity:0} 6.685%,14.651%{opacity:1} 14.851%,100%{opacity:0} }
+@keyframes subseg032{ 0%,14.851%{opacity:0} 15.101%,16.632%{opacity:1} 16.832%,100%{opacity:0} }
+@keyframes subseg033{ 0%,16.832%{opacity:0} 17.082%,18.117%{opacity:1} 18.317%,100%{opacity:0} }
+@keyframes subseg034{ 0%,18.317%{opacity:0} 18.567%,31.483%{opacity:1} 31.683%,100%{opacity:0} }
+@keyframes subseg035{ 0%,31.683%{opacity:0} 31.933%,35.445%{opacity:1} 35.645%,100%{opacity:0} }
+@keyframes subseg036{ 0%,35.645%{opacity:0} 35.895%,44.357%{opacity:1} 44.557%,100%{opacity:0} }
+@keyframes subseg037{ 0%,44.557%{opacity:0} 44.807%,56.734%{opacity:1} 56.934%,100%{opacity:0} }
+@keyframes subseg038{ 0%,56.934%{opacity:0} 57.184%,70.100%{opacity:1} 70.300%,100%{opacity:0} }
+@keyframes subseg039{ 0%,70.300%{opacity:0} 70.550%,83.467%{opacity:1} 83.667%,100%{opacity:0} }
+@keyframes subseg0310{ 0%,83.667%{opacity:0} 83.917%,90.398%{opacity:1} 90.598%,100%{opacity:0} }
+@keyframes subseg0311{ 0%,90.598%{opacity:0} 90.848%,99.803%{opacity:1} 100.003%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="35.290">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">見る順番</div>
+  <div class="segtitle">売上 → 利益 → <span class="g">見通し</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div class="flowrow"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 12.579000000000008s both">売上高<small>会社の本業の大きさ</small></div><div class="conn" style="animation:fadeup 0.5s ease-out 12.979000000000008s both"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 12.979000000000008s both">利益<small>段階で読む</small></div><div class="conn" style="animation:fadeup 0.5s ease-out 13.379000000000008s both"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 13.379000000000008s both">ガイダンス<small>会社側の次の見通し</small></div></div><div class="card paper" style="margin-top:40px;animation:fadeup 0.5s ease-out 24.808999999999997s both"><h3>同じ利益でも、<span class="g">中身</span>が違う</h3><p>多くのニュースは、利益の数字だけを大きく扱います。でも、売上の動きを見ないと、利益の意味が分かりません。順番を守ることが、決算読みの基本です。</p></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>2/6</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on new" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg030 35.290s linear both">見る順番の全体を置きます。</div>
+<div class="sub" style="animation:subseg031 35.290s linear both">決算で見る数字は、大きく<span class="g">3つ</span>です。</div>
+<div class="sub" style="animation:subseg032 35.290s linear both">売上高。</div>
+<div class="sub" style="animation:subseg033 35.290s linear both">利益。</div>
+<div class="sub" style="animation:subseg034 35.290s linear both">そして、<span class="g">ガイダンス</span>と呼ばれる、会社側の次の見通しです。</div>
+<div class="sub" style="animation:subseg035 35.290s linear both">順番が大事です。</div>
+<div class="sub" style="animation:subseg036 35.290s linear both">最初に売上、次に利益、最後に見通し。</div>
+<div class="sub" style="animation:subseg037 35.290s linear both">多くのニュースは、利益の数字だけを大きく扱います。</div>
+<div class="sub" style="animation:subseg038 35.290s linear both">でも、売上の動きを見ないと、利益の意味が分かりません。</div>
+<div class="sub" style="animation:subseg039 35.290s linear both">コストを削って出した利益と、売上が伸びて出した利益は、</div>
+<div class="sub" style="animation:subseg0310 35.290s linear both">同じ数字でも中身が違います。</div>
+<div class="sub" style="animation:subseg0311 35.290s linear both">順番を守ることが、決算読みの基本です。</div>
+</section></main></body></html>
