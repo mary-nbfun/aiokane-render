@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- seg02 — givemotion composition, 33.31s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+/* generic application-screen mock (L1): code-generated, no real service
+   screens, no personal information; labelled as a mock on screen */
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                display:flex; justify-content:space-between; }
+.mockwin .mbar .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .mbody{ padding:26px 34px 30px; }
+.mockwin .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.field{ border:3px solid rgba(46,42,38,.28); border-radius:8px; padding:13px 20px; font-size:29px;
+        font-weight:700; background:rgba(255,255,255,.5); margin-bottom:14px; }
+.field small{ font-size:22px; color:var(--muted); font-weight:500; margin-left:14px; }
+.field.sel{ border-color:var(--green); background:rgba(31,77,58,.10); }
+.field .tick{ color:var(--green); font-weight:800; }
+.mbtn{ display:inline-block; background:var(--green); color:#f8f2e2; font-size:28px; font-weight:800;
+       padding:13px 32px; border-radius:10px; }
+.bub{ padding:18px 26px; font-size:29px; font-weight:700; line-height:1.45; margin-bottom:18px; }
+.bub.q{ margin-left:120px; background:rgba(31,77,58,.12); }
+.bub .who{ display:block; font-size:22px; color:var(--muted); font-weight:700; margin-bottom:6px; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg020{ 0%,0.015%{opacity:0} 0.265%,4.291%{opacity:1} 4.491%,100%{opacity:0} }
+@keyframes subseg021{ 0%,4.491%{opacity:0} 4.741%,13.246%{opacity:1} 13.446%,100%{opacity:0} }
+@keyframes subseg022{ 0%,13.446%{opacity:0} 13.696%,26.179%{opacity:1} 26.379%,100%{opacity:0} }
+@keyframes subseg023{ 0%,26.379%{opacity:0} 26.629%,40.106%{opacity:1} 40.306%,100%{opacity:0} }
+@keyframes subseg024{ 0%,40.306%{opacity:0} 40.556%,47.071%{opacity:1} 47.271%,100%{opacity:0} }
+@keyframes subseg025{ 0%,47.271%{opacity:0} 47.521%,57.020%{opacity:1} 57.220%,100%{opacity:0} }
+@keyframes subseg026{ 0%,57.220%{opacity:0} 57.470%,62.990%{opacity:1} 63.190%,100%{opacity:0} }
+@keyframes subseg027{ 0%,63.190%{opacity:0} 63.440%,72.442%{opacity:1} 72.642%,100%{opacity:0} }
+@keyframes subseg028{ 0%,72.642%{opacity:0} 72.892%,76.918%{opacity:1} 77.118%,100%{opacity:0} }
+@keyframes subseg029{ 0%,77.118%{opacity:0} 77.368%,88.857%{opacity:1} 89.057%,100%{opacity:0} }
+@keyframes subseg0210{ 0%,89.057%{opacity:0} 89.307%,99.803%{opacity:1} 100.003%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="33.310">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">前提</div>
+  <div class="segtitle">対象は、<span class="g">事業所得</span>の人</div>
+  <div class="headrule"></div>
+  <div class="stage"><ul class="rows"><li class="paper" style="animation:fadeup 0.5s ease-out 1.4960000000000022s both">対象は、事業所得になる人<small>開業届は、事業を始めた人の届出。副業の収入が事業所得になる人の話です</small></li><li class="paper" style="animation:fadeup 0.5s ease-out 8.786999999999999s both">雑所得の範囲は、対象外<small>自分の副業が、継続して、事業と呼べる規模と実態になっているか。その確認が先です</small></li></ul><div class="strip paper" style="margin-top:8px;animation:fadeup 0.5s ease-out 29.665s both"><span class="expr" style="font-size:50px">区分が決まれば、位置づけは自然に決まる</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>1/6</span></div><span class="chip on new" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg020 33.310s linear both">前提から入ります。</div>
+<div class="sub" style="animation:subseg021 33.310s linear both"><span class="g">開業届</span>は、事業を始めた人の届出です。</div>
+<div class="sub" style="animation:subseg022 33.310s linear both">副業の収入が、税金の区分で事業所得になる人の話です。</div>
+<div class="sub" style="animation:subseg023 33.310s linear both">雑所得の範囲の副業であれば、<span class="g">開業届</span>の対象にはなりません。</div>
+<div class="sub" style="animation:subseg024 33.310s linear both">事業所得か雑所得かの区分は、</div>
+<div class="sub" style="animation:subseg025 33.310s linear both">このシリーズで繰り返し出てくる土台です。</div>
+<div class="sub" style="animation:subseg026 33.310s linear both">自分の副業が、継続して、</div>
+<div class="sub" style="animation:subseg027 33.310s linear both">事業と呼べる規模と実態になっているか。</div>
+<div class="sub" style="animation:subseg028 33.310s linear both">その確認が先です。</div>
+<div class="sub" style="animation:subseg029 33.310s linear both"><span class="g">開業届</span>は、出すかどうかを悩む書類ではありません。</div>
+<div class="sub" style="animation:subseg0210 33.310s linear both">区分が決まれば、位置づけは自然に決まります。</div>
+</section></main></body></html>
