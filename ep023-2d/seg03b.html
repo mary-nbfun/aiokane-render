@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- seg03b — givemotion composition, 37.93s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg03b0{ 0%,0.008%{opacity:0} 0.258%,5.094%{opacity:1} 5.294%,100%{opacity:0} }
+@keyframes subseg03b1{ 0%,5.294%{opacity:0} 5.544%,14.492%{opacity:1} 14.692%,100%{opacity:0} }
+@keyframes subseg03b2{ 0%,14.692%{opacity:0} 14.942%,19.191%{opacity:1} 19.391%,100%{opacity:0} }
+@keyframes subseg03b3{ 0%,19.391%{opacity:0} 19.641%,27.251%{opacity:1} 27.451%,100%{opacity:0} }
+@keyframes subseg03b4{ 0%,27.451%{opacity:0} 27.701%,32.848%{opacity:1} 33.048%,100%{opacity:0} }
+@keyframes subseg03b5{ 0%,33.048%{opacity:0} 33.298%,39.015%{opacity:1} 39.215%,100%{opacity:0} }
+@keyframes subseg03b6{ 0%,39.215%{opacity:0} 39.465%,47.385%{opacity:1} 47.585%,100%{opacity:0} }
+@keyframes subseg03b7{ 0%,47.585%{opacity:0} 47.835%,53.111%{opacity:1} 53.311%,100%{opacity:0} }
+@keyframes subseg03b8{ 0%,53.311%{opacity:0} 53.561%,58.397%{opacity:1} 58.597%,100%{opacity:0} }
+@keyframes subseg03b9{ 0%,58.597%{opacity:0} 58.847%,68.532%{opacity:1} 68.732%,100%{opacity:0} }
+@keyframes subseg03b10{ 0%,68.732%{opacity:0} 68.982%,79.104%{opacity:1} 79.304%,100%{opacity:0} }
+@keyframes subseg03b11{ 0%,79.304%{opacity:0} 79.554%,90.997%{opacity:1} 91.197%,100%{opacity:0} }
+@keyframes subseg03b12{ 0%,91.197%{opacity:0} 91.447%,99.808%{opacity:1} 100.008%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="37.930">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">計算の方法</div>
+  <div class="segtitle">本則と<span class="g">簡易</span>、2つの計算</div>
+  <div class="headrule"></div>
+  <div class="stage"><div class="card paper" style="padding:30px 36px;animation:fadeup 0.5s ease-out 2.0080000000000098s both"><table class="pt"><tr><th>計算の方法</th><th>中身</th></tr><tr style="animation:fadeup 0.5s ease-out 2.0080000000000098s both"><td>本則課税</td><td>売上と仕入れの消費税を、1つずつ計算する</td></tr><tr style="animation:fadeup 0.5s ease-out 12.535000000000025s both"><td>簡易課税</td><td>売上の消費税に業種ごとの割合を掛ける（仕入れの集計は不要）</td></tr></table></div><div class="card paper" style="margin-top:32px;animation:fadeup 0.5s ease-out 30.080000000000013s both"><h3>登録の判断と、計算方法の選択は<span class="g">セット</span></h3><p>どちらが向くかは、業種と経費の構造で変わります。選ぶには、届出と事業の規模の条件があります。</p></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>2/6</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span></div>
+  <div class="foot">詳細は国税庁の案内で確認してください</div>
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg03b0 37.930s linear both">簡易課税の話も添えます。</div>
+<div class="sub" style="animation:subseg03b1 37.930s linear both">課税事業者になった時の、消費税の計算には、</div>
+<div class="sub" style="animation:subseg03b2 37.930s linear both"><span class="g">2つ</span>の方法があります。</div>
+<div class="sub" style="animation:subseg03b3 37.930s linear both">本則課税は、売上と仕入れの消費税を、</div>
+<div class="sub" style="animation:subseg03b4 37.930s linear both"><span class="g">1つ</span>ずつ計算する方法です。</div>
+<div class="sub" style="animation:subseg03b5 37.930s linear both">簡易課税は、売上の消費税に、</div>
+<div class="sub" style="animation:subseg03b6 37.930s linear both">業種ごとの割合を掛けて計算する方法で、</div>
+<div class="sub" style="animation:subseg03b7 37.930s linear both">仕入れの集計が要りません。</div>
+<div class="sub" style="animation:subseg03b8 37.930s linear both">手間は大きく下がります。</div>
+<div class="sub" style="animation:subseg03b9 37.930s linear both">選ぶには、届出と、事業の規模の条件があります。</div>
+<div class="sub" style="animation:subseg03b10 37.930s linear both">どちらが向くかは、業種と経費の構造で変わります。</div>
+<div class="sub" style="animation:subseg03b11 37.930s linear both">登録の判断と、計算方法の選択は、セットで考える話です。</div>
+<div class="sub" style="animation:subseg03b12 37.930s linear both">詳細は、国税庁の案内で確認してください。</div>
+</section></main></body></html>
