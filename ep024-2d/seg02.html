@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- seg02 — givemotion composition, 32.91s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg020{ 0%,0.003%{opacity:0} 0.253%,4.522%{opacity:1} 4.722%,100%{opacity:0} }
+@keyframes subseg021{ 0%,4.722%{opacity:0} 4.972%,12.070%{opacity:1} 12.270%,100%{opacity:0} }
+@keyframes subseg022{ 0%,12.270%{opacity:0} 12.520%,20.562%{opacity:1} 20.762%,100%{opacity:0} }
+@keyframes subseg023{ 0%,20.762%{opacity:0} 21.012%,28.582%{opacity:1} 28.782%,100%{opacity:0} }
+@keyframes subseg024{ 0%,28.782%{opacity:0} 29.032%,35.658%{opacity:1} 35.858%,100%{opacity:0} }
+@keyframes subseg025{ 0%,35.858%{opacity:0} 36.108%,49.338%{opacity:1} 49.538%,100%{opacity:0} }
+@keyframes subseg026{ 0%,49.538%{opacity:0} 49.788%,60.660%{opacity:1} 60.860%,100%{opacity:0} }
+@keyframes subseg027{ 0%,60.860%{opacity:0} 61.110%,71.982%{opacity:1} 72.182%,100%{opacity:0} }
+@keyframes subseg028{ 0%,72.182%{opacity:0} 72.432%,81.891%{opacity:1} 82.091%,100%{opacity:0} }
+@keyframes subseg029{ 0%,82.091%{opacity:0} 82.341%,92.738%{opacity:1} 92.938%,100%{opacity:0} }
+@keyframes subseg0210{ 0%,92.938%{opacity:0} 93.188%,99.815%{opacity:1} 100.015%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="32.910">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">配当の旅</div>
+  <div class="segtitle">口座に届く前に、<span class="g">源泉徴収</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div class="flowrow"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 1.554000000000002s both">会社が配当を払う<small>アメリカの会社</small></div><div class="conn" style="animation:fadeup 0.5s ease-out 4.037999999999997s both"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 4.037999999999997s both">米側で源泉徴収<small>口座に届く前に引かれる</small></div><div class="conn" style="animation:fadeup 0.5s ease-out 4.437999999999997s both"></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 4.437999999999997s both">ドルで口座に入る<small>残りが届く</small></div></div><div class="strip paper" style="margin-top:40px;animation:fadeup 0.5s ease-out 11.801000000000002s both"><span class="expr" style="font-size:52px">日本では、配当所得として課税の対象</span></div><div class="card paper" style="margin-top:36px;animation:fadeup 0.5s ease-out 27.016s both"><h3>日本株との違いは、旅の途中の<span class="g">関門</span></h3><p>日本株の配当は、日本の税金だけの話。米国株では、旅の途中でもう1つの関門があります。</p></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>1/6</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg020 32.910s linear both">配当の旅を追います。</div>
+<div class="sub" style="animation:subseg021 32.910s linear both">アメリカの会社が配当を払います。</div>
+<div class="sub" style="animation:subseg022 32.910s linear both">そのお金が、あなたの口座に届く前に、</div>
+<div class="sub" style="animation:subseg023 32.910s linear both">アメリカで税金が源泉徴収されます。</div>
+<div class="sub" style="animation:subseg024 32.910s linear both">残りが、ドルで口座に入ります。</div>
+<div class="sub" style="animation:subseg025 32.910s linear both">そして日本では、その配当は、<span class="g">配当所得</span>として課税の対象です。</div>
+<div class="sub" style="animation:subseg026 32.910s linear both">つまり、同じ配当に、<span class="g">2つ</span>の国の税金が関わります。</div>
+<div class="sub" style="animation:subseg027 32.910s linear both">この構造が、米国株の配当の税金の全部の土台です。</div>
+<div class="sub" style="animation:subseg028 32.910s linear both">日本株の配当は、日本の税金だけの話でした。</div>
+<div class="sub" style="animation:subseg029 32.910s linear both">米国株では、旅の途中で、もう<span class="g">1つ</span>の関門がある。</div>
+<div class="sub" style="animation:subseg0210 32.910s linear both">そのイメージを持ってください。</div>
+</section></main></body></html>
