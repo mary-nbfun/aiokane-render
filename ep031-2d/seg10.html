@@ -83,6 +83,8 @@ ul.rows li.slim small{ font-size:23px; margin-top:2px; }
 .snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
 .snapimg{ overflow:hidden; background:#fff; }
 .snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapimg.cover img{ object-fit:cover; }
+.snapimg.zoom img{ object-fit:cover; }
 .snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
 .mockwin{ padding:0; overflow:hidden; }
 .mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:14px 26px; font-size:27px; font-weight:700;
@@ -122,9 +124,9 @@ ul.rows li.slim small{ font-size:23px; margin-top:2px; }
   <div class="kicker">入金の確認</div>
   <div class="segtitle">お金の管理は、<span class="g">1件目</span>から</div>
   <div class="headrule"></div>
-  <div class="stage"><div class="flowrow"><div class="fchip paper" style="flex:1;font-size:34px;animation:fadeup 0.5s ease-out 2.8530000000000655s both">入金の確認<small>ここまでが、1件の仕事</small></div><div class="conn" style="animation:fadeup 0.5s ease-out 3.1530000000000653s both"></div><div class="fchip paper" style="flex:1;font-size:34px;animation:fadeup 0.5s ease-out 3.3530000000000655s both">記録に印<small>収入の管理が始まる</small></div><div class="conn" style="animation:fadeup 0.5s ease-out 8.891000000000076s both"></div><div class="fchip paper" style="flex:1;font-size:34px;animation:fadeup 0.5s ease-out 8.891000000000076s both">本業と分ける<small>専用の口座か、専用の記録で</small></div></div><div class="card paper" style="margin-top:38px;animation:fadeup 0.5s ease-out 19.29200000000003s both"><h3>税金の入口：<span class="g">20万円</span>の大枠</h3><p>給与所得以外の所得が、年間で20万円を超えると、確定申告が必要になります。これが大枠の目安です。詳しくは、確定申告の回で扱いました。</p></div><div class="strip paper" style="margin-top:30px;animation:fadeup 0.5s ease-out 20.09200000000003s both"><span class="expr" style="font-size:50px">記録の習慣は、1件目から</span></div></div>
+  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="snapframe paper" style="flex:1.4;animation:fadeup 0.5s ease-out 19.29200000000003s both"><div class="bar2"><span>国税庁（公式）</span><span class="dots">●●●</span></div><div class="snapimg cover" style="height:465px"><img src="assets/snap-nta.png" alt="" style="object-position:50% 0%"></div><div class="srcbar">出典：国税庁 タックスアンサー No.1500「雑所得」／2026年12月6日閲覧</div></div><div style="flex:1"><ul class="rows"><li class="paper slim" style="animation:fadeup 0.5s ease-out 2.8530000000000655s both">入金の確認<small>ここまでが、1件の仕事</small></li><li class="paper slim" style="animation:fadeup 0.5s ease-out 3.3530000000000655s both">記録に印<small>収入の管理が始まる</small></li><li class="paper slim" style="animation:fadeup 0.5s ease-out 8.891000000000076s both">本業と分ける<small>専用の口座か、専用の記録で</small></li></ul><div class="card paper" style="margin-top:22px;animation:fadeup 0.5s ease-out 19.29200000000003s both"><h3>税金の入口：<span class="g">20万円</span>の大枠</h3><p>給与所得以外の所得が、年間で20万円を超えると、確定申告が必要になります。これが大枠の目安です。左の公式ページのとおり、副業に係る所得は雑所得にあたります。</p></div></div></div><div class="strip paper" style="margin-top:26px;animation:fadeup 0.5s ease-out 20.09200000000003s both"><span class="expr" style="font-size:50px">記録の習慣は、1件目から</span></div></div>
   <div class="minibb paper"><div class="bbt">まとめボード <span>7/8</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip on" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span></div>
-  <div class="foot">出典：国税庁（副業の所得と確定申告の大枠）</div>
+  
   <img class="wm" src="assets/avatar.webp" alt="">
   <div class="sub" style="animation:subseg100 37.410s linear both">入金の確認までが、<span class="g">1件</span>の仕事です。</div>
 <div class="sub" style="animation:subseg101 37.410s linear both">入金されたら、<span class="g">記録</span>に印を付けます。</div>
