@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- seg08 — givemotion composition, 33.91s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g, .card h3 .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; align-items:center; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:14px 26px; font-size:27px; font-weight:700;
+                display:flex; justify-content:space-between; align-items:center; }
+.mockwin .mbar .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .mbody{ padding:28px 34px 8px; }
+.mockwin .srcbar{ font-size:22px; color:var(--muted); padding:6px 26px 14px; }
+.mockwin .prompt{ font-size:31px; font-weight:700; line-height:1.5; padding:20px 26px; margin-bottom:20px;
+                  background:rgba(31,77,58,.07); border-radius:10px; }
+.mockwin ul.ck{ list-style:none; margin:0; padding:0; }
+.mockwin ul.ck li{ font-size:31px; font-weight:700; padding:11px 6px; border-bottom:2px solid rgba(46,42,38,.12); }
+.mockwin ul.ck li span.tag{ color:var(--gold-deep); font-weight:800; margin-right:14px; }
+.quotebox{ border-left:10px solid var(--gold); background:rgba(194,155,60,.10); padding:22px 28px;
+           font-size:34px; font-weight:700; line-height:1.5; margin-bottom:20px; }
+.quotebox small{ display:block; font-size:23px; font-weight:500; color:var(--muted); margin-top:8px; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg080{ 0%,0.009%{opacity:0} 0.259%,2.719%{opacity:1} 2.919%,100%{opacity:0} }
+@keyframes subseg081{ 0%,2.919%{opacity:0} 3.169%,6.603%{opacity:1} 6.803%,100%{opacity:0} }
+@keyframes subseg082{ 0%,6.803%{opacity:0} 7.053%,19.222%{opacity:1} 19.422%,100%{opacity:0} }
+@keyframes subseg083{ 0%,19.422%{opacity:0} 19.672%,24.076%{opacity:1} 24.276%,100%{opacity:0} }
+@keyframes subseg084{ 0%,24.276%{opacity:0} 24.526%,28.446%{opacity:1} 28.646%,100%{opacity:0} }
+@keyframes subseg085{ 0%,28.646%{opacity:0} 28.896%,33.784%{opacity:1} 33.984%,100%{opacity:0} }
+@keyframes subseg086{ 0%,33.984%{opacity:0} 34.234%,38.638%{opacity:1} 38.838%,100%{opacity:0} }
+@keyframes subseg087{ 0%,38.838%{opacity:0} 39.088%,50.658%{opacity:1} 50.858%,100%{opacity:0} }
+@keyframes subseg088{ 0%,50.858%{opacity:0} 51.108%,61.451%{opacity:1} 61.651%,100%{opacity:0} }
+@keyframes subseg089{ 0%,61.651%{opacity:0} 61.901%,69.219%{opacity:1} 69.419%,100%{opacity:0} }
+@keyframes subseg0810{ 0%,69.419%{opacity:0} 69.669%,78.927%{opacity:1} 79.127%,100%{opacity:0} }
+@keyframes subseg0811{ 0%,79.127%{opacity:0} 79.377%,92.519%{opacity:1} 92.719%,100%{opacity:0} }
+@keyframes subseg0812{ 0%,92.719%{opacity:0} 92.969%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="33.910">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">ステップ6</div>
+  <div class="segtitle">ヒアリング<span class="g">4点</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="mockwin paper" style="flex:1.25;animation:fadeup 0.5s ease-out 6.586000000000013s both"><div class="mbar"><span>ヒアリングの確認事項</span><span class="dots">●●●</span></div><div class="mbody"><ul class="ck"><li style="animation:fadeup 0.5s ease-out 6.586000000000013s both"><span class="tag">✓</span>納品物は何か</li><li style="animation:fadeup 0.5s ease-out 8.231999999999971s both"><span class="tag">✓</span>いつまでに要るか</li><li style="animation:fadeup 0.5s ease-out 9.713999999999999s both"><span class="tag">✓</span>修正は何回まで含むか</li><li style="animation:fadeup 0.5s ease-out 11.524000000000001s both"><span class="tag">✓</span>支払いの時期と方法</li></ul></div><div class="srcbar">架空のモックです（実在のサービス画面・募集文ではありません）</div></div><div style="flex:1"><div class="card paper" style="animation:fadeup 0.5s ease-out 23.54000000000002s both"><h3>確認は、疑うことでは<span class="g">ない</span></h3><p>曖昧なまま始めると、終わりのない修正と、遅れる支払いの困りごとになります。聞き漏らしは、チェックリストで防げます。</p></div></div></div><div class="strip paper" style="margin-top:30px;animation:fadeup 0.5s ease-out 24.04000000000002s both"><span class="expr" style="font-size:50px">仕事の形を、同じ絵にする</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>6/8</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on new" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span><span class="chip" style="animation-delay:0.5s">8</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg080 33.910s linear both">ステップ6。</div>
+<div class="sub" style="animation:subseg081 33.910s linear both"><span class="g">ヒアリング</span>です。</div>
+<div class="sub" style="animation:subseg082 33.910s linear both">相手から反応が来たら、受ける前に、4点を確認します。</div>
+<div class="sub" style="animation:subseg083 33.910s linear both">何を納品物とするか。</div>
+<div class="sub" style="animation:subseg084 33.910s linear both">いつまでに要るか。</div>
+<div class="sub" style="animation:subseg085 33.910s linear both">修正は何回まで含むか。</div>
+<div class="sub" style="animation:subseg086 33.910s linear both">支払いの時期と方法。</div>
+<div class="sub" style="animation:subseg087 33.910s linear both">この4点が曖昧なまま始めると、終わりのない修正と、</div>
+<div class="sub" style="animation:subseg088 33.910s linear both">遅れる支払いの、典型的な困りごとになります。</div>
+<div class="sub" style="animation:subseg089 33.910s linear both">確認は、疑うことではありません。</div>
+<div class="sub" style="animation:subseg0810 33.910s linear both">仕事の形を、双方で同じ絵にすることです。</div>
+<div class="sub" style="animation:subseg0811 33.910s linear both">AIに、確認事項のチェックリストを作らせるのも有効です。</div>
+<div class="sub" style="animation:subseg0812 33.910s linear both">聞き漏らしは、道具で防げます。</div>
+</section></main></body></html>
