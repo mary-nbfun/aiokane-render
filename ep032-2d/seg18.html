@@ -1,0 +1,182 @@
+<!doctype html>
+<!-- seg18 — givemotion composition, 27.48s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f; --sea:#b9cfc0;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g, .card h3 .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; align-items:center; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapimg.cover img{ object-fit:cover; }
+.snapimg.zoom img{ object-fit:cover; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:14px 26px; font-size:27px; font-weight:700;
+                display:flex; justify-content:space-between; align-items:center; }
+.mockwin .mbar .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .mbody{ padding:28px 34px 8px; }
+.mockwin .srcbar{ font-size:22px; color:var(--muted); padding:6px 26px 14px; }
+.mockwin .prompt{ font-size:31px; font-weight:700; line-height:1.5; padding:20px 26px; margin-bottom:20px;
+                  background:rgba(31,77,58,.07); border-radius:10px; }
+.mockwin ul.ck{ list-style:none; margin:0; padding:0; }
+.mockwin ul.ck li{ font-size:31px; font-weight:700; padding:11px 6px; border-bottom:2px solid rgba(46,42,38,.12); }
+.mockwin ul.ck li span.tag{ color:var(--gold-deep); font-weight:800; margin-right:14px; }
+.quotebox{ border-left:10px solid var(--gold); background:rgba(194,155,60,.10); padding:22px 28px;
+           font-size:34px; font-weight:700; line-height:1.5; margin-bottom:20px; }
+.quotebox small{ display:block; font-size:23px; font-weight:500; color:var(--muted); margin-top:8px; }
+
+/* episode diagrams */
+.sea{ position:relative; height:340px; overflow:hidden;
+      background:linear-gradient(rgba(185,207,192,.55),rgba(185,207,192,.55)), url(assets/paper-tex.png);
+      background-size:auto, 512px 512px; }
+.ship{ position:absolute; left:120px; bottom:96px; width:760px; animation:bob 7s ease-in-out infinite alternate; }
+.hull{ position:absolute; left:0; bottom:0; width:760px; height:74px; background:var(--green);
+       clip-path:polygon(0 0, 100% 0, 93% 100%, 7% 100%); box-shadow:0 10px 18px rgba(90,55,20,.25); }
+.conts{ position:absolute; left:70px; bottom:74px; display:flex; gap:8px; }
+.conts i{ display:block; width:104px; height:44px; border-radius:4px; box-shadow:inset 0 0 0 2px rgba(46,42,38,.18); }
+.bridge{ position:absolute; right:52px; bottom:74px; width:86px; height:118px; background:var(--card);
+         border-radius:6px 6px 0 0; box-shadow:inset 0 0 0 2px rgba(46,42,38,.20); }
+.bridge::before{ content:""; position:absolute; left:14px; right:14px; top:16px; height:20px;
+                 background:rgba(31,77,58,.35); border-radius:3px; }
+.course{ position:absolute; left:60px; right:60px; bottom:34px; border-top:7px dashed var(--gold-deep); opacity:.85; }
+.course2{ position:absolute; left:60px; right:60px; bottom:34px; border-top:7px dashed rgba(163,61,47,.55);
+          transform:rotate(-3.2deg); transform-origin:left center; }
+.seacap{ position:absolute; left:36px; top:26px; font-size:30px; font-weight:800; color:var(--green); }
+.barset{ position:relative; padding:10px 6px 2px; }
+.barrow{ display:flex; align-items:center; gap:22px; margin-bottom:26px; }
+.barrow .blab{ flex:0 0 300px; font-size:32px; font-weight:800; text-align:right; }
+.barrow .btrack{ position:relative; flex:1; height:52px; background:rgba(46,42,38,.08); border-radius:8px; }
+.barrow .bfill{ position:absolute; left:0; top:0; bottom:0; border-radius:8px; background:var(--green-mid);
+                transform-origin:left center; animation:growbar 1.1s ease-out both; }
+.barrow .bfill.over{ background:var(--warn); }
+.barrow .bfill.gold{ background:var(--gold); }
+.capline{ position:absolute; top:-14px; bottom:-8px; border-left:5px dashed var(--warn); }
+.capline span{ position:absolute; top:-38px; left:-30px; font-size:25px; font-weight:800; color:var(--warn); white-space:nowrap; }
+.cal{ display:grid; grid-template-columns:repeat(6, 1fr); gap:14px; }
+.cal .mo{ padding:20px 0 16px; text-align:center; font-size:34px; font-weight:800; }
+.cal .mo small{ display:block; font-size:22px; font-weight:700; color:var(--muted); margin-top:4px; }
+.cal .mo.q{ outline:4px solid var(--gold); outline-offset:-4px; }
+.cal .mo.year{ background:var(--green); color:#f8f2e2; }
+.cal .mo.year small{ color:var(--gold-pale); }
+.chartbox{ position:relative; height:330px; }
+.chartbox .axis{ position:absolute; left:30px; right:30px; bottom:26px; border-top:3px solid rgba(46,42,38,.35); }
+.seg-line{ position:absolute; height:9px; border-radius:5px; background:var(--green); transform-origin:left center;
+           box-shadow:2px 3px 4px rgba(90,55,20,.25); }
+.seg-line.dash{ background:repeating-linear-gradient(90deg, var(--gold-deep) 0 26px, transparent 26px 40px); box-shadow:none; }
+.seg-line.fall{ background:var(--warn); }
+.chartlab{ position:absolute; font-size:27px; font-weight:800; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+@keyframes bob{ from{ transform:translateY(0); } to{ transform:translateY(-9px); } }
+@keyframes growbar{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+
+@keyframes subseg180{ 0%,0.000%{opacity:0} 0.250%,14.767%{opacity:1} 14.967%,100%{opacity:0} }
+@keyframes subseg181{ 0%,14.967%{opacity:0} 15.217%,25.546%{opacity:1} 25.746%,100%{opacity:0} }
+@keyframes subseg182{ 0%,25.746%{opacity:0} 25.996%,37.522%{opacity:1} 37.722%,100%{opacity:0} }
+@keyframes subseg183{ 0%,37.722%{opacity:0} 37.972%,49.498%{opacity:1} 49.698%,100%{opacity:0} }
+@keyframes subseg184{ 0%,49.698%{opacity:0} 49.948%,59.078%{opacity:1} 59.278%,100%{opacity:0} }
+@keyframes subseg185{ 0%,59.278%{opacity:0} 59.528%,69.258%{opacity:1} 69.458%,100%{opacity:0} }
+@keyframes subseg186{ 0%,69.458%{opacity:0} 69.708%,80.637%{opacity:1} 80.837%,100%{opacity:0} }
+@keyframes subseg187{ 0%,80.837%{opacity:0} 81.087%,88.421%{opacity:1} 88.621%,100%{opacity:0} }
+@keyframes subseg188{ 0%,88.621%{opacity:0} 88.871%,91.416%{opacity:1} 91.616%,100%{opacity:0} }
+@keyframes subseg189{ 0%,91.616%{opacity:0} 91.866%,99.800%{opacity:1} 100.000%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="27.480">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">次回と予告</div>
+  <div class="segtitle">記録は、待つ人のところに<span class="g">届く</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div style="display:flex;gap:36px"><div class="card paper" style="flex:1;padding:30px 36px;animation:fadeup 0.5s ease-out -0.0009999999999763531s both"><div style="font-size:27px;font-weight:700;color:var(--muted)">次回の機関編</div><div style="font-size:44px;font-weight:800;line-height:1.35;margin-top:8px">バフェットの手紙を、物語で読む</div></div><div class="card paper" style="flex:1;padding:30px 36px;animation:fadeup 0.5s ease-out 7.074999999999932s both"><div style="font-size:27px;font-weight:700;color:var(--muted)">記録を読む人への予告</div><div style="font-size:44px;font-weight:800;line-height:1.35;margin-top:8px">次の13F提出期限は、2月の半ば</div><p style="font-size:27px;margin-top:8px">第4四半期の保有が、一斉に公開されます</p></div></div><div class="card paper" style="margin-top:30px;text-align:center;padding:26px 40px;animation:fadeup 0.5s ease-out 7.774999999999932s both"><div style="font-size:38px;font-weight:800">仕分け表を持って、記録を一緒に読む回も考えています</div></div><div class="strip paper" style="margin-top:28px;animation:fadeup 0.5s ease-out 24.352999999999952s both"><span class="expr" style="font-size:50px">公開情報は、待つ人のところに届く。境でした</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>8/8</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip on" style="animation-delay:0.5s">7</span><span class="chip on" style="animation-delay:0.5s">8</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg180 27.480s linear both">次回の機関編は、バフェットの手紙を物語で読みます。</div>
+<div class="sub" style="animation:subseg181 27.480s linear both">そして、記録を読む人への予告を<span class="g">1つ</span>。</div>
+<div class="sub" style="animation:subseg182 27.480s linear both">次の13Fの提出期限は、2月の半ばです。</div>
+<div class="sub" style="animation:subseg183 27.480s linear both">第4四半期の保有が、一斉に公開されます。</div>
+<div class="sub" style="animation:subseg184 27.480s linear both">その時、今日の<span class="g">仕分け</span>表を持って、</div>
+<div class="sub" style="animation:subseg185 27.480s linear both">記録を一緒に読む回も考えています。</div>
+<div class="sub" style="animation:subseg186 27.480s linear both">公開情報は、待つ人のところに届きます。</div>
+<div class="sub" style="animation:subseg187 27.480s linear both">マネーの行方は、ここまで。</div>
+<div class="sub" style="animation:subseg188 27.480s linear both">境でした。</div>
+<div class="sub" style="animation:subseg189 27.480s linear both">また次回、お会いしましょう。</div>
+</section></main></body></html>
