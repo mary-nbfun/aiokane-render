@@ -1,0 +1,186 @@
+<!doctype html>
+<!-- seg08 — givemotion composition, 34.06s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f; --sea:#b9cfc0;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g, .card h3 .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; align-items:center; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapimg.cover img{ object-fit:cover; }
+.snapimg.zoom img{ object-fit:cover; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:14px 26px; font-size:27px; font-weight:700;
+                display:flex; justify-content:space-between; align-items:center; }
+.mockwin .mbar .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .mbody{ padding:28px 34px 8px; }
+.mockwin .srcbar{ font-size:22px; color:var(--muted); padding:6px 26px 14px; }
+.mockwin .prompt{ font-size:31px; font-weight:700; line-height:1.5; padding:20px 26px; margin-bottom:20px;
+                  background:rgba(31,77,58,.07); border-radius:10px; }
+.mockwin ul.ck{ list-style:none; margin:0; padding:0; }
+.mockwin ul.ck li{ font-size:31px; font-weight:700; padding:11px 6px; border-bottom:2px solid rgba(46,42,38,.12); }
+.mockwin ul.ck li span.tag{ color:var(--gold-deep); font-weight:800; margin-right:14px; }
+.quotebox{ border-left:10px solid var(--gold); background:rgba(194,155,60,.10); padding:22px 28px;
+           font-size:34px; font-weight:700; line-height:1.5; margin-bottom:20px; }
+.quotebox small{ display:block; font-size:23px; font-weight:500; color:var(--muted); margin-top:8px; }
+
+/* episode diagrams: See's shop papercraft scene (seg04c), dot-thinning
+   (seg03c), year ruler (seg05c), timeline (seg08b) */
+.shop{ position:relative; height:520px; overflow:hidden;
+      background:linear-gradient(rgba(185,207,192,.35),rgba(185,207,192,.35)), url(assets/paper-tex.png);
+      background-size:auto, 512px 512px; }
+.shop .ground{ position:absolute; left:0; right:0; bottom:0; height:64px; background:rgba(31,77,58,.20); }
+.shop .store{ position:absolute; left:110px; bottom:64px; width:620px; height:330px;
+      background:linear-gradient(rgba(248,242,226,.85),rgba(248,242,226,.85)), url(assets/paper-tex.png);
+      box-shadow:inset 0 0 0 3px rgba(46,42,38,.25), 8px 12px 24px rgba(90,55,20,.25); }
+.shop .awning{ position:absolute; left:88px; bottom:394px; width:664px; height:56px;
+      background:repeating-linear-gradient(90deg, var(--green) 0 46px, #f8f2e2 46px 92px);
+      box-shadow:0 6px 12px rgba(90,55,20,.25); border-radius:6px 6px 0 0; }
+.shop .sign{ position:absolute; left:110px; bottom:452px; width:620px; text-align:center;
+      font-size:31px; font-weight:800; color:var(--green); letter-spacing:.14em; }
+.shop .win{ position:absolute; left:140px; bottom:110px; width:340px; height:210px;
+      background:rgba(185,207,192,.5); box-shadow:inset 0 0 0 3px rgba(46,42,38,.25); }
+.shop .door{ position:absolute; left:520px; bottom:64px; width:150px; height:256px;
+      background:rgba(31,77,58,.28); box-shadow:inset 0 0 0 3px rgba(46,42,38,.25); }
+.shop .jar{ position:absolute; width:52px; height:66px; border-radius:10px 10px 14px 14px;
+      box-shadow:inset 0 0 0 3px rgba(46,42,38,.22); }
+.shop .jar::before{ content:""; position:absolute; left:8px; right:8px; top:-10px; height:12px;
+      background:var(--gold); border-radius:4px; }
+.shop .shelf{ position:absolute; left:152px; width:316px; height:8px; background:rgba(46,42,38,.35); }
+.shopcap{ position:absolute; left:36px; top:24px; font-size:29px; font-weight:800; color:var(--green); }
+.dotsrow{ display:flex; align-items:center; gap:20px; padding:16px 6px; }
+.dot{ width:30px; height:30px; border-radius:50%; background:var(--green); flex:none;
+      box-shadow:2px 3px 4px rgba(90,55,20,.25); }
+.dot.faded{ background:rgba(31,77,58,.18); box-shadow:none; }
+.dot.gold{ background:var(--gold); }
+.ruler{ position:relative; height:120px; margin-top:8px; }
+.ruler .bar{ position:absolute; left:0; right:0; top:52px; height:10px; border-radius:5px;
+      background:linear-gradient(90deg, var(--warn), var(--gold) 55%, var(--green)); }
+.ruler .tick{ position:absolute; top:34px; font-size:26px; font-weight:800; color:var(--muted); }
+.ruler .pin{ position:absolute; top:6px; font-size:29px; font-weight:800; color:var(--green); }
+.tl{ display:flex; align-items:flex-start; gap:0; margin-top:26px; }
+.tl .node{ flex:1; text-align:center; position:relative; padding-top:44px; }
+.tl .node::before{ content:""; position:absolute; left:50%; top:12px; width:22px; height:22px; margin-left:-11px;
+      border-radius:50%; background:var(--green); box-shadow:2px 3px 4px rgba(90,55,20,.3); }
+.tl .node.gold::before{ background:var(--gold); }
+.tl .node .yr{ font-size:38px; font-weight:800; color:var(--green); }
+.tl .node .tx{ font-size:25px; font-weight:700; color:var(--ink); margin-top:6px; line-height:1.4; }
+.tl .rail{ position:absolute; left:60px; right:60px; top:22px; height:5px; background:rgba(46,42,38,.3); }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg080{ 0%,0.009%{opacity:0} 0.259%,3.479%{opacity:1} 3.679%,100%{opacity:0} }
+@keyframes subseg081{ 0%,3.679%{opacity:0} 3.929%,7.607%{opacity:1} 7.807%,100%{opacity:0} }
+@keyframes subseg082{ 0%,7.807%{opacity:0} 8.057%,19.536%{opacity:1} 19.736%,100%{opacity:0} }
+@keyframes subseg083{ 0%,19.736%{opacity:0} 19.986%,26.579%{opacity:1} 26.779%,100%{opacity:0} }
+@keyframes subseg084{ 0%,26.779%{opacity:0} 27.029%,35.132%{opacity:1} 35.332%,100%{opacity:0} }
+@keyframes subseg085{ 0%,35.332%{opacity:0} 35.582%,49.354%{opacity:1} 49.554%,100%{opacity:0} }
+@keyframes subseg086{ 0%,49.554%{opacity:0} 49.804%,58.071%{opacity:1} 58.271%,100%{opacity:0} }
+@keyframes subseg087{ 0%,58.271%{opacity:0} 58.521%,68.623%{opacity:1} 68.823%,100%{opacity:0} }
+@keyframes subseg088{ 0%,68.823%{opacity:0} 69.073%,80.881%{opacity:1} 81.081%,100%{opacity:0} }
+@keyframes subseg089{ 0%,81.081%{opacity:0} 81.331%,85.596%{opacity:1} 85.796%,100%{opacity:0} }
+@keyframes subseg0810{ 0%,85.796%{opacity:0} 86.046%,95.689%{opacity:1} 95.889%,100%{opacity:0} }
+@keyframes subseg0811{ 0%,95.889%{opacity:0} 96.139%,99.818%{opacity:1} 100.018%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="34.060">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">最後の場面 2024年の手紙</div>
+  <div class="segtitle">書き手は最後まで、<span class="g">説明する人</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="snapframe paper" style="flex:1.15;animation:fadeup 0.5s ease-out 0.0s both"><div class="bar2"><span>Berkshire Hathaway（公式）</span><span class="dots">●●●</span></div><div class="snapimg cover" style="height:500px"><img src="assets/snap-2024p3.png" alt="" style="object-position:50% 30%"></div><div class="srcbar">出典：Berkshire Hathaway 公式「2024年 株主への手紙」p.3／2026年12月6日閲覧</div></div><div style="flex:1"><ul class="rows"><li class="paper" style="animation:fadeup 0.5s ease-out 0.3s both">会長として書く、最後の年次報告書の手紙<small>その前の年、2023年11月に相棒マンガーが亡くなっています</small></li><li class="paper slim" style="animation:fadeup 0.5s ease-out 7.12199999999998s both">マンガーを「唯一無二の相棒」と記す<small>助言者であり、揺るがない友だった、と（左の原典ページ）</small></li><li class="paper slim" style="animation:fadeup 0.5s ease-out 23.44100000000003s both">60年の物語の最後に置かれたのは、感謝<small>自分の手柄ではなく、相棒への感謝でした</small></li></ul></div></div><div class="strip paper" style="margin-top:24px;animation:fadeup 0.5s ease-out 23.74100000000003s both"><span class="expr" style="font-size:50px">書き手は最後まで、説明する人だった</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>6/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on gold" style="animation-delay:0.5s">5</span><span class="chip on" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg080 34.060s linear both">最後の場面です。</div>
+<div class="sub" style="animation:subseg081 34.060s linear both"><span class="g">2024年</span>の手紙。</div>
+<div class="sub" style="animation:subseg082 34.060s linear both">会長として書く、最後の年次報告書の手紙になりました。</div>
+<div class="sub" style="animation:subseg083 34.060s linear both">その前の年、<span class="g">2023年</span>11月には、</div>
+<div class="sub" style="animation:subseg084 34.060s linear both">相棒のマンガーが亡くなっています。</div>
+<div class="sub" style="animation:subseg085 34.060s linear both"><span class="g">2024年</span>の手紙の冒頭は、そのマンガーへの追悼から始まります。</div>
+<div class="sub" style="animation:subseg086 34.060s linear both">バークシャーを築いたのは自分ではなく、</div>
+<div class="sub" style="animation:subseg087 34.060s linear both">設計者はマンガーだった、という趣旨の言葉です。</div>
+<div class="sub" style="animation:subseg088 34.060s linear both"><span class="g">60年</span>の物語の最後に置かれたのが、自分の手柄ではなく、</div>
+<div class="sub" style="animation:subseg089 34.060s linear both">相棒への感謝でした。</div>
+<div class="sub" style="animation:subseg0810 34.060s linear both">手紙の書き手は、最後まで、説明する人であり、</div>
+<div class="sub" style="animation:subseg0811 34.060s linear both">感謝する人でした。</div>
+</section></main></body></html>
