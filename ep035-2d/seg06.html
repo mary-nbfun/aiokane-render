@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- seg06 — givemotion composition, 36.28s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f; --sea:#b9cfc0;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g, .card h3 .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; align-items:center; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapimg.cover img{ object-fit:cover; }
+.snapimg.zoom img{ object-fit:cover; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:14px 26px; font-size:27px; font-weight:700;
+                display:flex; justify-content:space-between; align-items:center; }
+.mockwin .mbar .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .mbody{ padding:28px 34px 8px; }
+.mockwin .srcbar{ font-size:22px; color:var(--muted); padding:6px 26px 14px; }
+.mockwin .prompt{ font-size:31px; font-weight:700; line-height:1.5; padding:20px 26px; margin-bottom:20px;
+                  background:rgba(31,77,58,.07); border-radius:10px; }
+.mockwin ul.ck{ list-style:none; margin:0; padding:0; }
+.mockwin ul.ck li{ font-size:31px; font-weight:700; padding:11px 6px; border-bottom:2px solid rgba(46,42,38,.12); }
+.mockwin ul.ck li span.tag{ color:var(--gold-deep); font-weight:800; margin-right:14px; }
+.quotebox{ border-left:10px solid var(--gold); background:rgba(194,155,60,.10); padding:22px 28px;
+           font-size:34px; font-weight:700; line-height:1.5; margin-bottom:20px; }
+.quotebox small{ display:block; font-size:23px; font-weight:500; color:var(--muted); margin-top:8px; }
+
+/* episode diagrams: See's shop papercraft scene (seg04c), dot-thinning
+   (seg03c), year ruler (seg05c), timeline (seg08b) */
+.shop{ position:relative; height:520px; overflow:hidden;
+      background:linear-gradient(rgba(185,207,192,.35),rgba(185,207,192,.35)), url(assets/paper-tex.png);
+      background-size:auto, 512px 512px; }
+.shop .ground{ position:absolute; left:0; right:0; bottom:0; height:64px; background:rgba(31,77,58,.20); }
+.shop .store{ position:absolute; left:110px; bottom:64px; width:620px; height:330px;
+      background:linear-gradient(rgba(248,242,226,.85),rgba(248,242,226,.85)), url(assets/paper-tex.png);
+      box-shadow:inset 0 0 0 3px rgba(46,42,38,.25), 8px 12px 24px rgba(90,55,20,.25); }
+.shop .awning{ position:absolute; left:88px; bottom:394px; width:664px; height:56px;
+      background:repeating-linear-gradient(90deg, var(--green) 0 46px, #f8f2e2 46px 92px);
+      box-shadow:0 6px 12px rgba(90,55,20,.25); border-radius:6px 6px 0 0; }
+.shop .sign{ position:absolute; left:110px; bottom:452px; width:620px; text-align:center;
+      font-size:31px; font-weight:800; color:var(--green); letter-spacing:.14em; }
+.shop .win{ position:absolute; left:140px; bottom:110px; width:340px; height:210px;
+      background:rgba(185,207,192,.5); box-shadow:inset 0 0 0 3px rgba(46,42,38,.25); }
+.shop .door{ position:absolute; left:520px; bottom:64px; width:150px; height:256px;
+      background:rgba(31,77,58,.28); box-shadow:inset 0 0 0 3px rgba(46,42,38,.25); }
+.shop .jar{ position:absolute; width:52px; height:66px; border-radius:10px 10px 14px 14px;
+      box-shadow:inset 0 0 0 3px rgba(46,42,38,.22); }
+.shop .jar::before{ content:""; position:absolute; left:8px; right:8px; top:-10px; height:12px;
+      background:var(--gold); border-radius:4px; }
+.shop .shelf{ position:absolute; left:152px; width:316px; height:8px; background:rgba(46,42,38,.35); }
+.shopcap{ position:absolute; left:36px; top:24px; font-size:29px; font-weight:800; color:var(--green); }
+.dotsrow{ display:flex; align-items:center; gap:20px; padding:16px 6px; }
+.dot{ width:30px; height:30px; border-radius:50%; background:var(--green); flex:none;
+      box-shadow:2px 3px 4px rgba(90,55,20,.25); }
+.dot.faded{ background:rgba(31,77,58,.18); box-shadow:none; }
+.dot.gold{ background:var(--gold); }
+.ruler{ position:relative; height:120px; margin-top:8px; }
+.ruler .bar{ position:absolute; left:0; right:0; top:52px; height:10px; border-radius:5px;
+      background:linear-gradient(90deg, var(--warn), var(--gold) 55%, var(--green)); }
+.ruler .tick{ position:absolute; top:34px; font-size:26px; font-weight:800; color:var(--muted); }
+.ruler .pin{ position:absolute; top:6px; font-size:29px; font-weight:800; color:var(--green); }
+.tl{ display:flex; align-items:flex-start; gap:0; margin-top:26px; }
+.tl .node{ flex:1; text-align:center; position:relative; padding-top:44px; }
+.tl .node::before{ content:""; position:absolute; left:50%; top:12px; width:22px; height:22px; margin-left:-11px;
+      border-radius:50%; background:var(--green); box-shadow:2px 3px 4px rgba(90,55,20,.3); }
+.tl .node.gold::before{ background:var(--gold); }
+.tl .node .yr{ font-size:38px; font-weight:800; color:var(--green); }
+.tl .node .tx{ font-size:25px; font-weight:700; color:var(--ink); margin-top:6px; line-height:1.4; }
+.tl .rail{ position:absolute; left:60px; right:60px; top:22px; height:5px; background:rgba(46,42,38,.3); }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg060{ 0%,0.000%{opacity:0} 0.250%,2.821%{opacity:1} 3.021%,100%{opacity:0} }
+@keyframes subseg061{ 0%,3.021%{opacity:0} 3.271%,6.718%{opacity:1} 6.918%,100%{opacity:0} }
+@keyframes subseg062{ 0%,6.918%{opacity:0} 7.168%,17.543%{opacity:1} 17.743%,100%{opacity:0} }
+@keyframes subseg063{ 0%,17.743%{opacity:0} 17.993%,22.738%{opacity:1} 22.938%,100%{opacity:0} }
+@keyframes subseg064{ 0%,22.938%{opacity:0} 23.188%,27.066%{opacity:1} 27.266%,100%{opacity:0} }
+@keyframes subseg065{ 0%,27.266%{opacity:0} 27.516%,31.829%{opacity:1} 32.029%,100%{opacity:0} }
+@keyframes subseg066{ 0%,32.029%{opacity:0} 32.279%,41.355%{opacity:1} 41.555%,100%{opacity:0} }
+@keyframes subseg067{ 0%,41.555%{opacity:0} 41.805%,46.550%{opacity:1} 46.750%,100%{opacity:0} }
+@keyframes subseg068{ 0%,46.750%{opacity:0} 47.000%,51.313%{opacity:1} 51.513%,100%{opacity:0} }
+@keyframes subseg069{ 0%,51.513%{opacity:0} 51.763%,59.796%{opacity:1} 59.996%,100%{opacity:0} }
+@keyframes subseg0610{ 0%,59.996%{opacity:0} 60.246%,65.599%{opacity:1} 65.799%,100%{opacity:0} }
+@keyframes subseg0611{ 0%,65.799%{opacity:0} 66.049%,74.257%{opacity:1} 74.457%,100%{opacity:0} }
+@keyframes subseg0612{ 0%,74.457%{opacity:0} 74.707%,83.783%{opacity:1} 83.983%,100%{opacity:0} }
+@keyframes subseg0613{ 0%,83.983%{opacity:0} 84.233%,91.142%{opacity:1} 91.342%,100%{opacity:0} }
+@keyframes subseg0614{ 0%,91.342%{opacity:0} 91.592%,99.803%{opacity:1} 100.003%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="36.280">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">場面の3つ目</div>
+  <div class="segtitle">調査の下調べと、<span class="g">使える範囲</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div style="display:flex;gap:36px;align-items:flex-start"><div class="snapframe paper" style="flex:1.4;animation:fadeup 0.5s ease-out 0.0s both"><div class="bar2"><span>OpenAI ヘルプセンター（公式）</span><span class="dots">●●●</span></div><div class="snapimg contain" style="height:245px"><img src="assets/snap-help-plus-dr.png" alt="" style="object-position:50% 0%"></div><div class="srcbar">出典：OpenAI ヘルプセンター「What is ChatGPT Plus?」Expanded features 部（アーカイブ原典）／2026年12月6日閲覧</div></div><div class="card paper" style="flex:1;padding:26px 34px;animation:fadeup 0.5s ease-out 0.4s both"><h3 style="font-size:42px">下調べの出発点作りが、速くなる</h3><p style="font-size:29px">市場の様子をつかむ。制度の入口を確認する。有料版では、調べ物をまとめる仕組みの使える範囲が広がる</p></div></div><div class="quotebox paper" style="margin-top:26px;padding:24px 32px;animation:fadeup 0.5s ease-out 15.076000000000022s both">下調べは、出発点。AIのまとめた内容を、そのまま納品物や判断の根拠にはできない<small>数字や制度は、公式の一次情報で確かめる</small></div><div class="strip paper" style="margin-top:22px;animation:fadeup 0.5s ease-out 33.13900000000001s both"><span class="expr" style="font-size:50px">有料版は速度を上げる。確認の手間をなくすものではない</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>3/5</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg060 36.280s linear both">場面の<span class="g">3つ</span>目。</div>
+<div class="sub" style="animation:subseg061 36.280s linear both">調査の下調べです。</div>
+<div class="sub" style="animation:subseg062 36.280s linear both">有料版では、時間をかけて調べ物をまとめる仕組みの、</div>
+<div class="sub" style="animation:subseg063 36.280s linear both">使える範囲が広がります。</div>
+<div class="sub" style="animation:subseg064 36.280s linear both">市場の様子をつかむ。</div>
+<div class="sub" style="animation:subseg065 36.280s linear both">制度の入口を確認する。</div>
+<div class="sub" style="animation:subseg066 36.280s linear both">そういう下調べの出発点作りが、速くなります。</div>
+<div class="sub" style="animation:subseg067 36.280s linear both">ただし、注意が要ります。</div>
+<div class="sub" style="animation:subseg068 36.280s linear both">下調べは、出発点です。</div>
+<div class="sub" style="animation:subseg069 36.280s linear both">AIのまとめた内容を、そのまま納品物や、</div>
+<div class="sub" style="animation:subseg0610 36.280s linear both">判断の根拠にはできません。</div>
+<div class="sub" style="animation:subseg0611 36.280s linear both">数字や制度は、公式の一次情報で確かめる。</div>
+<div class="sub" style="animation:subseg0612 36.280s linear both">このチャンネルの公開情報の読み方と同じです。</div>
+<div class="sub" style="animation:subseg0613 36.280s linear both">有料版は、下調べの速度を上げます。</div>
+<div class="sub" style="animation:subseg0614 36.280s linear both">確認の手間を、なくすものではありません。</div>
+</section></main></body></html>
