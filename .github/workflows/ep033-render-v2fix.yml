@@ -1,0 +1,64 @@
+name: ep033-render-v2fix
+
+# EP033 v2 fix (2026-12-07): re-render ONLY seg07b (new press-release
+# material + corrected narration) and seg08 (corrected, longer narration)
+# at high quality after the script side's factual corrections. All other
+# segments reuse the v1 high renders (identical durations and content).
+# Note: seg01 renders only its post-title part (duration - 6.2 s); the frozen
+# 3D channel title comes from the paper line and is prepended at assembly.
+# Same line as render.yml (givemotion@0.1.6, native 1080p render); the EP033
+# compositions carry their own assets incl. @font-face BIZ UDPGothic ttf under
+# ep033-2d/assets/fonts, so no system font install is needed for them (noto is
+# installed anyway as the fallback in the font stack). Artifacts retained 7
+# days; matrix parallelism capped at 4 by design (repo convention).
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: givemotion render quality
+        type: choice
+        options: [high, standard, draft, max]
+        default: high
+
+jobs:
+  render:
+    name: render ${{ matrix.seg }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seg: [seg07b, seg08]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Allow Chrome sandbox on Ubuntu 24.04 (AppArmor userns restriction)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Install ffmpeg and Japanese fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+
+      - name: Install givemotion Chrome
+        run: npx -y givemotion@0.1.6 install
+
+      - name: Render segment ${{ matrix.seg }} (native 1920x1080)
+        run: |
+          mkdir -p out
+          npx -y givemotion@0.1.6 render ep033-2d/${{ matrix.seg }}.html \
+            -o out/${{ matrix.seg }}.mp4 \
+            --quality ${{ inputs.quality || 'high' }} --json
+
+      - name: Upload segment
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep033-seg-${{ matrix.seg }}
+          path: out/${{ matrix.seg }}.mp4
+          retention-days: 7
