@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- seg06c — givemotion composition, 44.23s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     No SFX this episode (sfx_slot '-' on every segment). No episode numbers in
+     any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f; --sea:#b9cfc0;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g, .card h3 .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; align-items:center; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapimg.cover img{ object-fit:cover; }
+.snapimg.zoom img{ object-fit:cover; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.mockwin{ padding:0; overflow:hidden; }
+.mockwin .mbar{ background:var(--green); color:#f8f2e2; padding:14px 26px; font-size:27px; font-weight:700;
+                display:flex; justify-content:space-between; align-items:center; }
+.mockwin .mbar .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.mockwin .mbody{ padding:28px 34px 8px; }
+.mockwin .srcbar{ font-size:22px; color:var(--muted); padding:6px 26px 14px; }
+.mockwin .prompt{ font-size:31px; font-weight:700; line-height:1.5; padding:20px 26px; margin-bottom:20px;
+                  background:rgba(31,77,58,.07); border-radius:10px; }
+.mockwin ul.ck{ list-style:none; margin:0; padding:0; }
+.mockwin ul.ck li{ font-size:31px; font-weight:700; padding:11px 6px; border-bottom:2px solid rgba(46,42,38,.12); }
+.mockwin ul.ck li span.tag{ color:var(--gold-deep); font-weight:800; margin-right:14px; }
+.quotebox{ border-left:10px solid var(--gold); background:rgba(194,155,60,.10); padding:22px 28px;
+           font-size:34px; font-weight:700; line-height:1.5; margin-bottom:20px; }
+.quotebox small{ display:block; font-size:23px; font-weight:500; color:var(--muted); margin-top:8px; }
+
+/* episode diagrams: this episode reuses the shared card/chip vocabulary only */
+.shop{ position:relative; height:520px; overflow:hidden;
+      background:linear-gradient(rgba(185,207,192,.35),rgba(185,207,192,.35)), url(assets/paper-tex.png);
+      background-size:auto, 512px 512px; }
+.shop .ground{ position:absolute; left:0; right:0; bottom:0; height:64px; background:rgba(31,77,58,.20); }
+.shop .store{ position:absolute; left:110px; bottom:64px; width:620px; height:330px;
+      background:linear-gradient(rgba(248,242,226,.85),rgba(248,242,226,.85)), url(assets/paper-tex.png);
+      box-shadow:inset 0 0 0 3px rgba(46,42,38,.25), 8px 12px 24px rgba(90,55,20,.25); }
+.shop .awning{ position:absolute; left:88px; bottom:394px; width:664px; height:56px;
+      background:repeating-linear-gradient(90deg, var(--green) 0 46px, #f8f2e2 46px 92px);
+      box-shadow:0 6px 12px rgba(90,55,20,.25); border-radius:6px 6px 0 0; }
+.shop .sign{ position:absolute; left:110px; bottom:452px; width:620px; text-align:center;
+      font-size:31px; font-weight:800; color:var(--green); letter-spacing:.14em; }
+.shop .win{ position:absolute; left:140px; bottom:110px; width:340px; height:210px;
+      background:rgba(185,207,192,.5); box-shadow:inset 0 0 0 3px rgba(46,42,38,.25); }
+.shop .door{ position:absolute; left:520px; bottom:64px; width:150px; height:256px;
+      background:rgba(31,77,58,.28); box-shadow:inset 0 0 0 3px rgba(46,42,38,.25); }
+.shop .jar{ position:absolute; width:52px; height:66px; border-radius:10px 10px 14px 14px;
+      box-shadow:inset 0 0 0 3px rgba(46,42,38,.22); }
+.shop .jar::before{ content:""; position:absolute; left:8px; right:8px; top:-10px; height:12px;
+      background:var(--gold); border-radius:4px; }
+.shop .shelf{ position:absolute; left:152px; width:316px; height:8px; background:rgba(46,42,38,.35); }
+.shopcap{ position:absolute; left:36px; top:24px; font-size:29px; font-weight:800; color:var(--green); }
+.dotsrow{ display:flex; align-items:center; gap:20px; padding:16px 6px; }
+.dot{ width:30px; height:30px; border-radius:50%; background:var(--green); flex:none;
+      box-shadow:2px 3px 4px rgba(90,55,20,.25); }
+.dot.faded{ background:rgba(31,77,58,.18); box-shadow:none; }
+.dot.gold{ background:var(--gold); }
+.ruler{ position:relative; height:120px; margin-top:8px; }
+.ruler .bar{ position:absolute; left:0; right:0; top:52px; height:10px; border-radius:5px;
+      background:linear-gradient(90deg, var(--warn), var(--gold) 55%, var(--green)); }
+.ruler .tick{ position:absolute; top:34px; font-size:26px; font-weight:800; color:var(--muted); }
+.ruler .pin{ position:absolute; top:6px; font-size:29px; font-weight:800; color:var(--green); }
+.tl{ display:flex; align-items:flex-start; gap:0; margin-top:26px; }
+.tl .node{ flex:1; text-align:center; position:relative; padding-top:44px; }
+.tl .node::before{ content:""; position:absolute; left:50%; top:12px; width:22px; height:22px; margin-left:-11px;
+      border-radius:50%; background:var(--green); box-shadow:2px 3px 4px rgba(90,55,20,.3); }
+.tl .node.gold::before{ background:var(--gold); }
+.tl .node .yr{ font-size:38px; font-weight:800; color:var(--green); }
+.tl .node .tx{ font-size:25px; font-weight:700; color:var(--ink); margin-top:6px; line-height:1.4; }
+.tl .rail{ position:absolute; left:60px; right:60px; top:22px; height:5px; background:rgba(46,42,38,.3); }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg06c0{ 0%,0.000%{opacity:0} 0.250%,7.272%{opacity:1} 7.472%,100%{opacity:0} }
+@keyframes subseg06c1{ 0%,7.472%{opacity:0} 7.722%,11.209%{opacity:1} 11.409%,100%{opacity:0} }
+@keyframes subseg06c2{ 0%,11.409%{opacity:0} 11.659%,16.721%{opacity:1} 16.921%,100%{opacity:0} }
+@keyframes subseg06c3{ 0%,16.921%{opacity:0} 17.171%,22.233%{opacity:1} 22.433%,100%{opacity:0} }
+@keyframes subseg06c4{ 0%,22.433%{opacity:0} 22.683%,29.318%{opacity:1} 29.518%,100%{opacity:0} }
+@keyframes subseg06c5{ 0%,29.518%{opacity:0} 29.768%,34.828%{opacity:1} 35.028%,100%{opacity:0} }
+@keyframes subseg06c6{ 0%,35.028%{opacity:0} 35.278%,44.670%{opacity:1} 44.870%,100%{opacity:0} }
+@keyframes subseg06c7{ 0%,44.870%{opacity:0} 45.120%,50.969%{opacity:1} 51.169%,100%{opacity:0} }
+@keyframes subseg06c8{ 0%,51.169%{opacity:0} 51.419%,57.268%{opacity:1} 57.468%,100%{opacity:0} }
+@keyframes subseg06c9{ 0%,57.468%{opacity:0} 57.718%,63.173%{opacity:1} 63.373%,100%{opacity:0} }
+@keyframes subseg06c10{ 0%,63.373%{opacity:0} 63.623%,70.652%{opacity:1} 70.852%,100%{opacity:0} }
+@keyframes subseg06c11{ 0%,70.852%{opacity:0} 71.102%,79.705%{opacity:1} 79.905%,100%{opacity:0} }
+@keyframes subseg06c12{ 0%,79.905%{opacity:0} 80.155%,83.641%{opacity:1} 83.841%,100%{opacity:0} }
+@keyframes subseg06c13{ 0%,83.841%{opacity:0} 84.091%,92.696%{opacity:1} 92.896%,100%{opacity:0} }
+@keyframes subseg06c14{ 0%,92.896%{opacity:0} 93.146%,99.782%{opacity:1} 99.982%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="44.230">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">ルールの紙</div>
+  <div class="segtitle"><span class="g">3行</span>を、買った日に書く</div>
+  <div class="headrule"></div>
+  <div class="stage"><ul class="rows"><li class="paper slim" style="animation:fadeup 0.5s ease-out 0.44700000000007095s both"><span style="color:var(--gold-deep);font-weight:800">1行目</span>　この資産を持つ理由</li><li class="paper slim" style="animation:fadeup 0.5s ease-out 0.897000000000071s both"><span style="color:var(--gold-deep);font-weight:800">2行目</span>　見直しを考える条件（仕組みの変化／生活の事情の変化）</li><li class="paper slim" style="animation:fadeup 0.5s ease-out 1.347000000000071s both"><span style="color:var(--gold-deep);font-weight:800">3行目</span>　価格だけでは判断しない、という自分の約束</li></ul><div class="card paper" style="margin-top:6px;padding:22px 32px;animation:fadeup 0.5s ease-out 15.893000000000052s both"><p style="font-size:30px">この3行を、買った日に書く。急落の日は、この紙を開く日です</p></div><div class="strip paper" style="margin-top:22px;animation:fadeup 0.5s ease-out 37.083000000000084s both"><span class="expr" style="font-size:48px">紙1枚が、判断と反応の間に、仕切りを作る</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>4/5</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg06c0 44.230s linear both">自分のルールの紙の、書き方を置きます。</div>
+<div class="sub" style="animation:subseg06c1 44.230s linear both">書くのは、3行です。</div>
+<div class="sub" style="animation:subseg06c2 44.230s linear both">1行目、この資産を持つ理由。</div>
+<div class="sub" style="animation:subseg06c3 44.230s linear both">2行目、見直しを考える条件。</div>
+<div class="sub" style="animation:subseg06c4 44.230s linear both">例えば、その仕組み自体が変わった時、</div>
+<div class="sub" style="animation:subseg06c5 44.230s linear both">生活の側の事情が変わった時。</div>
+<div class="sub" style="animation:subseg06c6 44.230s linear both">3行目、価格だけでは判断しない、という自分の約束。</div>
+<div class="sub" style="animation:subseg06c7 44.230s linear both">この3行を、買った日に書きます。</div>
+<div class="sub" style="animation:subseg06c8 44.230s linear both">急落の日は、この紙を開く日です。</div>
+<div class="sub" style="animation:subseg06c9 44.230s linear both">紙の内容と、今の状態を比べる。</div>
+<div class="sub" style="animation:subseg06c10 44.230s linear both">変わっていないなら、作業は終わりです。</div>
+<div class="sub" style="animation:subseg06c11 44.230s linear both">変わっているなら、それは急落とは別の話として、</div>
+<div class="sub" style="animation:subseg06c12 44.230s linear both">落ち着いて考えます。</div>
+<div class="sub" style="animation:subseg06c13 44.230s linear both">紙1枚が、判断と反応の間に、仕切りを作ります。</div>
+<div class="sub" style="animation:subseg06c14 44.230s linear both">仕切りは、平常の日にしか作れません。</div>
+</section></main></body></html>
