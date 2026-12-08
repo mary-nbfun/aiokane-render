@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- seg09 — givemotion composition, 35.03s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     SFX: per master-table sfx_cues, mixed in the audio chain (see REPORT).
+     No episode numbers in any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f; --sea:#b9cfc0;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g, .card h3 .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+table.pt.compact th, table.pt.compact td{ padding:8px 22px; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; align-items:center; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapimg.cover img{ object-fit:cover; }
+.snapimg.zoom img{ object-fit:cover; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.quotebox{ border-left:10px solid var(--gold); background:rgba(194,155,60,.10); padding:22px 28px;
+           font-size:34px; font-weight:700; line-height:1.5; margin-bottom:20px; }
+.quotebox small{ display:block; font-size:23px; font-weight:500; color:var(--muted); margin-top:8px; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg090{ 0%,0.000%{opacity:0} 0.250%,7.025%{opacity:1} 7.225%,100%{opacity:0} }
+@keyframes subseg091{ 0%,7.225%{opacity:0} 7.475%,20.253%{opacity:1} 20.453%,100%{opacity:0} }
+@keyframes subseg092{ 0%,20.453%{opacity:0} 20.703%,28.293%{opacity:1} 28.493%,100%{opacity:0} }
+@keyframes subseg093{ 0%,28.493%{opacity:0} 28.743%,38.701%{opacity:1} 38.901%,100%{opacity:0} }
+@keyframes subseg094{ 0%,38.901%{opacity:0} 39.151%,48.204%{opacity:1} 48.404%,100%{opacity:0} }
+@keyframes subseg095{ 0%,48.404%{opacity:0} 48.654%,53.180%{opacity:1} 53.380%,100%{opacity:0} }
+@keyframes subseg096{ 0%,53.380%{opacity:0} 53.630%,58.610%{opacity:1} 58.810%,100%{opacity:0} }
+@keyframes subseg097{ 0%,58.810%{opacity:0} 59.060%,65.398%{opacity:1} 65.598%,100%{opacity:0} }
+@keyframes subseg098{ 0%,65.598%{opacity:0} 65.848%,72.638%{opacity:1} 72.838%,100%{opacity:0} }
+@keyframes subseg099{ 0%,72.838%{opacity:0} 73.088%,82.140%{opacity:1} 82.340%,100%{opacity:0} }
+@keyframes subseg0910{ 0%,82.340%{opacity:0} 82.590%,88.475%{opacity:1} 88.675%,100%{opacity:0} }
+@keyframes subseg0911{ 0%,88.675%{opacity:0} 88.925%,99.786%{opacity:1} 99.986%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="35.030">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">公開データの出番</div>
+  <div class="segtitle">親契約は、4件とも<span class="g">0ドル</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div class="snapframe paper" style=";animation:fadeup 0.5s ease-out 0.4s both"><div class="bar2"><span>USAspending（公式データベース）</span><span class="dots">●●●</span></div><div style="padding:10px 26px 4px"><table class="pt compact"><tr><th>契約番号</th><th>会社</th><th style="text-align:right">金額</th><th>開始日</th></tr><tr><td>HC105023D0002</td><td>GOOGLE PUBLIC SECTOR LLC</td><td class="n">$0</td><td>2022-12-08</td></tr><tr><td>HC105023D0003</td><td>MICROSOFT CORPORATION</td><td class="n">$0</td><td>2022-12-08</td></tr><tr><td>HC105023D0004</td><td>ORACLE AMERICA, INC</td><td class="n">$0</td><td>2022-12-08</td></tr><tr><td>HC105023D0005</td><td>AMAZON WEB SERVICES, INC.</td><td class="n">$0</td><td>2022-12-08</td></tr></table></div><div class="srcbar">出典：USAspending.gov 契約レコード（API取得の原典レコード）／2026年12月時点</div><div class="srcbar">親契約レコード4件（JWCC）／金額・番号・日付は原典レコードのまま</div></div><div style="display:flex;gap:36px;margin-top:22px;align-items:stretch"><div class="card paper" style="flex:1;padding:20px 32px;animation:fadeup 0.5s ease-out 18.69900000000007s both"><div style="font-size:26px;font-weight:800;color:var(--green)">0ドルは、間違いではない</div><p style="font-size:28px;margin-top:4px">親契約は器だからです。お金は、親契約には流れません</p></div><div class="card paper" style="flex:1;padding:20px 32px;animation:fadeup 0.5s ease-out 22.979000000000042s both"><p style="font-size:28px">仕事が発注されるたびにタスクオーダーが生まれ、そこに初めて金額がつきます</p></div></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>6/7</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip on" style="animation-delay:0.5s">4</span><span class="chip on" style="animation-delay:0.5s">5</span><span class="chip on new" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg090 35.030s linear both">ここから、公開データの出番です。</div>
+<div class="sub" style="animation:subseg091 35.030s linear both">アメリカ政府の支出を公開するサイト、USAspendingで、</div>
+<div class="sub" style="animation:subseg092 35.030s linear both">この<span class="g">4つ</span>の親契約を引いてみます。</div>
+<div class="sub" style="animation:subseg093 35.030s linear both">契約番号も、会社名も、開始の日付も出てきます。</div>
+<div class="sub" style="animation:subseg094 35.030s linear both">ところが、金額の欄は、<span class="g">4つ</span>とも<span class="g">0ドル</span>です。</div>
+<div class="sub" style="animation:subseg095 35.030s linear both">間違いではありません。</div>
+<div class="sub" style="animation:subseg096 35.030s linear both">親契約は、器だからです。</div>
+<div class="sub" style="animation:subseg097 35.030s linear both">お金は、親契約には流れません。</div>
+<div class="sub" style="animation:subseg098 35.030s linear both">具体的な仕事が発注されるたびに、</div>
+<div class="sub" style="animation:subseg099 35.030s linear both"><span class="g">タスクオーダー</span>という子どもの注文が生まれ、</div>
+<div class="sub" style="animation:subseg0910 35.030s linear both">そこに初めて金額がつきます。</div>
+<div class="sub" style="animation:subseg0911 35.030s linear both"><span class="g">0ドル</span>という数字が、設計そのものを物語っています。</div>
+</section></main></body></html>
