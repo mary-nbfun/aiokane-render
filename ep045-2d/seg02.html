@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- seg02 — givemotion composition, 32.57s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     SFX: per master-table sfx_cues, mixed in the audio chain (see REPORT).
+     No episode numbers in any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f; --sea:#b9cfc0;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g, .card h3 .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+table.pt.compact th, table.pt.compact td{ padding:8px 22px; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; align-items:center; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapimg.cover img{ object-fit:cover; }
+.snapimg.zoom img{ object-fit:cover; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.quotebox{ border-left:10px solid var(--gold); background:rgba(194,155,60,.10); padding:22px 28px;
+           font-size:34px; font-weight:700; line-height:1.5; margin-bottom:20px; }
+.quotebox small{ display:block; font-size:23px; font-weight:500; color:var(--muted); margin-top:8px; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg020{ 0%,0.000%{opacity:0} 0.250%,12.299%{opacity:1} 12.499%,100%{opacity:0} }
+@keyframes subseg021{ 0%,12.499%{opacity:0} 12.749%,21.802%{opacity:1} 22.002%,100%{opacity:0} }
+@keyframes subseg022{ 0%,22.002%{opacity:0} 22.252%,30.801%{opacity:1} 31.001%,100%{opacity:0} }
+@keyframes subseg023{ 0%,31.001%{opacity:0} 31.251%,42.803%{opacity:1} 43.003%,100%{opacity:0} }
+@keyframes subseg024{ 0%,43.003%{opacity:0} 43.253%,48.304%{opacity:1} 48.504%,100%{opacity:0} }
+@keyframes subseg025{ 0%,48.504%{opacity:0} 48.754%,59.306%{opacity:1} 59.506%,100%{opacity:0} }
+@keyframes subseg026{ 0%,59.506%{opacity:0} 59.756%,66.806%{opacity:1} 67.006%,100%{opacity:0} }
+@keyframes subseg027{ 0%,67.006%{opacity:0} 67.256%,73.307%{opacity:1} 73.507%,100%{opacity:0} }
+@keyframes subseg028{ 0%,73.507%{opacity:0} 73.757%,82.308%{opacity:1} 82.508%,100%{opacity:0} }
+@keyframes subseg029{ 0%,82.508%{opacity:0} 82.758%,92.812%{opacity:1} 93.012%,100%{opacity:0} }
+@keyframes subseg0210{ 0%,93.012%{opacity:0} 93.262%,99.812%{opacity:1} 100.012%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="32.570">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">続かない理由</div>
+  <div class="segtitle">時間は、いつも<span class="g">予定に負ける</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><ul class="rows" style="width:820px;display:inline-block;vertical-align:top"><li class="paper" style="animation:fadeup 0.5s ease-out 4.070999999999998s both">今日は残業</li><li class="paper" style="animation:fadeup 0.5s ease-out 4.520999999999998s both">明日は会食</li><li class="paper" style="animation:fadeup 0.5s ease-out 4.970999999999998s both">今週は繁忙期</li></ul><div class="card paper" style="display:inline-block;vertical-align:top;width:820px;margin-left:52px;animation:fadeup 0.5s ease-out 14.006s both"><h3>探す時間 ＝ <span class="g">余ったら使う時間</span></h3><p>余る日は、思ったより来ません。来ても、疲れて何もできない日です</p></div><div class="strip paper" style="margin-top:26px;animation:fadeup 0.5s ease-out 30.293999999999997s both"><span class="expr" style="font-size:52px">これが、<span class="g">探す方式の限界</span>です</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>0/7</span></div><span class="chip" style="animation-delay:0.5s">1</span><span class="chip" style="animation-delay:0.5s">2</span><span class="chip" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span><span class="chip" style="animation-delay:0.5s">7</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg020 32.570s linear both">副業が続かない理由を聞くと、答えの多くは時間です。</div>
+<div class="sub" style="animation:subseg021 32.570s linear both">今日は残業、明日は会食、今週は繁忙期。</div>
+<div class="sub" style="animation:subseg022 32.570s linear both">隙間時間を探して、見つかったらやる。</div>
+<div class="sub" style="animation:subseg023 32.570s linear both">このやり方だと、時間はいつも予定に負け続けます。</div>
+<div class="sub" style="animation:subseg024 32.570s linear both">探して見つかる時間は、</div>
+<div class="sub" style="animation:subseg025 32.570s linear both">定義からして「余ったら使う時間」だからです。</div>
+<div class="sub" style="animation:subseg026 32.570s linear both">余る日は、思ったより来ません。</div>
+<div class="sub" style="animation:subseg027 32.570s linear both">しかも、たまに余った日は、</div>
+<div class="sub" style="animation:subseg028 32.570s linear both">疲れて何もできない日だったりします。</div>
+<div class="sub" style="animation:subseg029 32.570s linear both">つまり隙間時間は、量も質も当てにできない。</div>
+<div class="sub" style="animation:subseg0210 32.570s linear both">これが、探す方式の限界です。</div>
+</section></main></body></html>
