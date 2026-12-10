@@ -27,7 +27,51 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        seg: [seg01, seg02, seg03, seg04, seg05, seg06, seg06b, seg07, seg08, seg08b, seg09, seg10, seg10b, seg11, seg12, seg12b, seg13, seg13b, seg14, seg15, seg15b, seg16, seg17, seg18, seg18b, seg19, seg19b, seg20, seg21, seg22, seg22b, seg23, seg23b, seg24, seg24b, seg25, seg26, seg26b, seg27, seg27b, seg28, seg28b, seg29]
+        seg: [
+          seg01,
+          seg02,
+          seg03,
+          seg04,
+          seg05,
+          seg06,
+          seg06b,
+          seg07,
+          seg08,
+          seg08b,
+          seg09,
+          seg10,
+          seg10b,
+          seg11,
+          seg12,
+          seg12b,
+          seg13,
+          seg13b,
+          seg14,
+          seg15,
+          seg15b,
+          seg16,
+          seg17,
+          seg18,
+          seg18b,
+          seg19,
+          seg19b,
+          seg20,
+          seg21,
+          seg22,
+          seg22b,
+          seg23,
+          seg23b,
+          seg24,
+          seg24b,
+          seg25,
+          seg26,
+          seg26b,
+          seg27,
+          seg27b,
+          seg28,
+          seg28b,
+          seg29,
+          ]
     steps:
       - uses: actions/checkout@v4
 
