@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- seg07b — givemotion composition, 27.72s local. Master table: 08_timestamps.json.
+     Background/paper texture are 3D-scene renders (same-source rule). Timings: sentence
+     windows + anchors (preview: package SRT estimates; final: ASR-measured).
+     SFX: per master-table sfx_cues, mixed in the audio chain (see REPORT).
+     No episode numbers in any viewer-visible text (numbering rule). -->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head><meta charset="utf-8"><style>
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Regular.ttf) format("truetype"); font-weight:400; }
+@font-face{ font-family:"BIZ UDPGothic"; src:url(assets/fonts/BIZUDPGothic-Bold.ttf) format("truetype"); font-weight:700 900; }
+:root{
+  --bg:#efe6d0; --card:#f8f2e2; --ink:#2e2a26; --muted:#6b6156;
+  --green:#1f4d3a; --green-mid:#2e6b4f; --gold:#c29b3c; --gold-pale:#e7cc7e; --gold-deep:#9a7a2a;
+  --track:#e2d5b8; --warn:#a63d2f; --sea:#b9cfc0;
+  --sans:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  --serif:"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0; overflow:hidden; }
+.scene{ position:relative; width:1920px; height:1080px; }
+.bgimg{ position:absolute; inset:-30px; z-index:0; background:url(assets/ground-top.png) center/cover no-repeat;
+        filter:blur(6px) contrast(.93) brightness(1.0) saturate(1.02); }
+.veil{ position:absolute; inset:0; z-index:1; background:rgba(239,230,208,.10); }
+.paper{ background:linear-gradient(rgba(248,242,226,.62),rgba(248,242,226,.62)), url(assets/paper-tex.png);
+        background-size:auto, 512px 512px; border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;
+        box-shadow:4px 5px 0 -1px #e6dbc0, 8px 10px 0 -2px #d9cbab, 7px 18px 30px rgba(90,55,20,.26),
+        inset 0 0 0 2px rgba(46,42,38,.20); }
+.kicker{ position:absolute; left:110px; top:64px; font-size:29px; font-weight:700; letter-spacing:.3em; color:var(--gold-deep); z-index:5; }
+.segtitle{ position:absolute; left:110px; top:106px; font-family:var(--serif); font-size:64px; font-weight:700; z-index:5; }
+.segtitle .g{ color:var(--gold-deep); }
+.headrule{ position:absolute; left:110px; top:216px; width:1700px; height:3px; background:var(--ink); opacity:.75; z-index:5;
+           transform-origin:left center; animation:growx .6s ease-out .3s both; }
+.stage{ position:absolute; left:110px; top:250px; width:1700px; height:600px; z-index:4; }
+.sub{ position:absolute; left:50%; bottom:40px; transform:translateX(calc(-50% + 110px)); z-index:40;
+      font-size:48px; font-weight:700; line-height:1.25; text-align:center; color:#fbf6ea;
+      background:rgba(84,66,48,.55); padding:13px 30px 15px; border-radius:12px; max-width:1440px;
+      text-shadow:0 1px 3px rgba(43,36,28,.45); opacity:0; white-space:nowrap; }
+.sub .g{ color:#e9c979; }
+.minibb{ position:absolute; right:56px; top:52px; width:308px; z-index:30; padding:14px 16px 10px; }
+.minibb .bbt{ font-size:21px; font-weight:700; color:var(--green); letter-spacing:.12em; margin-bottom:8px; }
+.minibb .bbt span{ color:var(--gold-deep); }
+.minibb .chip{ display:inline-block; font-size:19px; font-weight:700; padding:3px 9px; margin:0 5px 6px 0;
+               border:2px solid rgba(31,77,58,.35); color:rgba(46,42,38,.38); border-radius:4px; }
+.minibb .chip.on{ background:var(--green); border-color:var(--green); color:#f8f2e2; }
+.minibb .chip.on.gold{ background:var(--gold-deep); border-color:var(--gold-deep); }
+.minibb .chip.new{ animation:chippop .5s ease-out both; }
+.wm{ position:absolute; left:48px; bottom:44px; width:120px; height:120px; border-radius:50%;
+     object-fit:cover; z-index:35; border:4px solid rgba(248,242,226,.92);
+     box-shadow:0 8px 20px rgba(90,55,20,.30); }
+.card{ padding:34px 40px; }
+.card h3{ margin:0 0 10px; font-size:44px; font-weight:800; }
+.card p{ margin:0; font-size:31px; line-height:1.55; color:var(--ink); }
+.card p .g, .big .g, .card h3 .g{ color:var(--gold-deep); font-weight:800; }
+.big{ font-size:120px; font-weight:800; font-variant-numeric:tabular-nums; }
+table.pt{ border-collapse:collapse; width:100%; font-size:34px; }
+table.pt th, table.pt td{ padding:20px 26px; text-align:left; border-bottom:3px solid rgba(46,42,38,.16); white-space:nowrap; }
+table.pt th{ color:var(--green); font-weight:800; }
+table.pt td.n{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+table.pt.compact th, table.pt.compact td{ padding:8px 22px; }
+ul.rows{ list-style:none; margin:0; padding:0; }
+ul.rows li{ font-size:38px; font-weight:700; padding:20px 28px; margin-bottom:16px; }
+ul.rows li small{ display:block; font-size:27px; font-weight:500; color:var(--muted); margin-top:4px; }
+ul.rows li.slim{ font-size:32px; padding:13px 24px; margin-bottom:10px; }
+ul.rows li.slim small{ font-size:23px; margin-top:2px; }
+.strip{ position:relative; padding:30px 40px; display:flex; align-items:center; }
+.strip .expr{ font-size:62px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.strip .expr .x{ color:var(--muted); font-size:46px; margin:0 12px; }
+.strip .eqtag{ margin-left:auto; }
+.eqtag{ font-size:56px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.flowrow{ display:flex; align-items:center; gap:24px; }
+.fchip{ padding:22px 32px; font-size:38px; font-weight:800; text-align:center; }
+.fchip small{ display:block; font-size:24px; font-weight:500; color:var(--muted); margin-top:4px; }
+.conn{ flex:0 0 84px; height:6px; background:linear-gradient(180deg,#dcbc6a,#c9a24a); position:relative;
+       border-radius:3px; filter:drop-shadow(2px 3px 3px rgba(90,55,20,.35)); }
+.conn::after{ content:""; position:absolute; right:-2px; top:-9px; border-left:20px solid var(--gold);
+              border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.minus{ font-size:44px; font-weight:800; color:var(--gold-deep); flex:none; }
+.warnmark{ color:var(--warn); font-weight:800; }
+.foot{ position:absolute; left:110px; bottom:170px; font-size:28px; color:var(--muted); z-index:5; }
+
+.snapframe{ padding:0; overflow:hidden; }
+.snapframe .bar2{ background:var(--green); color:#f8f2e2; padding:12px 24px; font-size:25px; font-weight:700;
+                  display:flex; justify-content:space-between; align-items:center; }
+.snapframe .bar2 .dots{ color:var(--gold-pale); letter-spacing:.3em; }
+.snapimg{ overflow:hidden; background:#fff; }
+.snapimg img{ width:100%; height:100%; object-fit:contain; display:block; }
+.snapimg.cover img{ object-fit:cover; }
+.snapimg.zoom img{ object-fit:cover; }
+.snapframe .srcbar{ font-size:22px; color:var(--muted); padding:8px 26px 12px; }
+.quotebox{ border-left:10px solid var(--gold); background:rgba(194,155,60,.10); padding:22px 28px;
+           font-size:34px; font-weight:700; line-height:1.5; margin-bottom:20px; }
+.quotebox small{ display:block; font-size:23px; font-weight:500; color:var(--muted); margin-top:8px; }
+.dashgold{ border:3px dashed var(--gold-deep) !important; }
+@keyframes fadeup{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes growx{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes popin{ from{ opacity:0; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes chippop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+
+@keyframes subseg07b0{ 0%,0.000%{opacity:0} 0.250%,10.381%{opacity:1} 10.581%,100%{opacity:0} }
+@keyframes subseg07b1{ 0%,10.581%{opacity:0} 10.831%,28.024%{opacity:1} 28.224%,100%{opacity:0} }
+@keyframes subseg07b2{ 0%,28.224%{opacity:0} 28.474%,33.905%{opacity:1} 34.105%,100%{opacity:0} }
+@keyframes subseg07b3{ 0%,34.105%{opacity:0} 34.355%,45.668%{opacity:1} 45.868%,100%{opacity:0} }
+@keyframes subseg07b4{ 0%,45.868%{opacity:0} 46.118%,52.138%{opacity:1} 52.338%,100%{opacity:0} }
+@keyframes subseg07b5{ 0%,52.338%{opacity:0} 52.588%,65.666%{opacity:1} 65.866%,100%{opacity:0} }
+@keyframes subseg07b6{ 0%,65.866%{opacity:0} 66.116%,76.254%{opacity:1} 76.454%,100%{opacity:0} }
+@keyframes subseg07b7{ 0%,76.454%{opacity:0} 76.704%,90.957%{opacity:1} 91.157%,100%{opacity:0} }
+@keyframes subseg07b8{ 0%,91.157%{opacity:0} 91.407%,99.778%{opacity:1} 99.978%,100%{opacity:0} }
+</style></head>
+<body><main data-sequence>
+<section class="scene" data-duration="27.720">
+  <div class="bgimg"></div><div class="veil"></div>
+  <div class="kicker">受け渡しの形式</div>
+  <div class="segtitle">ファイル名に<span class="g">日付と版</span></div>
+  <div class="headrule"></div>
+  <div class="stage"><div class="flowrow"><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 2.9330000000000496s both">文章<small>テキストのファイル</small></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 3.2330000000000494s both">画像<small>決めたサイズの画像ファイル</small></div><div class="fchip paper" style="flex:1;animation:fadeup 0.5s ease-out 3.5330000000000497s both">集計<small>表のファイル</small></div></div><div class="quotebox" style="margin-top:28px;animation:fadeup 0.5s ease-out 14.508000000000038s both">ファイル名の例：2026年1月_版2<small>日付と版の番号を、名前の中に入れる</small></div><div class="strip paper" style="margin-top:24px;animation:fadeup 0.5s ease-out 21.19300000000004s both"><span class="expr" style="font-size:50px">分業の摩擦は、<span class="g">小さい場所</span>で起きる</span></div></div>
+  <div class="minibb paper"><div class="bbt">まとめボード <span>3/6</span></div><span class="chip on" style="animation-delay:0.5s">1</span><span class="chip on" style="animation-delay:0.5s">2</span><span class="chip on" style="animation-delay:0.5s">3</span><span class="chip" style="animation-delay:0.5s">4</span><span class="chip" style="animation-delay:0.5s">5</span><span class="chip" style="animation-delay:0.5s">6</span></div>
+  
+  <img class="wm" src="assets/avatar.webp" alt="">
+  <div class="sub" style="animation:subseg07b0 27.720s linear both">受け渡しの形式も、具体的に決めます。</div>
+<div class="sub" style="animation:subseg07b1 27.720s linear both">文章はテキストのファイル、画像は決めたサイズの画像ファイル、</div>
+<div class="sub" style="animation:subseg07b2 27.720s linear both">集計は表のファイル。</div>
+<div class="sub" style="animation:subseg07b3 27.720s linear both">形式が決まっていると、次の工程の担当が、</div>
+<div class="sub" style="animation:subseg07b4 27.720s linear both">迷わず作業に入れます。</div>
+<div class="sub" style="animation:subseg07b5 27.720s linear both">ファイルの名前には、日付と版の番号を入れます。</div>
+<div class="sub" style="animation:subseg07b6 27.720s linear both"><span class="g">2026年</span>1月、版2、のようにです。</div>
+<div class="sub" style="animation:subseg07b7 27.720s linear both">名前の規則は小さいことですが、分業の摩擦の多くは、</div>
+<div class="sub" style="animation:subseg07b8 27.720s linear both">こういう小さい場所で起きます。</div>
+</section></main></body></html>
