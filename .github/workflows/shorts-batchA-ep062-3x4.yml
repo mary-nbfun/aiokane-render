@@ -19,25 +19,26 @@ on:
         default: high
 
 jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          CLIP: ${{ inputs.clip }}
+          GROUPS: '{"S1": [{"clip": "S1", "name": "EP062-S1-seg03"}, {"clip": "S1", "name": "EP062-S1-seg03b"}, {"clip": "S1", "name": "EP062-S1-seg03c"}], "S2": [{"clip": "S2", "name": "EP062-S2-seg11"}, {"clip": "S2", "name": "EP062-S2-seg11b"}, {"clip": "S2", "name": "EP062-S2-seg12"}], "S3": [{"clip": "S3", "name": "EP062-S3-seg15c"}, {"clip": "S3", "name": "EP062-S3-seg16"}, {"clip": "S3", "name": "EP062-S3-seg16b"}], "all": [{"clip": "S1", "name": "EP062-S1-seg03"}, {"clip": "S1", "name": "EP062-S1-seg03b"}, {"clip": "S1", "name": "EP062-S1-seg03c"}, {"clip": "S2", "name": "EP062-S2-seg11"}, {"clip": "S2", "name": "EP062-S2-seg11b"}, {"clip": "S2", "name": "EP062-S2-seg12"}, {"clip": "S3", "name": "EP062-S3-seg15c"}, {"clip": "S3", "name": "EP062-S3-seg16"}, {"clip": "S3", "name": "EP062-S3-seg16b"}]}'
+        run: |
+          echo "matrix=$(echo "$GROUPS" | jq -c --arg c "$CLIP" '{include: .[$c]}')" >> "$GITHUB_OUTPUT"
   render:
     name: render ${{ matrix.name }}
-    if: ${{ inputs.clip == 'all' || matrix.clip == inputs.clip }}
+    needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix:
-        include:
-          - { clip: S1, name: EP062-S1-seg03 }
-          - { clip: S1, name: EP062-S1-seg03b }
-          - { clip: S1, name: EP062-S1-seg03c }
-          - { clip: S2, name: EP062-S2-seg11 }
-          - { clip: S2, name: EP062-S2-seg11b }
-          - { clip: S2, name: EP062-S2-seg12 }
-          - { clip: S3, name: EP062-S3-seg15c }
-          - { clip: S3, name: EP062-S3-seg16 }
-          - { clip: S3, name: EP062-S3-seg16b }
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
