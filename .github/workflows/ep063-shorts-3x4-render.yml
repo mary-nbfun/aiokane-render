@@ -1,0 +1,70 @@
+name: ep063-shorts-3x4-render
+
+# EP063 Shorts 3:4 (1080x1440) native re-render, one matrix job per segment.
+# Same line as ep0XX-render.yml (givemotion@0.1.6, fonts-noto-cjk fallback,
+# compositions carry @font-face BIZ UDPGothic under assets/fonts).
+# Artifacts retained 7 days; matrix parallelism capped at 4 (repo convention);
+# episodes are dispatched serially, one episode at a time.
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: givemotion render quality
+        type: choice
+        options: [high, standard, draft, max]
+        default: high
+
+jobs:
+  render:
+    name: render ${{ matrix.seg }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seg:
+          - EP063-S1-seg04
+          - EP063-S1-seg05
+          - EP063-S1-seg05b
+          - EP063-S2-seg10
+          - EP063-S2-seg10b
+          - EP063-S3-seg19
+          - EP063-S3-seg19b
+          - EP063-S3-seg20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Allow Chrome sandbox on Ubuntu 24.04 (AppArmor userns restriction)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Install ffmpeg and Japanese fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+
+      - name: Install givemotion Chrome
+        run: npx -y givemotion@0.1.6 install
+
+      - name: Render segment ${{ matrix.seg }} (native 1080x1440)
+        run: |
+          mkdir -p out
+          npx -y givemotion@0.1.6 render ep063-shorts-3x4/${{ matrix.seg }}.html \
+            -o out/${{ matrix.seg }}-raw.mp4 \
+            --quality ${{ inputs.quality || 'high' }} --json
+          sha256sum out/${{ matrix.seg }}-raw.mp4 > out/${{ matrix.seg }}-raw.sha256
+          cat out/${{ matrix.seg }}-raw.sha256
+
+      - name: Upload segment
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep063-shorts-${{ matrix.seg }}
+          path: |
+            out/${{ matrix.seg }}-raw.mp4
+            out/${{ matrix.seg }}-raw.sha256
+          retention-days: 7
