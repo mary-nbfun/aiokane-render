@@ -29,6 +29,7 @@ jobs:
       matrix:
         seg: [
           seg06e,
+          seg08d,
         ]
     steps:
       - uses: actions/checkout@v4
