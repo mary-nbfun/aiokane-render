@@ -28,7 +28,7 @@ jobs:
       max-parallel: 4
       matrix:
         seg: [
-          seg01b,
+          seg07b,
         ]
     steps:
       - uses: actions/checkout@v4
