@@ -1,0 +1,71 @@
+name: shorts-batchE-ep082-3x4
+
+# EP082 Shorts 3:4 (1080x1440) native re-render, one matrix job per segment.
+# givemotion@0.1.6, fonts-noto-cjk installed, compositions carry BIZ UDPGothic
+# @font-face under assets/fonts. Artifacts retained 7 days, max-parallel 4.
+# Channel switch: sa 2026-12-14, Shorts rendering moved GCP -> GitHub Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      clip:
+        description: which clip to render
+        type: choice
+        options: [all, S1, S2, S3]
+        default: all
+      quality:
+        description: givemotion render quality
+        type: choice
+        options: [draft, standard, high, max]
+        default: high
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          CLIP: ${{ inputs.clip }}
+          GROUPS: '{"S1": [{"clip": "S1", "name": "EP082-S1-seg03"}, {"clip": "S1", "name": "EP082-S1-seg03b"}, {"clip": "S1", "name": "EP082-S1-seg03c"}, {"clip": "S1", "name": "EP082-S1-seg03d"}], "S2": [{"clip": "S2", "name": "EP082-S2-seg06"}, {"clip": "S2", "name": "EP082-S2-seg06b"}, {"clip": "S2", "name": "EP082-S2-seg06c"}, {"clip": "S2", "name": "EP082-S2-seg06d"}], "S3": [{"clip": "S3", "name": "EP082-S3-seg11"}, {"clip": "S3", "name": "EP082-S3-seg11b"}, {"clip": "S3", "name": "EP082-S3-seg11c"}, {"clip": "S3", "name": "EP082-S3-seg11d"}], "all": [{"clip": "S1", "name": "EP082-S1-seg03"}, {"clip": "S1", "name": "EP082-S1-seg03b"}, {"clip": "S1", "name": "EP082-S1-seg03c"}, {"clip": "S1", "name": "EP082-S1-seg03d"}, {"clip": "S2", "name": "EP082-S2-seg06"}, {"clip": "S2", "name": "EP082-S2-seg06b"}, {"clip": "S2", "name": "EP082-S2-seg06c"}, {"clip": "S2", "name": "EP082-S2-seg06d"}, {"clip": "S3", "name": "EP082-S3-seg11"}, {"clip": "S3", "name": "EP082-S3-seg11b"}, {"clip": "S3", "name": "EP082-S3-seg11c"}, {"clip": "S3", "name": "EP082-S3-seg11d"}]}'
+        run: |
+          echo "matrix=$(echo "$GROUPS" | jq -c --arg c "$CLIP" '{include: .[$c]}')" >> "$GITHUB_OUTPUT"
+  render:
+    name: render ${{ matrix.name }}
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Allow Chrome sandbox on Ubuntu 24.04 (AppArmor userns restriction)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install ffmpeg and Japanese fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - name: Install givemotion Chrome
+        run: npx -y givemotion@0.1.6 install
+      - name: Render ${{ matrix.name }} (1080x1440)
+        run: |
+          mkdir -p out
+          npx -y givemotion@0.1.6 render shorts-batchE/ep082/${{ matrix.name }}.html \
+            -o out/${{ matrix.name }}-raw.mp4 \
+            --quality ${{ inputs.quality || 'high' }} --json
+          sha256sum out/${{ matrix.name }}-raw.mp4 > out/${{ matrix.name }}-raw.sha256
+          cat out/${{ matrix.name }}-raw.sha256
+      - name: Upload segment
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-batchE-ep082-${{ matrix.name }}
+          path: |
+            out/${{ matrix.name }}-raw.mp4
+            out/${{ matrix.name }}-raw.sha256
+          retention-days: 7
