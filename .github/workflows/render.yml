@@ -1,0 +1,56 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project directory containing segment HTML files
+        type: string
+        required: true
+        default: examples/demo
+      segments:
+        description: 'JSON array of segment names, e.g. ["seg01","seg02"]'
+        type: string
+        required: true
+        default: '["seg01"]'
+      quality:
+        description: Render quality
+        type: choice
+        options: [draft, standard, high, max]
+        default: draft
+
+jobs:
+  render:
+    name: render ${{ matrix.seg }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seg: ${{ fromJson(inputs.segments) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Allow Chrome sandbox on Ubuntu 24.04
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install ffmpeg and CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - name: Install renderer Chrome
+        run: npx -y givemotion@0.1.6 install
+      - name: Render segment ${{ matrix.seg }} (1920x1080)
+        run: |
+          mkdir -p out
+          npx -y givemotion@0.1.6 render "${{ inputs.project }}/${{ matrix.seg }}.html" \
+            -o "out/${{ matrix.seg }}.mp4" \
+            --quality "${{ inputs.quality }}" --json
+      - name: Upload segment
+        uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.seg }}
+          path: out/${{ matrix.seg }}.mp4
+          retention-days: 7
